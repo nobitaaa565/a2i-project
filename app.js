@@ -1187,7 +1187,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let helpExpanded = false;
 
   window.renderMoreHelplines = function renderMoreHelplines() {
-    const html = MORE_HELPLINES.map(h => `
+    const extraHtml = MORE_HELPLINES.map(h => `
       <li>
         <a href="tel:${h.num}" class="help-more-row">
           <span>${h[lang]}</span>
@@ -1195,8 +1195,23 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
       </li>
     `).join('');
-    if (helpMoreList) helpMoreList.innerHTML = html;
-    if (mobHelpMoreList) mobHelpMoreList.innerHTML = html;
+    if (helpMoreList) helpMoreList.innerHTML = extraHtml;
+    if (mobHelpMoreList) {
+      const core = [
+        { num: '333', bnNum: '৩৩৩', en: 'Govt Info & Services', bn: 'সরকারি তথ্য ও সেবা', urgent: false },
+        { num: '999', bnNum: '৯৯৯', en: 'National Emergency', bn: 'জাতীয় জরুরি সেবা', urgent: true },
+        { num: '102', bnNum: '১০২', en: 'Fire Service', bn: 'ফায়ার সার্ভিস', urgent: true },
+      ];
+      const coreHtml = core.map(h => `
+        <li>
+          <a href="tel:${h.num}" class="help-more-row">
+            <span>${h[lang]}</span>
+            <span class="mono help-more-num ${h.urgent ? 'is-urgent' : ''}">${lang === 'bn' ? h.bnNum : h.num}</span>
+          </a>
+        </li>
+      `).join('');
+      mobHelpMoreList.innerHTML = coreHtml + extraHtml;
+    }
     if (helpToggle) {
       const lbl = helpToggle.querySelector('span');
       if (lbl) lbl.textContent = helpExpanded ? DICT[lang].help_less : DICT[lang].help_all;

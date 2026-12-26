@@ -1313,9 +1313,37 @@ html.high-contrast .p-card::before { background: #000000; }
   opacity: 0;
   transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
+.mob-acc-panel > * {
+  overflow: hidden;
+  min-height: 0;
+}
 .mob-acc.is-open .mob-acc-panel {
   grid-template-rows: 1fr;
   opacity: 1;
+}
+.mob-help-scroll {
+  max-height: 220px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid transparent;
+  transition: padding 0.28s var(--ease), border-color 0.24s ease;
+}
+.mob-acc.is-open .mob-help-scroll {
+  padding: 6px 8px 8px;
+  border-top-color: var(--border-soft);
+}
+.mob-help-scroll .help-more-row {
+  padding: 6px 9px;
+  font-size: 0.78rem;
+}
+.mob-help-scroll .help-more-num.is-urgent {
+  background: var(--crimson-bg);
+  color: var(--crimson);
 }
 .mob-sub {
   overflow: hidden;
@@ -1569,8 +1597,8 @@ html.high-contrast .p-card::before { background: #000000; }
   .hero-line-1 { font-size: 1.72rem; line-height: 1.08; }
   .hero-line-2 { font-size: 2.55rem; line-height: 1.0; }
   .hero-lead {
-    font-size: 0.84rem;
-    line-height: 1.45;
+    font-size: 0.75rem;
+    line-height: 1.38;
     margin: 0 0 12px;
   }
   .hero-actions {
@@ -1578,17 +1606,26 @@ html.high-contrast .p-card::before { background: #000000; }
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: 8px;
-    margin: 0 0 16px;
+    margin: 0 0 14px;
   }
-  .hero-actions .btn { width: auto; flex: 0 0 auto; min-height: 36px; padding: 7px 14px; font-size: 0.8rem; }
+  .hero-actions .btn { width: auto; flex: 0 0 auto; min-height: 35px; padding: 6px 13px; font-size: 0.78rem; }
   .hero-kpis {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 7px;
     padding-top: 12px;
     margin-top: 0;
   }
-  .kpi dt { font-size: 0.7rem; line-height: 1.22; }
-  .kpi dd { font-size: 0.9rem; }
+  .kpi {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 8px 5px;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+  }
+  .kpi dt { font-size: 0.65rem; line-height: 1.2; color: rgba(233, 247, 238, 0.88); }
+  .kpi dd { font-size: 0.84rem; font-weight: 700; }
 
   /* Compact Live Ticker: Red Live Dot Icon ONLY (no 'LIVE UPDATES' text) */
   .ticker-inner { min-height: 36px; gap: 8px; padding-block: 4px; }
@@ -1681,31 +1718,32 @@ html.high-contrast .p-card::before { background: #000000; }
   .workspace-band { padding-block: 1rem 1.35rem; }
   .workspace-grid { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .workspace-main, .civic-rail { display: contents; }
-  .surface-panel, .rail-card { width: 100%; padding: 14px 13px; border-radius: 12px; }
+  .surface-panel, .rail-card { width: 100%; padding: 12px 11px; border-radius: 12px; }
   #leadership { order: 1; }
   #notices { order: 2; }
   #directory { order: 3; }
   #helplines { display: none !important; }
   #agencies { order: 4; width: 100%; }
-  .panel-top { gap: 8px; margin-bottom: 10px; }
-  .notices-top { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .panel-top h2 { font-size: 1.12rem; }
-  .panel-desc { font-size: 0.8rem; }
+  .panel-top { gap: 7px; margin-bottom: 9px; }
+  .notices-top { flex-direction: column; align-items: flex-start; gap: 7px; }
+  .panel-top h2 { font-size: 1.02rem; letter-spacing: -0.025em; }
+  .panel-desc { font-size: 0.73rem; line-height: 1.32; margin-top: 2px; }
 
-  /* Horizontal single-row scrollable segmented pills */
+  /* Slim horizontal single-row scrollable segmented pills */
   .quick-tabs-wrap { width: 100%; }
   .persona-pills, .seg-tabs {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
-    border-radius: 12px;
-    padding: 3px;
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
   .persona-pills::-webkit-scrollbar, .seg-tabs::-webkit-scrollbar { display: none; }
-  .persona-btn, .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 30px; padding: 4px 10px; font-size: 0.74rem; }
+  .persona-btn, .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 26px; padding: 3px 9px; font-size: 0.71rem; }
 
   /* Exact same Quick Access cards in clean 2x2 grid */
   .persona-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
