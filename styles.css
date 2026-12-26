@@ -1552,7 +1552,7 @@ html.high-contrast .p-card::before { background: #000000; }
 }
 
 @media (max-width: 680px) {
-  .wrap { padding-inline: 14px; }
+  .wrap { padding-inline: 16px; }
   .hide-sm, .gov-full { display: none; }
   .gov-short { display: inline; font-size: 0.74rem; white-space: nowrap; }
   .ribbon-inner { min-height: 38px; padding-block: 4px; gap: 6px; }
@@ -1640,12 +1640,12 @@ html.high-contrast .p-card::before { background: #000000; }
   .ticker-item { font-size: 0.78rem; }
 
   /* Quick Access: Vertically Centered Collapsed Bar + Plain Black Chevron Icon Only */
-  .pathways-band { padding-block: 0.8rem; }
+  .pathways-band { padding-block: 12px; }
   .qa-head {
     margin-bottom: 0;
-    padding: 10px 14px;
-    min-height: 46px;
-    border-radius: 12px;
+    padding: 12px 16px;
+    min-height: 48px;
+    border-radius: 14px;
     background: var(--white-pure);
     border: 1px solid var(--border-warm);
     box-shadow: var(--shadow-card);
@@ -1660,7 +1660,7 @@ html.high-contrast .p-card::before { background: #000000; }
     margin-bottom: 10px;
   }
   .quick-title-group { align-items: center; line-height: 1; }
-  .band-head h2 { font-size: 1.04rem; line-height: 1.2; }
+  .band-head h2 { font-size: 1.06rem; line-height: 1.25; }
   .quick-mode-pill { font-size: 0.68rem; padding: 3px 8px; line-height: 1.1; }
   .qa-mob-toggle {
     display: inline-flex;
@@ -1714,60 +1714,69 @@ html.high-contrast .p-card::before { background: #000000; }
     padding: 2px 1px 4px;
   }
 
-  /* Workspace Ordering on Mobile: Uniform 100% Card Width + Emergency Contacts Moved to Drawer */
-  .workspace-band { padding-block: 1rem 1.35rem; }
+  /* Workspace Ordering on Mobile: Unified 16px Card Paddings, Concentric Navbars & Crisp Typography */
+  .workspace-band { padding-block: 14px 20px; }
   .workspace-grid { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
   .workspace-main, .civic-rail { display: contents; }
-  .surface-panel, .rail-card { width: 100%; padding: 12px 11px; border-radius: 12px; }
+  .surface-panel, .notices-panel, .rail-card { width: 100%; padding: 16px; border-radius: 14px; }
   #leadership { order: 1; }
   #notices { order: 2; }
   #directory { order: 3; }
   #helplines { display: none !important; }
   #agencies { order: 4; width: 100%; }
-  .panel-top { gap: 7px; margin-bottom: 9px; }
-  .notices-top { flex-direction: column; align-items: flex-start; gap: 7px; }
-  .panel-top h2 { font-size: 1.02rem; letter-spacing: -0.025em; }
-  .panel-desc { font-size: 0.73rem; line-height: 1.32; margin-top: 2px; }
+  .panel-top { gap: 10px; margin-bottom: 12px; }
+  .notices-top { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .panel-top h2, .notices-top h2, .rail-card h2 { font-size: 1.06rem; line-height: 1.25; letter-spacing: -0.02em; }
+  .panel-desc { font-size: 0.78rem; line-height: 1.4; margin-top: 4px; }
 
-  /* Slim horizontal single-row scrollable segmented pills */
+  /* Slim Concentric Segmented Pill Navbars (Overrides Desktop .notices-panel .seg-btn Specificity!) */
   .quick-tabs-wrap { width: 100%; }
-  .persona-pills, .seg-tabs {
+  .persona-pills, .seg-tabs, .notices-panel .seg-tabs {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
+    width: 100%;
     max-width: 100%;
     border-radius: 10px;
-    padding: 2px;
-    gap: 2px;
+    padding: 3px;
+    gap: 3px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
   .persona-pills::-webkit-scrollbar, .seg-tabs::-webkit-scrollbar { display: none; }
-  .persona-btn, .seg-btn { flex-shrink: 0; white-space: nowrap; min-height: 26px; padding: 3px 9px; font-size: 0.71rem; }
+  .persona-btn, .seg-btn, .notices-panel .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 0.73rem;
+    line-height: 1.2;
+  }
 
   /* Exact same Quick Access cards in clean 2x2 grid */
   .persona-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .p-card { padding: 13px; gap: 6px; border-radius: 12px; }
+  .p-card { padding: 14px; gap: 6px; border-radius: 10px; }
   .p-icon { width: 34px; height: 34px; border-radius: 9px; }
   .p-icon svg { width: 18px; height: 18px; }
   .p-card h3 { font-size: 0.83rem; line-height: 1.24; }
   .p-card p { font-size: 0.72rem; line-height: 1.32; }
 
-  /* Compact Notice Board on Mobile (Max 3 notices + slim compact Preview/PDF buttons) */
-  .notices-panel { padding: 13px 12px; }
+  /* Compact Notice Board on Mobile (Max 3 notices + flush alignment + slim buttons) */
   #bulletin-list .b-row:nth-child(n+4) { display: none; }
-  .b-row { grid-template-columns: 1fr; gap: 4px; padding: 8px 2px; }
+  .b-row { grid-template-columns: 1fr; gap: 5px; padding: 10px 0; }
   .b-date-col { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
-  .b-date-line { font-size: 0.71rem; }
-  .b-cat { font-size: 0.69rem; }
-  .b-title-btn { font-size: 0.81rem; line-height: 1.32; }
+  .b-date-line { font-size: 0.72rem; }
+  .b-cat { font-size: 0.7rem; }
+  .b-title-btn { font-size: 0.82rem; line-height: 1.35; }
   .b-acts { width: auto; justify-content: flex-end; gap: 6px; margin-top: 2px; }
   .act-btn { flex: 0 0 auto; min-height: 27px; padding: 3px 11px; font-size: 0.72rem; }
-  .notices-bar { margin-top: 8px; }
+  .notices-bar { margin-top: 10px; }
   .dir-grid { grid-template-columns: 1fr; gap: 10px; }
-  .dir-card { padding: 14px; }
+  .dir-card { padding: 14px; gap: 10px; border-radius: 10px; }
+  .dir-head { gap: 10px; padding-bottom: 10px; }
   .dir-card h3 { font-size: 0.9rem; }
-  .dir-link { font-size: 0.8rem; padding: 6px 0; }
+  .dir-link { min-height: 32px; font-size: 0.8rem; padding: 5px 4px; }
 
   /* Compact Leadership Card right after Quick Access */
   .lead-photo { max-width: 176px; margin-inline: auto; margin-bottom: 10px; }
