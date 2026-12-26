@@ -699,14 +699,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   window.addEventListener('pointermove', e => { if (!ruler.hidden) ruler.style.top = `${e.clientY}px`; });
 
-  // Draggable Magnetic Edge-Snap Logic (auto-glues to left or right edge; bottom-right on mobile so it never covers content)
+  // Draggable Magnetic Edge-Snap Logic (Desktop: 14px margin; Mobile: tucked 30% off left/right edge so 70% shows)
   const getVW = () => document.documentElement.clientWidth || window.innerWidth;
   const getVH = () => document.documentElement.clientHeight || window.innerHeight;
-  const getFabSize = () => (getVW() <= 680 ? 44 : 52);
+  const isMobFab = () => getVW() <= 680;
+  const getFabSize = () => (isMobFab() ? 42 : 52);
   const EDGE_GAP = 14;
   const FAB_KEY = 'mopme_a11y_fab_pos_v1';
   let fabSide = 'right';
-  let fabTop = getVW() <= 680 ? getVH() - 62 : Math.round(getVH() * 0.56);
+  let fabTop = isMobFab() ? getVH() - 64 : Math.round(getVH() * 0.56);
   try {
     const saved = JSON.parse(localStorage.getItem(FAB_KEY) || 'null');
     if (saved && (saved.side === 'left' || saved.side === 'right')) {
@@ -716,7 +717,14 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch {}
 
   const clampTop = y => Math.max(70, Math.min(getVH() - getFabSize() - 16, y));
-  const getEdgeLeft = side => (side === 'left' ? EDGE_GAP : getVW() - getFabSize() - EDGE_GAP);
+  const getEdgeLeft = side => {
+    const sz = getFabSize();
+    if (isMobFab()) {
+      const hidePx = Math.round(sz * 0.3); // 30% tucked off-screen, 70% visible
+      return side === 'left' ? -hidePx : getVW() - sz + hidePx;
+    }
+    return side === 'left' ? EDGE_GAP : getVW() - sz - EDGE_GAP;
+  };
 
   function positionPop() {
     if (!aPop || aPop.hidden || !aFab) return;
@@ -741,6 +749,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aFab) return;
     fabSide = side;
     fabTop = clampTop(top);
+    aFab.dataset.side = fabSide;
     aFab.classList.toggle('is-snapping', animate);
     aFab.style.left = `${getEdgeLeft(fabSide)}px`;
     aFab.style.top = `${fabTop}px`;

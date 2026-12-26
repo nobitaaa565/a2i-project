@@ -1112,15 +1112,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const getVW = () => document.documentElement.clientWidth || window.innerWidth;
   const getVH = () => document.documentElement.clientHeight || window.innerHeight;
-  const getFabSize = () => (getVW() <= 680 ? 44 : 52);
+  const isMobFab = () => getVW() <= 680;
+  const getFabSize = () => (isMobFab() ? 42 : 52);
   const EDGE_GAP = 14, FAB_KEY = 'mopme_a11y_fab_pos_v1';
-  let fabSide = 'right', fabTop = getVW() <= 680 ? getVH() - 62 : Math.round(getVH() * 0.56);
+  let fabSide = 'right', fabTop = isMobFab() ? getVH() - 64 : Math.round(getVH() * 0.56);
   try {
     const saved = JSON.parse(localStorage.getItem(FAB_KEY) || 'null');
     if (saved && (saved.side === 'left' || saved.side === 'right')) { fabSide = saved.side; fabTop = Number(saved.top) || fabTop; }
   } catch {}
   const clampTop = y => Math.max(70, Math.min(getVH() - getFabSize() - 16, y));
-  const getEdgeLeft = side => (side === 'left' ? EDGE_GAP : getVW() - getFabSize() - EDGE_GAP);
+  const getEdgeLeft = side => {
+    const sz = getFabSize();
+    if (isMobFab()) {
+      const hidePx = Math.round(sz * 0.3);
+      return side === 'left' ? -hidePx : getVW() - sz + hidePx;
+    }
+    return side === 'left' ? EDGE_GAP : getVW() - sz - EDGE_GAP;
+  };
   function positionPop() {
     if (aPop.hidden) return;
     const vw = getVW(), vh = getVH();
@@ -1134,6 +1142,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function snapFab(side, top, animate = true) {
     fabSide = side; fabTop = clampTop(top);
+    aFab.dataset.side = fabSide;
     aFab.classList.toggle('is-snapping', animate);
     aFab.style.left = `${getEdgeLeft(fabSide)}px`; aFab.style.top = `${fabTop}px`;
     try { localStorage.setItem(FAB_KEY, JSON.stringify({ side: fabSide, top: fabTop })); } catch {}

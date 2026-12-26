@@ -1824,7 +1824,7 @@ html.high-contrast .p-card::before { background: #000000; }
   .arch-row { min-height: auto; padding: 16px 4px; gap: 10px; }
   .arch-title-btn { font-size: 0.86rem; }
 
-  /* Calm White Floating Accessibility Button on Mobile (No pulse/ring/scale effects) */
+  /* Calm White Floating Accessibility Button on Mobile (30% tucked off-edge, 70% visible, no pulse effect) */
   .a11y-fab {
     width: 42px;
     height: 42px;
@@ -1834,10 +1834,16 @@ html.high-contrast .p-card::before { background: #000000; }
     box-shadow: 0 4px 12px rgba(22, 32, 25, 0.14);
     transition: none;
   }
+  .a11y-fab.is-snapping {
+    transition: left 0.32s cubic-bezier(0.22, 1, 0.36, 1), top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .a11y-fab[data-side="right"] .fab-ic { transform: translateX(-4px); }
+  .a11y-fab[data-side="left"] .fab-ic { transform: translateX(4px); }
+  .a11y-fab.is-dragging .fab-ic { transform: none; }
   .a11y-fab .fab-ring { display: none !important; animation: none !important; }
   .a11y-fab:hover:not(.is-dragging),
   .a11y-fab[aria-expanded="true"] { transform: none; }
-  .fab-ic { width: 20px; height: 20px; }
+  .fab-ic { width: 19px; height: 19px; }
   .a11y-pop {
     width: calc(100vw - 24px);
     max-height: calc(100dvh - 108px);
