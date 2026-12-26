@@ -763,10 +763,14 @@ html[lang="bn"] .hero-kicker {
   will-change: transform;
   animation: tickerScroll 36s linear infinite;
 }
-.live-ticker:hover .ticker-track,
-.live-ticker:focus-within .ticker-track,
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:focus-within .ticker-track,
 .live-ticker.is-paused .ticker-track {
   animation-play-state: paused;
+}
+.live-ticker.is-paused .ticker-dot {
+  animation-play-state: paused;
+  opacity: 0.45;
 }
 @keyframes tickerScroll {
   from { transform: translateX(0); }
@@ -785,20 +789,30 @@ html[lang="bn"] .hero-kicker {
 .ticker-sep { color: var(--border); font-weight: 400; }
 .ticker-ctrl {
   flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   border: 1px solid var(--border);
-  background: var(--ground);
-  color: var(--ink-2);
-  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease);
+  background: var(--white-pure);
+  color: var(--ink-1);
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease), transform 0.16s var(--ease);
 }
 .ticker-ctrl svg[hidden] { display: none; }
-.ticker-ctrl:hover { border-color: var(--brand); color: var(--brand-deep); background: var(--brand-tint); }
+.ticker-ctrl:hover { border-color: var(--brand); color: var(--brand-deep); background: var(--brand-tint); transform: scale(1.05); }
+.ticker-ctrl[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+.ticker-ctrl[aria-pressed="true"]:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #FFFFFF;
+}
 
 /* 4. QUICK ACCESS (Section A on #F6F4EC) */
 .pathways-band {

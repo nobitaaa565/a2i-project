@@ -499,10 +499,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const icPause = document.getElementById('ticker-ic-pause');
   const icPlay = document.getElementById('ticker-ic-play');
   if (tickerEl && tickerBtn) {
+    tickerBtn.title = 'Pause live updates';
     tickerBtn.addEventListener('click', () => {
       const paused = tickerEl.classList.toggle('is-paused');
+      const lbl = paused ? 'Play live updates' : 'Pause live updates';
       tickerBtn.setAttribute('aria-pressed', String(paused));
-      tickerBtn.setAttribute('aria-label', paused ? 'Play live updates' : 'Pause live updates');
+      tickerBtn.setAttribute('aria-label', lbl);
+      tickerBtn.title = lbl;
       if (icPause) icPause.hidden = paused;
       if (icPlay) icPlay.hidden = !paused;
     });
