@@ -1183,11 +1183,11 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   const helpToggle = document.getElementById('help-toggle');
   const helpMoreList = document.getElementById('help-more-list');
+  const mobHelpMoreList = document.getElementById('mob-help-more-list');
   let helpExpanded = false;
 
   window.renderMoreHelplines = function renderMoreHelplines() {
-    if (!helpMoreList || !helpToggle) return;
-    helpMoreList.innerHTML = MORE_HELPLINES.map(h => `
+    const html = MORE_HELPLINES.map(h => `
       <li>
         <a href="tel:${h.num}" class="help-more-row">
           <span>${h[lang]}</span>
@@ -1195,8 +1195,12 @@ document.addEventListener('DOMContentLoaded', () => {
         </a>
       </li>
     `).join('');
-    const lbl = helpToggle.querySelector('span');
-    if (lbl) lbl.textContent = helpExpanded ? DICT[lang].help_less : DICT[lang].help_all;
+    if (helpMoreList) helpMoreList.innerHTML = html;
+    if (mobHelpMoreList) mobHelpMoreList.innerHTML = html;
+    if (helpToggle) {
+      const lbl = helpToggle.querySelector('span');
+      if (lbl) lbl.textContent = helpExpanded ? DICT[lang].help_less : DICT[lang].help_all;
+    }
   };
 
   if (helpToggle && helpMoreList) {
