@@ -1955,10 +1955,10 @@ html.high-contrast .p-card::before { background: #000000; }
 }
 .gal-ctrl-btn:hover { border-color: var(--brand); background: var(--brand-tint); color: var(--brand-deep); transform: translateY(-1px); }
 .gal-ctrl-btn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
-.gallery-card.is-paused #gal-ic-pause,
-.gallery-card:not(.is-paused) #gal-ic-play { display: none; }
-.gallery-card.is-paused #gal-ic-play,
-.gallery-card:not(.is-paused) #gal-ic-pause { display: block; }
+.gal-ctrl-btn[aria-pressed="true"] #gal-ic-pause,
+.gal-ctrl-btn[aria-pressed="false"] #gal-ic-play { display: none; }
+.gal-ctrl-btn[aria-pressed="true"] #gal-ic-play,
+.gal-ctrl-btn[aria-pressed="false"] #gal-ic-pause { display: block; }
 
 .gallery-card {
   display: grid;
