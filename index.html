@@ -1806,12 +1806,16 @@
   <!-- 4. QUICK ACCESS (4 Horizontal Cards + Auto-Personalized Recent Visits / Most Visited by Category) -->
   <section class="pathways-band" id="pathways" aria-labelledby="pathways-heading">
     <div class="wrap">
-      <div class="band-head">
+      <div class="band-head qa-head">
         <div class="quick-title-group">
           <h2 id="pathways-heading" data-i18n="quick_title">Quick Access</h2>
           <span class="quick-mode-pill" id="quick-mode-pill" data-i18n="quick_mode_popular">Most visited</span>
         </div>
-        <div class="quick-tabs-wrap">
+        <button type="button" class="qa-mob-toggle" id="qa-mob-toggle" aria-expanded="false" aria-controls="qa-collapse" aria-label="Toggle Quick Access services">
+          <span class="qa-mob-hint" id="qa-mob-hint" data-i18n="qa_open">Open</span>
+          <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="quick-tabs-wrap qa-desktop-tabs">
           <div class="persona-pills" role="tablist" aria-label="Quick access category">
             <button type="button" class="persona-btn" role="tab" aria-selected="false" data-persona="recent" id="tab-recent" hidden>
               <span data-i18n="p_recent">Recently Visited</span>
@@ -1830,7 +1834,11 @@
         </div>
       </div>
 
-      <div class="persona-grid" id="persona-grid"></div>
+      <div class="qa-collapse" id="qa-collapse">
+        <div class="qa-collapse-inner">
+          <div class="persona-grid" id="persona-grid"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2109,45 +2117,53 @@
         <li><a href="#pathways"><span data-i18n="quick_title">Quick Access</span><span aria-hidden="true">→</span></a></li>
       </ul>
 
-      <details class="mob-acc">
-        <summary><span data-i18n="nav_about">About</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
-        <ul class="mob-sub" role="list">
-          <li><a href="#directory"><span data-i18n="dd_history">History &amp; Background</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_vision">Vision &amp; Mission</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_functions">Main Functions</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span>→</span></a></li>
-        </ul>
-      </details>
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_about">About</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="mob-acc-panel">
+          <ul class="mob-sub" role="list">
+            <li><a href="#directory"><span data-i18n="dd_history">History &amp; Background</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_vision">Vision &amp; Mission</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_functions">Main Functions</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span>→</span></a></li>
+          </ul>
+        </div>
+      </div>
 
-      <details class="mob-acc">
-        <summary><span data-i18n="nav_employees">Employees</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
-        <ul class="mob-sub" role="list">
-          <li><a href="#leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_officers">Officers Directory</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_work">Work Distribution</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span>→</span></a></li>
-        </ul>
-      </details>
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_employees">Employees</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="mob-acc-panel">
+          <ul class="mob-sub" role="list">
+            <li><a href="#leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_officers">Officers Directory</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_work">Work Distribution</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span>→</span></a></li>
+          </ul>
+        </div>
+      </div>
 
-      <details class="mob-acc">
-        <summary><span data-i18n="nav_services">Services</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
-        <ul class="mob-sub" role="list">
-          <li><a href="#pathways"><span data-i18n="dd_transfer">Online Teacher Transfer</span><span>→</span></a></li>
-          <li><a href="#pathways"><span data-i18n="dd_ipemis">IPEMIS Management Portal</span><span>→</span></a></li>
-          <li><a href="#pathways"><span data-i18n="dd_scholar">Primary Scholarship Results</span><span>→</span></a></li>
-          <li><a href="#directory"><span data-i18n="dd_charter">Citizen Charter</span><span>→</span></a></li>
-        </ul>
-      </details>
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_services">Services</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="mob-acc-panel">
+          <ul class="mob-sub" role="list">
+            <li><a href="#pathways"><span data-i18n="dd_transfer">Online Teacher Transfer</span><span>→</span></a></li>
+            <li><a href="#pathways"><span data-i18n="dd_ipemis">IPEMIS Management Portal</span><span>→</span></a></li>
+            <li><a href="#pathways"><span data-i18n="dd_scholar">Primary Scholarship Results</span><span>→</span></a></li>
+            <li><a href="#directory"><span data-i18n="dd_charter">Citizen Charter</span><span>→</span></a></li>
+          </ul>
+        </div>
+      </div>
 
-      <details class="mob-acc">
-        <summary><span data-i18n="nav_depts">Departments</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
-        <ul class="mob-sub" role="list">
-          <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span>↗</span></a></li>
-          <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span>↗</span></a></li>
-          <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_nape">National Academy (NAPE)</span><span>↗</span></a></li>
-          <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span>↗</span></a></li>
-        </ul>
-      </details>
+      <div class="mob-acc">
+        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_depts">Departments</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="mob-acc-panel">
+          <ul class="mob-sub" role="list">
+            <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span>↗</span></a></li>
+            <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span>↗</span></a></li>
+            <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_nape">National Academy (NAPE)</span><span>↗</span></a></li>
+            <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span>↗</span></a></li>
+          </ul>
+        </div>
+      </div>
 
       <div class="mob-portal-box">
         <span class="mob-portal-title" data-i18n="portal_kicker">Bangladesh National Portal</span>

@@ -222,7 +222,7 @@ const DICT = {
     hero_cta_1: 'Explore Digital Services →', hero_cta_2: 'Latest Notices',
     kpi_schools: 'Govt Primary Schools', kpi_teachers: 'Teachers & Officers', kpi_districts: 'Coverage Nationwide',
     live_badge: 'Live Updates', live_pause: 'Pause', live_play: 'Play',
-    quick_title: 'Quick Access', quick_mode_popular: 'Most visited', quick_mode_recent: 'Your recent visits', quick_clear: 'Clear',
+    quick_title: 'Quick Access', quick_mode_popular: 'Most visited', quick_mode_recent: 'Your recent visits', quick_clear: 'Clear', qa_open: 'Open', qa_close: 'Close',
     p_recent: 'Recently Visited', p_teachers: 'Teachers', p_students: 'Parents & Students', p_officers: 'Officers & Citizens',
     not_title: 'Notice Board',
     tab_notices: 'Notices', tab_circulars: 'Circulars', tab_orders: 'Office Orders', tab_news: 'News',
@@ -268,7 +268,7 @@ const DICT = {
     hero_cta_1: 'ডিজিটাল সেবা দেখুন →', hero_cta_2: 'সর্বশেষ নোটিশ',
     kpi_schools: 'সরকারি প্রাথমিক বিদ্যালয়', kpi_teachers: 'শিক্ষক ও কর্মকর্তা', kpi_districts: 'সারাদেশে কার্যক্রম',
     live_badge: 'সর্বশেষ আপডেট', live_pause: 'বিরতি', live_play: 'চালু',
-    quick_title: 'দ্রুত সেবা', quick_mode_popular: 'সর্বাধিক ব্যবহৃত', quick_mode_recent: 'আপনার সম্প্রতি দেখা', quick_clear: 'মুছুন',
+    quick_title: 'দ্রুত সেবা', quick_mode_popular: 'সর্বাধিক ব্যবহৃত', quick_mode_recent: 'আপনার সম্প্রতি দেখা', quick_clear: 'মুছুন', qa_open: 'খুলুন', qa_close: 'বন্ধ',
     p_recent: 'সম্প্রতি দেখা', p_teachers: 'শিক্ষকবৃন্দ', p_students: 'অভিভাবক ও শিক্ষার্থী', p_officers: 'কর্মকর্তা ও নাগরিক',
     not_title: 'নোটিশ বোর্ড',
     tab_notices: 'নোটিশ', tab_circulars: 'পরিপত্র', tab_orders: 'অফিস আদেশ', tab_news: 'খবর',
@@ -864,13 +864,66 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Mobile Quick Access Collapsible Dropdown Animation
+  const qaBand = document.getElementById('pathways');
+  const qaHead = qaBand?.querySelector('.qa-head');
+  const qaToggle = document.getElementById('qa-mob-toggle');
+  const qaHint = document.getElementById('qa-mob-hint');
+  if (qaBand && qaToggle) {
+    const syncQaHint = () => {
+      const open = qaBand.classList.contains('is-qa-open');
+      qaToggle.setAttribute('aria-expanded', String(open));
+      if (qaHint) qaHint.textContent = open ? DICT[lang].qa_close : DICT[lang].qa_open;
+    };
+    const toggleQa = () => {
+      qaBand.classList.toggle('is-qa-open');
+      syncQaHint();
+    };
+    qaToggle.addEventListener('click', e => { e.stopPropagation(); toggleQa(); });
+    qaHead?.addEventListener('click', e => {
+      if (window.innerWidth > 680) return;
+      if (e.target.closest('.quick-tabs-wrap, button')) return;
+      toggleQa();
+    });
+    document.getElementById('lang-btn')?.addEventListener('click', () => setTimeout(syncQaHint, 0));
+  }
+
+  // Animated Mobile Nav Drawer + Animated Accordion Dropdowns
   const mDrawer = document.getElementById('mob-drawer');
   const mOpen = document.getElementById('mob-open');
-  const closeMob = () => { mDrawer.hidden = true; mOpen.setAttribute('aria-expanded', 'false'); mOpen.focus(); };
-  mOpen.addEventListener('click', () => { mDrawer.hidden = false; mOpen.setAttribute('aria-expanded', 'true'); document.getElementById('mob-close')?.focus(); });
+  let mCloseTimer = 0;
+  const openMob = () => {
+    clearTimeout(mCloseTimer);
+    mDrawer.hidden = false;
+    mOpen.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => mDrawer.classList.add('is-open')));
+    document.getElementById('mob-close')?.focus();
+  };
+  const closeMob = () => {
+    mDrawer.classList.remove('is-open');
+    mOpen.setAttribute('aria-expanded', 'false');
+    clearTimeout(mCloseTimer);
+    mCloseTimer = setTimeout(() => { mDrawer.hidden = true; }, 340);
+    mOpen.focus();
+  };
+  mOpen.addEventListener('click', openMob);
   document.getElementById('mob-close').addEventListener('click', closeMob);
   document.getElementById('mob-scrim').addEventListener('click', closeMob);
   mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+  mDrawer.querySelectorAll('.mob-acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const acc = btn.closest('.mob-acc');
+      const willOpen = !acc.classList.contains('is-open');
+      mDrawer.querySelectorAll('.mob-acc.is-open').forEach(other => {
+        if (other !== acc) {
+          other.classList.remove('is-open');
+          other.querySelector('.mob-acc-btn')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      acc.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
   document.getElementById('mob-open-a11y')?.addEventListener('click', e => { e.stopPropagation(); closeMob(); openA11y(); });
   document.getElementById('mob-portal-go')?.addEventListener('click', () => {
     const sel = document.getElementById('mob-portal-sel');

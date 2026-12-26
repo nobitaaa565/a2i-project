@@ -1041,13 +1041,42 @@ document.addEventListener('DOMContentLoaded', () => {
     syncNav();
   }
 
-  // Mobile Drawer
+  // Animated Mobile Drawer + Animated Accordion Dropdowns
   const mDrawer = document.getElementById('mob-drawer');
   const mOpen = document.getElementById('mob-open');
-  const closeMob = () => { mDrawer.hidden = true; mOpen.setAttribute('aria-expanded', 'false'); mOpen.focus(); };
-  mOpen.addEventListener('click', () => { mDrawer.hidden = false; mOpen.setAttribute('aria-expanded', 'true'); });
+  let mCloseTimer = 0;
+  const openMob = () => {
+    clearTimeout(mCloseTimer);
+    mDrawer.hidden = false;
+    mOpen.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => mDrawer.classList.add('is-open')));
+    document.getElementById('mob-close')?.focus();
+  };
+  const closeMob = () => {
+    mDrawer.classList.remove('is-open');
+    mOpen.setAttribute('aria-expanded', 'false');
+    clearTimeout(mCloseTimer);
+    mCloseTimer = setTimeout(() => { mDrawer.hidden = true; }, 340);
+    mOpen.focus();
+  };
+  mOpen.addEventListener('click', openMob);
   document.getElementById('mob-close').addEventListener('click', closeMob);
   document.getElementById('mob-scrim').addEventListener('click', closeMob);
+  mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+  mDrawer.querySelectorAll('.mob-acc-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const acc = btn.closest('.mob-acc');
+      const willOpen = !acc.classList.contains('is-open');
+      mDrawer.querySelectorAll('.mob-acc.is-open').forEach(other => {
+        if (other !== acc) {
+          other.classList.remove('is-open');
+          other.querySelector('.mob-acc-btn')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      acc.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
 
   // Draggable Magnetic Accessibility FAB + Popover
   const aPop = document.getElementById('a11y-pop');
