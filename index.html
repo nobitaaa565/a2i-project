@@ -1977,23 +1977,68 @@
         <ul class="help-more-list" id="help-more-list" role="list" hidden></ul>
       </section>
 
-      <!-- R3. SUBORDINATE AGENCIES -->
-      <section class="rail-card" id="agencies" aria-labelledby="ag-heading">
-        <h2 id="ag-heading" data-i18n="ag_title">Subordinate Agencies</h2>
-        <ul class="ag-list" role="list">
-          <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener" data-i18n="ag_dpe">Directorate of Primary Education (DPE) ↗</a>
-          </li>
-          <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener" data-i18n="ag_bnfe">Bureau of Non-Formal Education (BNFE) ↗</a>
-          </li>
-          <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener" data-i18n="ag_nape">National Academy for Primary Education (NAPE) ↗</a></li>
-          <li><a href="https://cpeimu.gov.bd/" target="_blank" rel="noopener" data-i18n="ag_cpeimu">Compulsory Primary Education Unit (CPEIMU) ↗</a></li>
-          <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener" data-i18n="ag_skt">Shishu Kollyan Trust (SKT) ↗</a></li>
-        </ul>
-      </section>
-
     </aside>
     </div>
   </div>
+
+  <!-- 5B. MINISTRY ACTIVITIES & PHOTO HIGHLIGHTS AUTO-SLIDESHOW -->
+  <section class="gallery-band" id="gallery" aria-labelledby="gal-heading">
+    <div class="wrap">
+      <div class="gal-band-head">
+        <div>
+          <h2 id="gal-heading" data-i18n="gal_title">Ministry Activities &amp; Photo Gallery</h2>
+          <p class="panel-desc" data-i18n="gal_sub">Recent official meetings, national observances, and primary education field initiatives.</p>
+        </div>
+        <div class="gal-ctrls" role="group" aria-label="Slideshow controls">
+          <span class="gal-counter mono" id="gal-counter">01 / 05</span>
+          <button type="button" class="gal-ctrl-btn" id="gal-prev" aria-label="Previous photo">
+            <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="gal-ctrl-btn" id="gal-pause" aria-pressed="false" aria-label="Pause slideshow">
+            <svg class="ic-xs" id="gal-ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>
+            <svg class="ic-xs" id="gal-ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5.5v13l11-6.5-11-6.5z" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="gal-ctrl-btn" id="gal-next" aria-label="Next photo">
+            <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-card" id="gallery-card">
+        <div class="gal-stage" id="gal-stage" aria-roledescription="carousel" aria-label="Ministry activity photos">
+          <div class="gal-track" id="gal-track"></div>
+          <div class="gal-progress" aria-hidden="true"><span class="gal-progress-bar" id="gal-progress-bar"></span></div>
+        </div>
+
+        <div class="gal-info">
+          <div class="gal-meta-top">
+            <span class="gal-tag" id="gal-tag">Official Event</span>
+            <span class="gal-date mono" id="gal-date">22 Dec 2026</span>
+          </div>
+          <h3 class="gal-caption-title" id="gal-caption-title"></h3>
+          <p class="gal-caption-desc" id="gal-caption-desc"></p>
+          <div class="gal-thumbs" id="gal-thumbs" role="tablist" aria-label="Choose slide"></div>
+          <div class="gal-dots" id="gal-dots" role="tablist" aria-label="Choose slide"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5C. SUBORDINATE AGENCIES & IMPORTANT LINKS BAND -->
+  <section class="agencies-band" id="agencies" aria-labelledby="ag-heading">
+    <div class="wrap">
+      <div class="ag-band-head">
+        <h2 id="ag-heading" data-i18n="ag_title">Subordinate Agencies &amp; Important Links</h2>
+      </div>
+      <ul class="ag-grid" role="list">
+        <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener" class="ag-tile"><span data-i18n="ag_dpe">Directorate of Primary Education (DPE)</span><span class="ag-arr" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener" class="ag-tile"><span data-i18n="ag_bnfe">Bureau of Non-Formal Education (BNFE)</span><span class="ag-arr" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener" class="ag-tile"><span data-i18n="ag_nape">National Academy for Primary Education (NAPE)</span><span class="ag-arr" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://cpeimu.gov.bd/" target="_blank" rel="noopener" class="ag-tile"><span data-i18n="ag_cpeimu">Compulsory Primary Education Unit (CPEIMU)</span><span class="ag-arr" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener" class="ag-tile"><span data-i18n="ag_skt">Shishu Kollyan Trust (SKT)</span><span class="ag-arr" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
 
   <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER -->
   <footer class="site-footer" id="footer">

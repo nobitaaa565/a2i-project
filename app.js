@@ -235,12 +235,14 @@ const DICT = {
     lead_title: 'Ministry Leadership', lead_all: 'All officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
     help_title: 'Emergency Contacts', help_all: 'All (23)', help_less: 'Less',
     h_333: 'Govt Info', h_999: 'Emergency', h_102: 'Fire Service',
-    ag_title: 'Subordinate Agencies', mob_home: 'Home',
-    ag_dpe: 'Directorate of Primary Education (DPE) ↗',
-    ag_bnfe: 'Bureau of Non-Formal Education (BNFE) ↗',
-    ag_nape: 'National Academy for Primary Education (NAPE) ↗',
-    ag_cpeimu: 'Compulsory Primary Education Unit (CPEIMU) ↗',
-    ag_skt: 'Shishu Kollyan Trust (SKT) ↗',
+    ag_title: 'Subordinate Agencies & Important Links', mob_home: 'Home',
+    gal_title: 'Ministry Activities & Photo Gallery',
+    gal_sub: 'Recent official meetings, national observances, and primary education field initiatives.',
+    ag_dpe: 'Directorate of Primary Education (DPE)',
+    ag_bnfe: 'Bureau of Non-Formal Education (BNFE)',
+    ag_nape: 'National Academy for Primary Education (NAPE)',
+    ag_cpeimu: 'Compulsory Primary Education Unit (CPEIMU)',
+    ag_skt: 'Shishu Kollyan Trust (SKT)',
     search_sr: 'Search notices, circulars, or services',
     lead_name_0: 'Dr. A N M Ehsanul Hoque Milon', lead_name_1: 'Mr. Bobby Hajjaj', lead_name_2: 'Md. Daud Miah ndc',
     dd_history: 'History & Background', dd_vision: 'Vision & Mission', dd_functions: 'Main Functions', dd_organogram: 'Organogram & Structure',
@@ -281,12 +283,14 @@ const DICT = {
     lead_title: 'মন্ত্রণালয়ের নেতৃত্ব', lead_all: 'কর্মকর্তাদের তালিকা →', role_minister: 'মাননীয় মন্ত্রী', role_state: 'মাননীয় প্রতিমন্ত্রী', role_secretary: 'সচিব', details_btn: 'বিস্তারিত',
     help_title: 'জরুরি যোগাযোগ', help_all: 'সকল (২৩)', help_less: 'সংক্ষিপ্ত',
     h_333: 'সরকারি তথ্য', h_999: 'জরুরি সেবা', h_102: 'ফায়ার সার্ভিস',
-    ag_title: 'অধীনস্থ দপ্তরসমূহ', mob_home: 'হোম',
-    ag_dpe: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) ↗',
-    ag_bnfe: 'উপানুষ্ঠানিক শিক্ষা ব্যুরো (BNFE) ↗',
-    ag_nape: 'জাতীয় প্রাথমিক শিক্ষা একাডেমি (NAPE) ↗',
-    ag_cpeimu: 'বাধ্যতামূলক প্রাথমিক শিক্ষা বাস্তবায়ন ইউনিট (CPEIMU) ↗',
-    ag_skt: 'শিশু কল্যাণ ট্রাস্ট (SKT) ↗',
+    ag_title: 'অধীনস্থ দপ্তর ও গুরুত্বপূর্ণ লিংকসমূহ', mob_home: 'হোম',
+    gal_title: 'মন্ত্রণালয়ের কার্যক্রম ও ফটোগ্যালারি',
+    gal_sub: 'সাম্প্রতিক দাপ্তরিক সভা, জাতীয় দিবস উদযাপন এবং মাঠ পর্যায়ের প্রাথমিক শিক্ষা কার্যক্রম।',
+    ag_dpe: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE)',
+    ag_bnfe: 'উপানুষ্ঠানিক শিক্ষা ব্যুরো (BNFE)',
+    ag_nape: 'জাতীয় প্রাথমিক শিক্ষা একাডেমি (NAPE)',
+    ag_cpeimu: 'বাধ্যতামূলক প্রাথমিক শিক্ষা বাস্তবায়ন ইউনিট (CPEIMU)',
+    ag_skt: 'শিশু কল্যাণ ট্রাস্ট (SKT)',
     search_sr: 'নোটিশ, পরিপত্র বা সেবা অনুসন্ধান করুন',
     lead_name_0: 'ড. আ ন ম এহছানুল হক মিলন', lead_name_1: 'জনাব ববি হাজ্জাজ', lead_name_2: 'মোঃ দাউদ মিয়া এনডিসি',
     dd_history: 'ইতিহাস ও পটভূমি', dd_vision: 'রূপকল্প ও অভিলক্ষ্য', dd_functions: 'প্রধান কার্যাবলি', dd_organogram: 'সাংগঠনিক কাঠামো',
@@ -474,6 +478,7 @@ function setLanguage(next) {
   if (window.renderPortalSwitcher) window.renderPortalSwitcher();
   if (window.syncHeroCounters) window.syncHeroCounters();
   if (window.renderMoreHelplines) window.renderMoreHelplines();
+  if (window.syncGalleryLang) window.syncGalleryLang();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1279,6 +1284,231 @@ document.addEventListener('DOMContentLoaded', () => {
         rail.style.top = `${railTop}px`;
       }
     }, { passive: true });
+  }
+
+  // Ministry Activities & Photo Gallery — Smooth Auto-Sliding Right-to-Left Carousel (with touch swipe & offscreen auto-pause)
+  const GALLERY_SLIDES = [
+    {
+      src: 'assets/gallery/slide-1.jpg',
+      date: { en: '20 Dec 2026', bn: '২০ ডিসেম্বর ২০২৬' },
+      tag: { en: 'Curriculum & Learning', bn: 'শিক্ষাক্রম ও শিখন' },
+      title: {
+        en: 'Coordination meeting on curriculum-aligned sports & learning materials for government primary schools',
+        bn: 'সরকারি প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের শিক্ষাক্রমের সাথে সামঞ্জস্যপূর্ণ ক্রীড়া ও শিখন সামগ্রী চূড়ান্তকরণ সভা',
+      },
+      desc: {
+        en: 'Ministry officials and education partners reviewed quality standards for classroom learning aids and co-curricular sports kits.',
+        bn: 'মন্ত্রণালয়ের কর্মকর্তাবৃন্দ ও অংশীজনদের উপস্থিতিতে শ্রেণিকক্ষের শিখন উপকরণ ও ক্রীড়াসামগ্রীর মানদণ্ড পর্যালোচনা করা হয়।',
+      },
+    },
+    {
+      src: 'assets/gallery/slide-2.jpg',
+      date: { en: '16 Dec 2026', bn: '১৬ ডিসেম্বর ২০২৬' },
+      tag: { en: 'National Festival', bn: 'জাতীয় উৎসব' },
+      title: {
+        en: 'National Primary Education Material & Book Distribution Festival 2027 preparations across Bangladesh',
+        bn: 'পাঠ্যপুস্তক বিতরণ উৎসব-২০২৭ উপলক্ষে দেশব্যাপী প্রাথমিক বিদ্যালয়ের প্রস্তুতি কার্যক্রম',
+      },
+      desc: {
+        en: 'Celebration with students, teachers, and parents ensuring timely academic resources for every primary learner nationwide.',
+        bn: 'শিক্ষার্থী, শিক্ষক ও অভিভাবকদের অংশগ্রহণে সময়মতো শিক্ষা উপকরণ পৌঁছে দেওয়ার জাতীয় উদ্যোগ।',
+      },
+    },
+    {
+      src: 'assets/gallery/slide-3.jpg',
+      date: { en: '08 Sep 2026', bn: '০৮ সেপ্টেম্বর ২০২৬' },
+      tag: { en: 'National Observance', bn: 'জাতীয় দিবস' },
+      title: {
+        en: 'International Literacy Day 2026 national observance and discussion seminar in Dhaka',
+        bn: 'আন্তর্জাতিক সাক্ষরতা দিবস-২০২৬ উদযাপন ও জাতীয় আলোচনা সভা',
+      },
+      desc: {
+        en: 'Ministry leadership and field officers highlighted non-formal literacy milestones and foundational learning goals.',
+        bn: 'মন্ত্রণালয়ের নেতৃত্ব ও মাঠ পর্যায়ের কর্মকর্তাগণ সর্বজনীন সাক্ষরতা ও মৌলিক শিক্ষার অগ্রগতি তুলে ধরেন।',
+      },
+    },
+    {
+      src: 'assets/gallery/slide-4.jpg',
+      date: { en: '12 Dec 2026', bn: '১২ ডিসেম্বর ২০২৬' },
+      tag: { en: 'Student Outreach', bn: 'শিক্ষার্থী কার্যক্রম' },
+      title: {
+        en: 'Primary students receiving new academic year learning sets at model government primary school',
+        bn: 'মডেল সরকারি প্রাথমিক বিদ্যালয়ে শিক্ষার্থীদের মাঝে নতুন শিক্ষাবর্ষের বই ও উপকরণ বিতরণ',
+      },
+      desc: {
+        en: 'Joyful classroom engagement welcoming primary school students into the new academic session.',
+        bn: 'আনন্দঘন পরিবেশে নতুন শিক্ষাবর্ষে প্রাথমিক বিদ্যালয়ের শিক্ষার্থীদের স্বাগত জানানো হয়।',
+      },
+    },
+    {
+      src: 'assets/gallery/slide-5.jpg',
+      date: { en: '08 Sep 2026', bn: '০৮ সেপ্টেম্বর ২০২৬' },
+      tag: { en: 'Mass Education', bn: 'গণশিক্ষা কার্যক্রম' },
+      title: {
+        en: 'International Literacy Day 2026 colorful rally and community awareness programme',
+        bn: 'আন্তর্জাতিক সাক্ষরতা দিবস-২০২৬ উপলক্ষে বর্ণাঢ্য র‍্যালি ও জনসচেতনতা কর্মসূচি',
+      },
+      desc: {
+        en: 'Teachers, students, and Bureau of Non-Formal Education (BNFE) representatives joined the nationwide literacy drive.',
+        bn: 'শিক্ষক, শিক্ষার্থী ও উপানুষ্ঠানিক শিক্ষা ব্যুরোর প্রতিনিধিগণ দেশব্যাপী সাক্ষরতা অভিযানে অংশগ্রহণ করেন।',
+      },
+    },
+  ];
+
+  const galCard = document.getElementById('gallery-card');
+  const galStage = document.getElementById('gal-stage');
+  const galTrack = document.getElementById('gal-track');
+  const galInfo = galCard?.querySelector('.gal-info');
+  const galThumbs = document.getElementById('gal-thumbs');
+  const galDots = document.getElementById('gal-dots');
+  const galCounter = document.getElementById('gal-counter');
+  const galTag = document.getElementById('gal-tag');
+  const galDate = document.getElementById('gal-date');
+  const galTitle = document.getElementById('gal-caption-title');
+  const galDesc = document.getElementById('gal-caption-desc');
+  const galProgress = document.getElementById('gal-progress-bar');
+  const galPrev = document.getElementById('gal-prev');
+  const galNext = document.getElementById('gal-next');
+  const galPause = document.getElementById('gal-pause');
+
+  if (galCard && galTrack && GALLERY_SLIDES.length) {
+    const N = GALLERY_SLIDES.length;
+    // Render slides + seamless clone of slide 0 at end for smooth right-to-left loop
+    const allSlides = [...GALLERY_SLIDES, GALLERY_SLIDES[0]];
+    galTrack.innerHTML = allSlides.map((s, idx) => `
+      <div class="gal-slide" ${idx === N ? 'aria-hidden="true"' : ''}>
+        <img src="${s.src}" alt="${s.title.en}" decoding="async">
+      </div>
+    `).join('');
+
+    galThumbs.innerHTML = GALLERY_SLIDES.map((s, i) => `
+      <button type="button" class="gal-thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}" data-gal-idx="${i}">
+        <img src="${s.src}" alt="" loading="lazy">
+      </button>
+    `).join('');
+
+    galDots.innerHTML = GALLERY_SLIDES.map((_, i) => `
+      <button type="button" class="gal-dot ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}" data-gal-idx="${i}"></button>
+    `).join('');
+
+    let gIdx = 0;
+    let userPaused = false;
+    let hovered = false;
+    let inView = true;
+    let timerId = 0;
+
+    const pad2 = n => {
+      const s = String(n).padStart(2, '0');
+      return lang === 'bn' ? s.replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]) : s;
+    };
+
+    function restartProgress() {
+      if (!galProgress) return;
+      galProgress.classList.remove('is-running');
+      void galProgress.offsetWidth;
+      if (!userPaused && !document.documentElement.classList.contains('a11y-lite-mode')) {
+        galProgress.classList.add('is-running');
+      }
+    }
+
+    function syncMeta(logicalIdx, animateFade = true) {
+      const item = GALLERY_SLIDES[logicalIdx];
+      const updateText = () => {
+        if (galCounter) galCounter.textContent = `${pad2(logicalIdx + 1)} / ${pad2(N)}`;
+        if (galTag) galTag.textContent = item.tag[lang];
+        if (galDate) galDate.textContent = item.date[lang];
+        if (galTitle) galTitle.textContent = item.title[lang];
+        if (galDesc) galDesc.textContent = item.desc[lang];
+      };
+      if (animateFade && galInfo) {
+        galInfo.classList.add('is-switching');
+        setTimeout(() => { updateText(); galInfo.classList.remove('is-switching'); }, 130);
+      } else {
+        updateText();
+      }
+      galThumbs.querySelectorAll('[data-gal-idx]').forEach(b => {
+        const active = Number(b.dataset.galIdx) === logicalIdx;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      galDots.querySelectorAll('[data-gal-idx]').forEach(b => {
+        const active = Number(b.dataset.galIdx) === logicalIdx;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function goTo(nextIdx, smooth = true) {
+      gIdx = nextIdx;
+      galTrack.classList.toggle('no-anim', !smooth);
+      galTrack.style.transform = `translateX(-${gIdx * 100}%)`;
+      if (!smooth) void galTrack.offsetWidth;
+      syncMeta(gIdx % N, smooth);
+      restartProgress();
+    }
+
+    function scheduleAuto() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (userPaused || hovered || !inView || document.documentElement.classList.contains('a11y-lite-mode')) return;
+        goTo(gIdx + 1, true);
+      }, 4500);
+    }
+
+    galTrack.addEventListener('transitionend', () => {
+      if (gIdx === N) {
+        galTrack.classList.add('no-anim');
+        gIdx = 0;
+        galTrack.style.transform = 'translateX(0%)';
+        void galTrack.offsetWidth;
+        galTrack.classList.remove('no-anim');
+      }
+    });
+
+    galNext?.addEventListener('click', () => { goTo(gIdx >= N ? 1 : gIdx + 1, true); scheduleAuto(); });
+    galPrev?.addEventListener('click', () => { goTo(gIdx <= 0 ? N - 1 : gIdx - 1, true); scheduleAuto(); });
+    galPause?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      galCard.classList.toggle('is-paused', userPaused);
+      galPause.setAttribute('aria-pressed', String(userPaused));
+      galPause.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      document.getElementById('gal-ic-pause')?.toggleAttribute('hidden', userPaused);
+      document.getElementById('gal-ic-play')?.toggleAttribute('hidden', !userPaused);
+      if (!userPaused) restartProgress();
+    });
+
+    galCard.addEventListener('click', e => {
+      const btn = e.target.closest('[data-gal-idx]');
+      if (!btn) return;
+      goTo(Number(btn.dataset.galIdx), true);
+      scheduleAuto();
+    });
+
+    galCard.addEventListener('mouseenter', () => { hovered = true; });
+    galCard.addEventListener('mouseleave', () => { hovered = false; });
+
+    // Touch swipe support on mobile
+    let swipeStartX = 0;
+    galStage.addEventListener('pointerdown', e => { swipeStartX = e.clientX; });
+    galStage.addEventListener('pointerup', e => {
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) > 42) {
+        if (dx < 0) goTo(gIdx >= N ? 1 : gIdx + 1, true);
+        else goTo(gIdx <= 0 ? N - 1 : gIdx - 1, true);
+        scheduleAuto();
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+      }, { threshold: 0.1 }).observe(galCard);
+    }
+
+    window.syncGalleryLang = () => syncMeta(gIdx % N, false);
+    syncMeta(0, false);
+    restartProgress();
+    scheduleAuto();
   }
 
   // Hero Bengal Delta SVG: Auto 5s Weather Cycle + Offscreen Auto-Pause + On-Demand Parallax
