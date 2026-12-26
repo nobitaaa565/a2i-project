@@ -1240,52 +1240,6 @@ document.addEventListener('DOMContentLoaded', () => {
     syncNavbarTheme();
   }
 
-  // Smart Side-Aware Scrolling:
-  // Hover LEFT -> only left column scrolls (right rail stays pinned).
-  // Hover RIGHT -> both right rail and left column scroll together 1:1.
-  const wsGrid = document.querySelector('.workspace-grid');
-  const wsMain = document.querySelector('.workspace-main');
-  const rail = document.querySelector('.civic-rail');
-  if (wsGrid && wsMain && rail) {
-    const MAX_TOP = 92;
-    let railTop = MAX_TOP;
-    let lastY = window.scrollY;
-    let pointerOnRight = false;
-
-    const trackSide = e => {
-      if (window.innerWidth <= 1180) { pointerOnRight = false; return; }
-      const mainRect = wsMain.getBoundingClientRect();
-      pointerOnRight = e.clientX >= mainRect.right;
-    };
-    window.addEventListener('pointermove', trackSide, { passive: true });
-    window.addEventListener('wheel', trackSide, { passive: true });
-
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      const dy = y - lastY;
-      lastY = y;
-
-      if (window.innerWidth <= 1180) {
-        rail.style.top = '';
-        railTop = MAX_TOP;
-        return;
-      }
-
-      const gridTop = wsGrid.getBoundingClientRect().top;
-      if (gridTop > MAX_TOP) {
-        railTop = MAX_TOP;
-        rail.style.top = `${MAX_TOP}px`;
-        return;
-      }
-
-      if (pointerOnRight) {
-        const minTop = Math.min(MAX_TOP, window.innerHeight - rail.offsetHeight - 24);
-        railTop = Math.max(minTop, Math.min(MAX_TOP, railTop - dy));
-        rail.style.top = `${railTop}px`;
-      }
-    }, { passive: true });
-  }
-
   // Ministry Activities & Photo Gallery — Smooth Auto-Sliding Right-to-Left Carousel (with touch swipe & offscreen auto-pause)
   const GALLERY_SLIDES = [
     {

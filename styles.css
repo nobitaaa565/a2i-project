@@ -938,7 +938,7 @@ html.high-contrast .p-card::before { background: #000000; }
 }
 .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--grid-gap); align-items: start; }
 .workspace-main { display: flex; flex-direction: column; gap: var(--grid-gap); }
-.civic-rail { display: flex; flex-direction: column; gap: var(--grid-gap); position: sticky; top: 92px; }
+.civic-rail { display: flex; flex-direction: column; gap: var(--grid-gap); position: static; }
 
 .surface-panel, .rail-card {
   background: var(--white-pure); border: 1px solid var(--border-warm); border-radius: var(--r-md);
@@ -1727,6 +1727,7 @@ html.high-contrast .p-card::before { background: #000000; }
   #notices { order: 2; }
   #directory { order: 3; }
   #helplines { display: none !important; }
+  #agencies-rail { display: none !important; }
   #agencies { order: 4; width: 100%; }
   .panel-top { gap: 10px; margin-bottom: 12px; }
   .notices-top { flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
@@ -2113,9 +2114,10 @@ html.high-contrast .p-card::before { background: #000000; }
 .gal-dot.is-active { width: 22px; background: var(--brand); }
 
 /* ==========================================================================
-   5C. SUBORDINATE AGENCIES & IMPORTANT LINKS BAND (#F1ECE0)
+   5C. SUBORDINATE AGENCIES & IMPORTANT LINKS BAND (Mobile-only below Gallery; Desktop uses Right Rail)
    ========================================================================== */
 .agencies-band {
+  display: none;
   position: relative;
   z-index: 1;
   background: rgba(241, 236, 224, 0.85);
@@ -2188,7 +2190,7 @@ html.high-contrast .p-card::before { background: #000000; }
   .gal-thumbs { display: none; }
   .gal-dots { display: flex; margin-top: 4px; }
 
-  .agencies-band { padding-block: 14px 18px; }
+  .agencies-band { display: block; padding-block: 14px 18px; }
   .ag-band-head { margin-bottom: 10px; }
   .ag-band-head h2 { font-size: 1.06rem; }
   .ag-grid { grid-template-columns: 1fr; gap: 8px; }
