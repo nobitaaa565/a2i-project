@@ -1,0 +1,1278 @@
+// MOPME website2 — Interactive civic portal logic (EN + বাংলা, Auto Lite Mode, All Accessibility Tools)
+
+const PERSONA_SERVICES = {
+  teachers: [
+    { id: 'teacher-transfer', bg: '#E9F7EE', svg: '<path d="M16 3l4 4-4 4V8H5V6h11V3z" fill="#028533"/><path d="M8 21l-4-4 4-4v3h11v2H8v3z" fill="#0EA5E9"/>', title: { en: 'Online Teacher Transfer', bn: 'অনলাইন শিক্ষক বদলি' }, desc: { en: 'Apply & track transfer', bn: 'বদলির আবেদন ও অগ্রগতি' }, href: '#pathways' },
+    { id: 'ipemis', bg: '#EEF2FF', svg: '<path d="M12 2L2 7l10 5 10-5-10-5z" fill="#4F46E5"/><path d="M2 12l10 5 10-5v3l-10 5-10-5v-3z" fill="#10B981"/>', title: { en: 'IPEMIS School Portal', bn: 'আইপিইএমআইএস পোর্টাল' }, desc: { en: 'School & teacher records', bn: 'বিদ্যালয় ও শিক্ষক তথ্য' }, href: '#pathways' },
+    { id: 'gradation', bg: '#FFF7ED', svg: '<rect x="3" y="13" width="4.5" height="8" rx="1.2" fill="#0EA5E9"/><rect x="9.75" y="9" width="4.5" height="12" rx="1.2" fill="#F59E0B"/><rect x="16.5" y="4" width="4.5" height="17" rx="1.2" fill="#028533"/>', title: { en: 'Integrated Gradation', bn: 'সমন্বিত গ্রেডেশন তালিকা' }, desc: { en: 'Seniority & promotion list', bn: 'জ্যেষ্ঠতা ও পদোন্নতি তালিকা' }, href: '#pathways' },
+    { id: 'ex-leave', bg: '#E6F7F4', svg: '<circle cx="12" cy="12" r="9.5" fill="#0D9488"/><path d="M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z" stroke="#CCFBF1" stroke-width="1.5" fill="none"/>', title: { en: 'Ex-Bangladesh Leave & NOC', bn: 'বহিঃবাংলাদেশ ছুটি ও এনওসি' }, desc: { en: 'Foreign travel GO & NOC', bn: 'বিদেশ ভ্রমণের জিও ও এনওসি' }, href: '#pathways' },
+  ],
+  students: [
+    { id: 'scholarship', bg: '#FEFCE8', svg: '<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5-4.7-4.6 6.5-.9L12 2.5z" fill="#F59E0B"/>', title: { en: 'Scholarship Results', bn: 'বৃত্তি পরীক্ষার ফলাফল' }, desc: { en: 'PECE & merit lookup', bn: 'বৃত্তির ব্যক্তিগত ফলাফল' }, href: '#pathways' },
+    { id: 'stipend', bg: '#E9F7EE', svg: '<path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.6 8 10.8 4.6-1.2 8-5.7 8-10.8V5.5L12 2z" fill="#028533"/><path d="M9 12l2 2 4-4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>', title: { en: 'Stipend & School Info', bn: 'উপবৃত্তি ও বিদ্যালয় তথ্য' }, desc: { en: 'District schools & circulars', bn: 'উপবৃত্তি ও বিদ্যালয় নির্দেশনা' }, href: '#notices' },
+    { id: 'citizen-charter', bg: '#E6F7F4', svg: '<circle cx="9" cy="8" r="3.5" fill="#0D9488"/><path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5v1h-13v-1z" fill="#028533"/><circle cx="16.8" cy="9" r="2.7" fill="#14B8A6"/>', title: { en: 'Citizen Charter', bn: 'সিটিজেন চার্টার' }, desc: { en: 'Service timelines & rights', bn: 'সেবার সময়সীমা ও অধিকার' }, href: '#directory' },
+    { id: 'grs', bg: '#F5F3FF', svg: '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#7C3AED"/><rect x="11" y="7" width="2" height="5.5" rx="1" fill="#FFFFFF"/><circle cx="12" cy="14.8" r="1.25" fill="#FDE047"/>', title: { en: 'Parent Feedback & GRS', bn: 'মতামত ও অভিযোগ (GRS)' }, desc: { en: 'Submit online grievance', bn: 'অনলাইনে অভিযোগ দাখিল' }, href: '#directory' },
+  ],
+  officers: [
+    { id: 'pds', bg: '#EFF6FF', svg: '<circle cx="10" cy="8" r="4" fill="#2563EB"/><path d="M3 20c0-3.5 3.1-6 7-6s7 2.5 7 6v1H3v-1z" fill="#028533"/><circle cx="18" cy="11" r="3" fill="#10B981"/>', title: { en: 'Field Officer PDS', bn: 'কর্মকর্তাদের পিডিএস' }, desc: { en: 'Upazila & district profiles', bn: 'মাঠ পর্যায়ের পিডিএস তথ্য' }, href: '#pathways' },
+    { id: 'estore', bg: '#FFF7ED', svg: '<path d="M12 2L3 6.5v11L12 22l9-4.5v-11L12 2z" fill="#EA580C"/><path d="M12 11.5L3 6.5l9-4.5 9 4.5-9 5z" fill="#FDBA74"/>', title: { en: 'e-Store Management', bn: 'ই-স্টোর ব্যবস্থাপনা' }, desc: { en: 'Inventory & distribution', bn: 'সরঞ্জাম মজুত ও বিতরণ' }, href: '#pathways' },
+    { id: 'rti', bg: '#EFF6FF', svg: '<circle cx="12" cy="12" r="9.5" fill="#2563EB"/><circle cx="12" cy="7.5" r="1.5" fill="#93C5FD"/><rect x="10.8" y="10.5" width="2.4" height="6.5" rx="1.2" fill="#FFFFFF"/>', title: { en: 'Right to Information (RTI)', bn: 'তথ্য অধিকার (RTI)' }, desc: { en: 'Officers & request forms', bn: 'তথ্য কর্মকর্তা ও ফরম' }, href: '#directory' },
+    { id: 'gpms', bg: '#E9F7EE', svg: '<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#028533"/><rect x="7" y="10" width="8" height="2" rx="1" fill="#FFFFFF"/><rect x="7" y="14" width="6" height="2" rx="1" fill="#86EFAC"/>', title: { en: 'GPMS & NIS Reports', bn: 'জিপিএমএস ও শুদ্ধাচার' }, desc: { en: 'APA results & work-plans', bn: 'এপিএ ফলাফল ও কর্মপরিকল্পনা' }, href: '#directory' },
+  ],
+};
+
+const BULLETINS = {
+  notices: [
+    {
+      date: { en: '22 Dec 2026', bn: '২২ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Joining Endorsement', bn: 'যোগদানপত্র' },
+      isNew: true,
+      title: {
+        en: 'Joining Endorsement — Ms. Jannatul Ferdous Swarna, Statistics Officer, Ministry of Primary and Mass Education.',
+        bn: 'যোগদানপত্রের পৃষ্ঠাংকন — জনাব জান্নাতুল ফেরদৌস স্বর্ণা, পরিসংখ্যান কর্মকর্তা, প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়।',
+      },
+    },
+    {
+      date: { en: '15 Dec 2026', bn: '১৫ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Ex-Bangladesh Leave', bn: 'বহিঃবাংলাদেশ ছুটি' },
+      isNew: false,
+      title: {
+        en: 'Earned leave (Ex-Bangladesh) granted to Mr. Md. Akhtarul Islam, Upazila Primary Education Officer, Bhurungamari, Kurigram for Holy Umrah.',
+        bn: 'জনাব মোঃ আখতারুল ইসলাম, উপজেলা প্রাথমিক শিক্ষা অফিসার, ভূরুঙ্গামারী, কুড়িগ্রাম-কে পবিত্র ওমরা পালনের জন্য বহিঃবাংলাদেশ অর্জিত ছুটি মঞ্জুর।',
+      },
+    },
+    {
+      date: { en: '14 Dec 2026', bn: '১৪ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Appointment', bn: 'নিয়োগ ও পদায়ন' },
+      isNew: false,
+      title: {
+        en: 'Appointment and posting order for PTI Instructor positions under the Directorate of Primary Education (DPE).',
+        bn: 'প্রাথমিক শিক্ষা অধিদপ্তরের পিটিআই ইন্সট্রাক্টর পদে নিয়োগপূর্বক পদায়ন সংক্রান্ত প্রজ্ঞাপন।',
+      },
+    },
+    {
+      date: { en: '14 Dec 2026', bn: '১৪ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Appointment', bn: 'নিয়োগ ও পদায়ন' },
+      isNew: false,
+      title: {
+        en: 'Appointment and posting order for Assistant Director positions under the Bureau of Non-Formal Education (BNFE).',
+        bn: 'উপানুষ্ঠানিক শিক্ষা ব্যুরোর সহকারী পরিচালক পদে নিয়োগপূর্বক পদায়ন সংক্রান্ত প্রজ্ঞাপন।',
+      },
+    },
+  ],
+  circulars: [
+    {
+      date: { en: '11 Dec 2026', bn: '১১ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Policy', bn: 'নীতিমালা' },
+      isNew: false,
+      title: {
+        en: 'Revised operational guidelines for primary school academic supply distribution and IPEMIS inventory tracking (2027).',
+        bn: '২০২৭ শিক্ষাবর্ষের প্রাথমিক বিদ্যালয়ের শিক্ষা উপকরণ বিতরণ ও আইপিইএমআইএস মজুত ব্যবস্থাপনা সংক্রান্ত সংশোধিত নির্দেশিকা।',
+      },
+    },
+    {
+      date: { en: '08 Dec 2026', bn: '০৮ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Scholarship', bn: 'বৃত্তি পরীক্ষা' },
+      isNew: false,
+      title: {
+        en: 'Notification regarding Primary Scholarship Examination result verification and upazila merit lists.',
+        bn: 'প্রাথমিক বৃত্তি পরীক্ষার ফলাফল যাচাইকরণ এবং উপজেলাভিত্তিক মেধাতালিকা সংক্রান্ত পরিপত্র।',
+      },
+    },
+  ],
+  orders: [
+    {
+      date: { en: '10 Dec 2026', bn: '১০ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Office Order', bn: 'অফিস আদেশ' },
+      isNew: false,
+      title: {
+        en: 'Formation of Divisional Monitoring Committees for Primary Education Development Program (PEDP-4).',
+        bn: 'প্রাথমিক শিক্ষা উন্নয়ন কর্মসূচি (পিইডিপি-৪) এর বিভাগীয় পরিবীক্ষণ কমিটি গঠন সংক্রান্ত অফিস আদেশ।',
+      },
+    },
+    {
+      date: { en: '05 Dec 2026', bn: '০৫ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Transfer', bn: 'পদায়ন' },
+      isNew: false,
+      title: {
+        en: 'Joining endorsement and posting order for Assistant Upazila Education Officers (Batch 2026).',
+        bn: 'সহকারী উপজেলা শিক্ষা অফিসারদের (ব্যাচ ২০২৬) যোগদান ও পদায়ন সংক্রান্ত অফিস আদেশ।',
+      },
+    },
+  ],
+  news: [
+    {
+      date: { en: '18 Dec 2026', bn: '১৮ ডিসেম্বর ২০২৬' },
+      cat: { en: 'Highlight', bn: 'মূল সংবাদ' },
+      isNew: true,
+      title: {
+        en: 'PEDP-4 Annual Primary School Census (APSC) 2026 national summary and IPEMIS verification guidelines published.',
+        bn: 'পিইডিপি-৪ বার্ষিক প্রাথমিক বিদ্যালয় শুমারি (এপিএসসি) ২০২৬ সারসংক্ষেপ ও আইপিইএমআইএস যাচাই নির্দেশিকা প্রকাশিত।',
+      },
+    },
+  ],
+};
+
+const DIRECTORY = [
+  {
+    group: 'orders', bg: '#E9F7EE',
+    svg: '<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#028533"/><path d="M14 2v5h5l-5-5z" fill="#86EFAC"/><rect x="7" y="10" width="7" height="1.8" rx="0.9" fill="#FFFFFF"/><rect x="7" y="13.5" width="9" height="1.8" rx="0.9" fill="#FFFFFF"/><circle cx="15.5" cy="17.5" r="2.3" fill="#F59E0B"/>',
+    title: { en: 'GO / Circular / Notice / Order', bn: 'প্রজ্ঞাপন, পরিপত্র ও অফিস আদেশ' },
+    links: [{ en: 'Government Order', bn: 'প্রজ্ঞাপন ও পরিপত্র' }, { en: 'Office Order', bn: 'অফিস আদেশ' }, { en: 'Ex-Bangladesh GO / NOC for Passport', bn: 'বিদেশ ভ্রমণের জিও ও পাসপোর্ট এনওসি' }, { en: 'Tender / Circular / Notice', bn: 'দরপত্র, নিয়োগ ও অন্যান্য বিজ্ঞপ্তি' }]
+  },
+  {
+    group: 'orders', bg: '#EEF2FF',
+    svg: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 16.5v-11z" fill="#4F46E5"/><path d="M6.5 16.5H20V20a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 1 0-5z" fill="#10B981"/><rect x="8" y="6.5" width="8" height="1.8" rx="0.9" fill="#E0E7FF"/><rect x="8" y="10" width="6" height="1.8" rx="0.9" fill="#C7D2FE"/>',
+    title: { en: 'Laws, Rules, Policies & Publications', bn: 'আইন, বিধি, নীতিমালা ও প্রকাশনা' },
+    links: [{ en: 'Acts & Rules', bn: 'আইন ও বিধিমালাসমূহ' }, { en: 'Policies / Guidelines / Manuals', bn: 'নীতিমালা, নির্দেশিকা ও ম্যানুয়াল' }, { en: 'Annual Report', bn: 'বার্ষিক প্রতিবেদন' }, { en: 'Other Publications', bn: 'অন্যান্য প্রকাশনা' }]
+  },
+  {
+    group: 'orders', bg: '#F0FDF4',
+    svg: '<rect x="3" y="4" width="18" height="12" rx="2.5" fill="#028533"/><rect x="5.5" y="6.5" width="13" height="7" rx="1" fill="#DCFCE7"/><path d="M9.5 9.8l1.6 1.6 3.4-3.4" stroke="#028533" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 19.5h8" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round"/><rect x="10.8" y="16" width="2.4" height="3.5" fill="#7C3AED"/>',
+    title: { en: 'e-Service', bn: 'নাগরিক ই-সেবা' },
+    links: [{ en: 'IPEMIS System', bn: 'আইপিইএমআইএস সিস্টেম' }, { en: 'Online Teachers Transfer', bn: 'অনলাইন শিক্ষক বদলি' }, { en: 'Ex-Leave Management System', bn: 'বহিঃবাংলাদেশ ছুটি ব্যবস্থাপনা' }, { en: 'Integrated Gradation Management', bn: 'সমন্বিত গ্রেডেশন ব্যবস্থাপনা' }]
+  },
+  {
+    group: 'accountability', bg: '#E6F7F4',
+    svg: '<circle cx="9" cy="8" r="3.5" fill="#0D9488"/><path d="M2.5 19.5c0-3.2 2.9-5.5 6.5-5.5s6.5 2.3 6.5 5.5v1h-13v-1z" fill="#028533"/><circle cx="16.8" cy="9" r="2.7" fill="#14B8A6"/><path d="M15 14.3c2.8.3 5.5 2.1 5.5 5.2v1h-4.8v-1c0-2-.3-3.7-.7-5.2z" fill="#0F766E"/>',
+    title: { en: 'Citizen Charter', bn: 'সিটিজেন চার্টার' },
+    links: [{ en: 'Citizen Charter', bn: 'মন্ত্রণালয়ের সিটিজেন চার্টার' }, { en: 'Focal Point / Committee', bn: 'ফোকাল পয়েন্ট ও পরিবীক্ষণ কমিটি' }, { en: 'Quarterly / Annual Monitoring Report', bn: 'ত্রৈমাসিক ও বার্ষিক মূল্যায়ন প্রতিবেদন' }, { en: 'Laws / Policies / Circulars', bn: 'আইন, বিধি ও পরিপত্রসমূহ' }]
+  },
+  {
+    group: 'accountability', bg: '#FFF7ED',
+    svg: '<rect x="3" y="13" width="4.2" height="8" rx="1.2" fill="#0EA5E9"/><rect x="9.9" y="9" width="4.2" height="12" rx="1.2" fill="#F59E0B"/><rect x="16.8" y="4" width="4.2" height="17" rx="1.2" fill="#028533"/><path d="M4.5 9.5L10.5 5.5L14 7.5L19.5 2.5" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    title: { en: 'Governance Performance Monitoring (GPMS)', bn: 'সরকারি কর্মসম্পাদন পরিবীক্ষণ (GPMS)' },
+    links: [{ en: 'GPMS Guidelines / Team / Focal Point', bn: 'জিপিএমএস নির্দেশিকা ও ফোকাল পয়েন্ট' }, { en: 'GPMS & Result', bn: 'স্ব স্ব অফিসের জিপিএমএস ও ফলাফল' }, { en: 'Monitoring & Evaluation Report', bn: 'পরিবীক্ষণ ও মূল্যায়ন প্রতিবেদন' }, { en: 'GPMS Software Link', bn: 'জিপিএমএস সফটওয়্যার লিংক' }]
+  },
+  {
+    group: 'accountability', bg: '#FEF2F2',
+    svg: '<path d="M12 2L4 5.5v6.2c0 5.1 3.4 9.6 8 10.8 4.6-1.2 8-5.7 8-10.8V5.5L12 2z" fill="#028533"/><circle cx="12" cy="11.5" r="4.6" fill="#DC2626"/><path d="M9.8 11.6l1.5 1.6 3-3.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    title: { en: 'National Integrity Strategy (NIS)', bn: 'জাতীয় শুদ্ধাচার কৌশল (NIS)' },
+    links: [{ en: 'NIS Annual Work-plan', bn: 'শুদ্ধাচার কৌশল কর্মপরিকল্পনা' }, { en: 'Quarterly Progress', bn: 'ত্রৈমাসিক বাস্তবায়ন অগ্রগতি' }, { en: 'GO / Policy / Circular / Minutes', bn: 'প্রজ্ঞাপন, নীতিমালা ও কার্যবিবরণী' }, { en: 'NIS Focal Point', bn: 'শুদ্ধাচার ফোকাল পয়েন্ট ও কমিটি' }]
+  },
+  {
+    group: 'accountability', bg: '#F5F3FF',
+    svg: '<path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#7C3AED"/><rect x="11" y="7" width="2" height="5.5" rx="1" fill="#FFFFFF"/><circle cx="12" cy="14.8" r="1.25" fill="#FDE047"/>',
+    title: { en: 'Grievance Redress System (GRS)', bn: 'অভিযোগ প্রতিকার ব্যবস্থাপনা (GRS)' },
+    links: [{ en: 'GRS Officers', bn: 'অভিযোগ নিষ্পত্তি ও আপিল কর্মকর্তা' }, { en: 'Monthly / Quarterly / Annual Report', bn: 'মাসিক ও বার্ষিক পরিবীক্ষণ প্রতিবেদন' }, { en: 'Grievance Submission', bn: 'অনলাইনে অভিযোগ দাখিল' }, { en: 'Laws / Rules / Policies / Guidelines', bn: 'অভিযোগ প্রতিকার বিধি ও নির্দেশিকা' }]
+  },
+  {
+    group: 'accountability', bg: '#EFF6FF',
+    svg: '<circle cx="12" cy="12" r="9.5" fill="#2563EB"/><circle cx="12" cy="7.5" r="1.5" fill="#93C5FD"/><rect x="10.8" y="10.5" width="2.4" height="6.5" rx="1.2" fill="#FFFFFF"/><circle cx="18.2" cy="5.8" r="2.6" fill="#10B981"/>',
+    title: { en: 'Right to Information (RTI)', bn: 'তথ্য অধিকার (RTI)' },
+    links: [{ en: 'Responsible Officer & Appellate Authority', bn: 'তথ্য প্রদানকারী ও আপিল কর্মকর্তা' }, { en: 'Act / Rules / Guidelines', bn: 'তথ্য অধিকার আইন, বিধি ও নির্দেশিকা' }, { en: 'Proactively Disclosed Information', bn: 'স্বতঃপ্রণোদিত প্রকাশযোগ্য তথ্যসমূহ' }, { en: 'Application / Appeal / Complain Forms', bn: 'তথ্য প্রাপ্তির আবেদন ও আপিল ফরম' }]
+  },
+  {
+    group: 'innovation', bg: '#FEFCE8',
+    svg: '<path d="M12 2a7 7 0 0 0-4.4 12.4c.7.6 1.1 1.4 1.2 2.3h6.4c.1-.9.5-1.7 1.2-2.3A7 7 0 0 0 12 2z" fill="#F59E0B"/><path d="M12 5a4 4 0 0 1 3.4 2" stroke="#FEF08A" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="9" y="17.8" width="6" height="2" rx="1" fill="#028533"/><rect x="10" y="20.5" width="4" height="1.8" rx="0.9" fill="#015821"/>',
+    title: { en: 'Innovation Activity', bn: 'ইনোভেশন কার্যক্রম' },
+    links: [{ en: 'Notification / Policies / Publication / Report', bn: 'প্রজ্ঞাপন, নীতিমালা ও প্রতিবেদন' }, { en: 'Innovation Team', bn: 'ইনোভেশন টিম' }, { en: 'Innovation Workplan', bn: 'ইনোভেশন কর্মপরিকল্পনা' }, { en: 'Innovative Services', bn: 'উদ্ভাবনী সেবাসমূহ' }]
+  },
+  {
+    group: 'innovation', bg: '#ECFDF5',
+    svg: '<circle cx="12" cy="12" r="9.5" fill="#059669"/><path d="M7.5 12.2l3 3 6-6.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="18" cy="18" r="3" fill="#F59E0B"/>',
+    title: { en: 'Service Simplification', bn: 'সেবা সহজিকরণ' },
+    links: [{ en: 'Service Simplification Manual', bn: 'সেবা সহজিকরণ ম্যানুয়াল' }, { en: 'List of Simplified Services', bn: 'সহজিকৃত সেবার তালিকা' }]
+  },
+  {
+    group: 'innovation', bg: '#F0FDF4',
+    svg: '<circle cx="10.5" cy="13.5" r="7.2" fill="#028533"/><text x="10.5" y="16.8" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Bengali, sans-serif" font-size="11" font-weight="700">৳</text><rect x="14" y="4" width="7" height="2.2" rx="1.1" fill="#7C3AED"/><rect x="15.5" y="7.5" width="5.5" height="2.2" rx="1.1" fill="#10B981"/>',
+    title: { en: 'Budget & Tender', bn: 'বাজেট ও প্রকল্প' },
+    links: [{ en: 'Budget', bn: 'বাজেট' }, { en: 'Annual Procurement Plan', bn: 'বার্ষিক ক্রয় পরিকল্পনা' }, { en: 'Other Budget Information', bn: 'অন্যান্য বাজেট তথ্য' }, { en: 'Procurement Documents', bn: 'ক্রয় সংক্রান্ত নথিপত্র' }]
+  },
+  {
+    group: 'innovation', bg: '#FFF1F2',
+    svg: '<circle cx="12" cy="12" r="9" fill="none" stroke="#E11D48" stroke-width="3.2" stroke-dasharray="10 47"/><circle cx="12" cy="12" r="9" fill="none" stroke="#028533" stroke-width="3.2" stroke-dasharray="12 45" stroke-dashoffset="-11"/><circle cx="12" cy="12" r="9" fill="none" stroke="#2563EB" stroke-width="3.2" stroke-dasharray="12 45" stroke-dashoffset="-24"/><circle cx="12" cy="12" r="9" fill="none" stroke="#F59E0B" stroke-width="3.2" stroke-dasharray="12 45" stroke-dashoffset="-37"/><circle cx="12" cy="12" r="4.5" fill="#028533"/><circle cx="12" cy="12" r="2" fill="#DC2626"/>',
+    title: { en: 'SDG and Dev Plan', bn: 'এসডিজি ও উন্নয়ন কর্মপরিকল্পনা' },
+    links: [{ en: 'SDGs of Ministry', bn: 'মন্ত্রণালয়ের এসডিজি' }, { en: 'SDG Focal / Alternative Focal Point', bn: 'এসডিজি ফোকাল পয়েন্ট' }, { en: 'Action Plan', bn: 'কর্মপরিকল্পনা' }, { en: 'SDG Tracker', bn: 'এসডিজি ট্র্যাকার' }]
+  },
+  {
+    group: 'innovation', bg: '#F8FAFC',
+    svg: '<rect x="3" y="3" width="8" height="8" rx="2.2" fill="#028533"/><rect x="13" y="3" width="8" height="8" rx="2.2" fill="#0EA5E9"/><rect x="3" y="13" width="8" height="8" rx="2.2" fill="#F59E0B"/><rect x="13" y="13" width="8" height="8" rx="2.2" fill="#7C3AED"/>',
+    title: { en: 'Various', bn: 'বিবিধ' },
+    links: [{ en: 'Nationalization', bn: 'জাতীয়করণ' }, { en: 'Recruitment', bn: 'নিয়োগ' }, { en: 'Important Books in the Library', bn: 'গ্রন্থাগারের গুরুত্বপূর্ণ বই' }, { en: 'Others', bn: 'অন্যান্য' }]
+  },
+];
+
+const BOOKS = [
+  { title: { en: 'Pre-Primary', bn: 'প্রাক-প্রাথমিক' }, subjects: { en: 'Primer & Activity Books', bn: 'আমার বই ও অনুশীলন খাতা' }, count: { en: '2 PDFs', bn: '২টি পিডিএফ' }, sp: '#0D9488' },
+  { title: { en: 'Class 1', bn: '১ম শ্রেণি' }, subjects: { en: 'Bangla, English & Math', bn: 'বাংলা, ইংরেজি ও গণিত' }, count: { en: '3 PDFs', bn: '৩টি পিডিএফ' }, sp: '#028533' },
+  { title: { en: 'Class 2', bn: '২য় শ্রেণি' }, subjects: { en: 'Bangla, English & Math', bn: 'বাংলা, ইংরেজি ও গণিত' }, count: { en: '3 PDFs', bn: '৩টি পিডিএফ' }, sp: '#2563EB' },
+  { title: { en: 'Class 3', bn: '৩য় শ্রেণি' }, subjects: { en: 'Core Subjects & Science', bn: 'বাংলা, ইংরেজি, গণিত ও বিজ্ঞান' }, count: { en: '6 PDFs', bn: '৬টি পিডিএফ' }, sp: '#D97706' },
+  { title: { en: 'Class 4', bn: '৪র্থ শ্রেণি' }, subjects: { en: 'Core Subjects & Science', bn: 'বাংলা, ইংরেজি, গণিত ও বিজ্ঞান' }, count: { en: '6 PDFs', bn: '৬টি পিডিএফ' }, sp: '#7C3AED' },
+  { title: { en: 'Class 5', bn: '৫ম শ্রেণি' }, subjects: { en: 'All Primary Completion Books', bn: 'প্রাথমিক সমাপনীর সকল বই' }, count: { en: '6 PDFs', bn: '৬টি পিডিএফ' }, sp: '#C8102E' },
+];
+
+const BIOS = [
+  { name: 'Dr. A N M Ehsanul Hoque Milon', role: { en: 'Honorable Minister', bn: 'মাননীয় মন্ত্রী' }, bio: { en: 'Leads national policy for 65,566+ government primary schools, universal literacy, and primary education modernization across Bangladesh.', bn: 'দেশের ৬৫,৫৬৬টিরও বেশি সরকারি প্রাথমিক বিদ্যালয়ের নীতি-নির্ধারণ, সর্বজনীন সাক্ষরতা ও প্রাথমিক শিক্ষার মানোন্নয়নে নেতৃত্ব দিচ্ছেন।' } },
+  { name: 'Mr. Bobby Hajjaj', role: { en: 'Honorable State Minister', bn: 'মাননীয় প্রতিমন্ত্রী' }, bio: { en: 'Supports primary curriculum modernization, teacher capacity building, and inclusive digital education delivery.', bn: 'প্রাথমিক শিক্ষাক্রম আধুনিকায়ন, শিক্ষকদের দক্ষতা উন্নয়ন এবং অন্তর্ভুক্তিমূলক ডিজিটাল শিক্ষা নিশ্চিতে কাজ করছেন।' } },
+  { name: 'Md. Daud Miah ndc', role: { en: 'Secretary', bn: 'সচিব' }, bio: { en: 'Oversees ministry administration, PEDP-4 implementation, and field-level primary education governance nationwide.', bn: 'মন্ত্রণালয়ের প্রশাসনিক কার্যক্রম, পিইডিপি-৪ বাস্তবায়ন এবং মাঠ পর্যায়ের প্রাথমিক শিক্ষা ব্যবস্থাপনা তদারকি করছেন।' } },
+];
+
+const DICT = {
+  en: {
+    gov_bar: "Government of the People's Republic of Bangladesh", gov_bar_short: 'Bangladesh Govt', a11y_btn: 'Accessibility',
+    portal_kicker: 'Bangladesh National Portal', portal_go: 'Show', nav_home_code: 'MOPME',
+    brand_title: 'Ministry of Primary & Mass Education', brand_domain: 'mopme.gov.bd', search_placeholder: 'Search portal...',
+    nav_about: 'About', nav_employees: 'Employees', nav_services: 'Services', nav_depts: 'Departments', nav_projects: 'Projects', nav_notices: 'Notices', menu: 'Menu',
+    hero_kicker: 'Ministry of',
+    hero_line1: 'PRIMARY & MASS',
+    hero_line2: 'EDUCATION',
+    hero_lead: 'Official digital gateway for primary school notices, online teacher transfers, IPEMIS, and public education services across Bangladesh.',
+    hero_cta_1: 'Explore Digital Services →', hero_cta_2: 'Latest Notices',
+    kpi_schools: 'Govt Primary Schools', kpi_teachers: 'Teachers & Officers', kpi_districts: 'Coverage Nationwide',
+    live_badge: 'Live Updates', live_pause: 'Pause', live_play: 'Play',
+    quick_title: 'Quick Access', quick_mode_popular: 'Most visited', quick_mode_recent: 'Your recent visits', quick_clear: 'Clear',
+    p_recent: 'Recently Visited', p_teachers: 'Teachers', p_students: 'Parents & Students', p_officers: 'Officers & Citizens',
+    not_title: 'Notice Board',
+    tab_notices: 'Notices', tab_circulars: 'Circulars', tab_orders: 'Office Orders', tab_news: 'News',
+    not_all: 'Browse all notices →', not_updated: 'Verified 24 Dec 2026',
+    dir_eyebrow: 'COMPLETE PORTAL INDEX', dir_title: 'Ministry Services & Public Disclosures',
+    dir_desc: 'All official categories with direct 1-click access to every subsection.',
+    f_all: 'All (13)', f_orders: 'Orders & e-Services', f_account: 'Accountability', f_innov: 'Innovation, Budget & More',
+    books_eyebrow: 'NCTB FREE DIGITAL LIBRARY', books_title: 'Primary Education Textbooks',
+    books_sub: 'Instant free PDF access for students, parents, and teachers from Pre-Primary to Class 5.', books_cta: 'Full Library →',
+    lead_title: 'Ministry Leadership', lead_all: 'All officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
+    help_title: 'Emergency Contacts', help_all: 'All (23)', help_less: 'Less',
+    h_333: 'Govt Info', h_999: 'Emergency', h_102: 'Fire Service',
+    ag_title: 'Subordinate Agencies', mob_home: 'Home',
+    ag_dpe: 'Directorate of Primary Education (DPE) ↗',
+    ag_bnfe: 'Bureau of Non-Formal Education (BNFE) ↗',
+    ag_nape: 'National Academy for Primary Education (NAPE) ↗',
+    ag_cpeimu: 'Compulsory Primary Education Unit (CPEIMU) ↗',
+    ag_skt: 'Shishu Kollyan Trust (SKT) ↗',
+    search_sr: 'Search notices, circulars, or services',
+    lead_name_0: 'Dr. A N M Ehsanul Hoque Milon', lead_name_1: 'Mr. Bobby Hajjaj', lead_name_2: 'Md. Daud Miah ndc',
+    dd_history: 'History & Background', dd_vision: 'Vision & Mission', dd_functions: 'Main Functions', dd_organogram: 'Organogram & Structure',
+    dd_leadership: 'Ministry Leadership', dd_officers: 'Officers Directory', dd_work: 'Work Distribution', dd_grs: 'Info & GRS Officers',
+    dd_transfer: 'Online Teacher Transfer', dd_ipemis: 'IPEMIS Management Portal', dd_scholar: 'Primary Scholarship Results', dd_charter: 'Citizen Charter',
+    dd_dpe: 'Directorate of Primary Education (DPE)', dd_bnfe: 'Bureau of Non-Formal Education (BNFE)', dd_nape: 'National Academy (NAPE)', dd_skt: 'Shishu Kollyan Trust (SKT)',
+    ft_disclaimer: 'All information published on this website is regularly updated by the respective government office. The office makes every effort to ensure that the information is accurate, correct, and reliable.',
+    ft_terms: 'Terms of Use', ft_contact: 'Contact', ft_glance: 'At a Glance', ft_privacy: 'Privacy Policy',
+    ft_updated: 'Site was last updated on: Thursday, December 24, 2026',
+    ft_plan: 'Planning and Implementation: Cabinet Division, a2i, BCC, DOICT, BASIS',
+    ft_support: 'Technical Support',
+    a11y_h: 'Accessibility Tools', a11y_sub: 'Display, vision, and low-bandwidth controls', a11y_size: 'Text Size', a11y_dec: 'Font Decrease (A−)', a11y_inc: 'Font Increase (A+)',
+    sw_mono: 'Monochrome', sw_inv: 'Invert Colors', sw_hc: 'High Contrast', sw_cur: 'Big Cursor', sw_lnk: 'Highlight Links', sw_hdg: 'Highlight Headings', sw_gd: 'Reading Guide', sw_lt: 'Reduce Animations (Lite Mode)',
+    a11y_speak: 'Read Aloud', a11y_reset: 'Reset All', a11y_nvda: 'Download Free Screen Reader (NVDA) ↗',
+  },
+  bn: {
+    gov_bar: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার', gov_bar_short: 'বাংলাদেশ সরকার', a11y_btn: 'অ্যাক্সেসিবিলিটি',
+    portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন', portal_go: 'যান', nav_home_code: 'হোম',
+    brand_title: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়', brand_domain: 'mopme.gov.bd', search_placeholder: 'পোর্টাল অনুসন্ধান করুন...',
+    nav_about: 'পরিচিতি', nav_employees: 'জনবল', nav_services: 'সেবাসমূহ', nav_depts: 'অধীনস্থ দপ্তর', nav_projects: 'প্রকল্প', nav_notices: 'নোটিশ', menu: 'মেনু',
+    hero_kicker: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',
+    hero_line1: 'প্রাথমিক ও গণশিক্ষা',
+    hero_line2: 'মন্ত্রণালয়',
+    hero_lead: 'প্রাথমিক বিদ্যালয়ের নোটিশ, অনলাইন শিক্ষক বদলি, আইপিইএমআইএস এবং সরকারি প্রাথমিক শিক্ষাসেবার একক ডিজিটাল প্রবেশদ্বার।',
+    hero_cta_1: 'ডিজিটাল সেবা দেখুন →', hero_cta_2: 'সর্বশেষ নোটিশ',
+    kpi_schools: 'সরকারি প্রাথমিক বিদ্যালয়', kpi_teachers: 'শিক্ষক ও কর্মকর্তা', kpi_districts: 'সারাদেশে কার্যক্রম',
+    live_badge: 'সর্বশেষ আপডেট', live_pause: 'বিরতি', live_play: 'চালু',
+    quick_title: 'দ্রুত সেবা', quick_mode_popular: 'সর্বাধিক ব্যবহৃত', quick_mode_recent: 'আপনার সম্প্রতি দেখা', quick_clear: 'মুছুন',
+    p_recent: 'সম্প্রতি দেখা', p_teachers: 'শিক্ষকবৃন্দ', p_students: 'অভিভাবক ও শিক্ষার্থী', p_officers: 'কর্মকর্তা ও নাগরিক',
+    not_title: 'নোটিশ বোর্ড',
+    tab_notices: 'নোটিশ', tab_circulars: 'পরিপত্র', tab_orders: 'অফিস আদেশ', tab_news: 'খবর',
+    not_all: 'সকল নোটিশ দেখুন →', not_updated: 'হালনাগাদ ২৪ ডিসেম্বর ২০২৬',
+    dir_eyebrow: 'সম্পূর্ণ পোর্টাল সূচি', dir_title: 'মন্ত্রণালয়ের সেবাসমূহ ও প্রকাশযোগ্য তথ্য',
+    dir_desc: 'প্রতিটি বিভাগের সকল উপ-বিভাগে সরাসরি এক-ক্লিক প্রবেশাধিকার।',
+    f_all: 'সকল (১৩)', f_orders: 'আদেশ ও ই-সেবা', f_account: 'জবাবদিহিতা', f_innov: 'উদ্ভাবন, বাজেট ও অন্যান্য',
+    books_eyebrow: 'এনসিটিবি বিনামূল্যের ডিজিটাল লাইব্রেরি', books_title: 'প্রাথমিক শিক্ষার পাঠ্যপুস্তক',
+    books_sub: 'প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল সরকারি পাঠ্যবইয়ের সরাসরি পিডিএফ।', books_cta: 'সম্পূর্ণ লাইব্রেরি →',
+    lead_title: 'মন্ত্রণালয়ের নেতৃত্ব', lead_all: 'কর্মকর্তাদের তালিকা →', role_minister: 'মাননীয় মন্ত্রী', role_state: 'মাননীয় প্রতিমন্ত্রী', role_secretary: 'সচিব', details_btn: 'বিস্তারিত',
+    help_title: 'জরুরি যোগাযোগ', help_all: 'সকল (২৩)', help_less: 'সংক্ষিপ্ত',
+    h_333: 'সরকারি তথ্য', h_999: 'জরুরি সেবা', h_102: 'ফায়ার সার্ভিস',
+    ag_title: 'অধীনস্থ দপ্তরসমূহ', mob_home: 'হোম',
+    ag_dpe: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) ↗',
+    ag_bnfe: 'উপানুষ্ঠানিক শিক্ষা ব্যুরো (BNFE) ↗',
+    ag_nape: 'জাতীয় প্রাথমিক শিক্ষা একাডেমি (NAPE) ↗',
+    ag_cpeimu: 'বাধ্যতামূলক প্রাথমিক শিক্ষা বাস্তবায়ন ইউনিট (CPEIMU) ↗',
+    ag_skt: 'শিশু কল্যাণ ট্রাস্ট (SKT) ↗',
+    search_sr: 'নোটিশ, পরিপত্র বা সেবা অনুসন্ধান করুন',
+    lead_name_0: 'ড. আ ন ম এহছানুল হক মিলন', lead_name_1: 'জনাব ববি হাজ্জাজ', lead_name_2: 'মোঃ দাউদ মিয়া এনডিসি',
+    dd_history: 'ইতিহাস ও পটভূমি', dd_vision: 'রূপকল্প ও অভিলক্ষ্য', dd_functions: 'প্রধান কার্যাবলি', dd_organogram: 'সাংগঠনিক কাঠামো',
+    dd_leadership: 'মন্ত্রণালয়ের নেতৃত্ব', dd_officers: 'কর্মকর্তাবৃন্দের তালিকা', dd_work: 'কর্মবণ্টন', dd_grs: 'তথ্য ও জিআরএস কর্মকর্তা',
+    dd_transfer: 'অনলাইন শিক্ষক বদলি', dd_ipemis: 'আইপিইএমআইএস পোর্টাল', dd_scholar: 'প্রাথমিক বৃত্তির ফলাফল', dd_charter: 'সিটিজেন চার্টার',
+    dd_dpe: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE)', dd_bnfe: 'উপানুষ্ঠানিক শিক্ষা ব্যুরো (BNFE)', dd_nape: 'জাতীয় প্রাথমিক শিক্ষা একাডেমি (NAPE)', dd_skt: 'শিশু কল্যাণ ট্রাস্ট (SKT)',
+    ft_disclaimer: 'এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট সরকারি দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের নির্ভুলতা ও নির্ভরযোগ্যতা নিশ্চিত করতে দপ্তর সর্বাত্মক চেষ্টা করে।',
+    ft_terms: 'ব্যবহারের শর্তাবলি', ft_contact: 'যোগাযোগ', ft_glance: 'একনজরে', ft_privacy: 'গোপনীয়তা নীতিমালা',
+    ft_updated: 'সাইটটি শেষ হালনাগাদ করা হয়েছে: বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬',
+    ft_plan: 'পরিকল্পনা ও বাস্তবায়নে: মন্ত্রিপরিষদ বিভাগ, এটুআই, বিসিসি, ডিওআইসিটি ও বেসিস',
+    ft_support: 'কারিগরি সহায়তায়',
+    a11y_h: 'অ্যাক্সেসিবিলিটি টুলস', a11y_sub: 'দৃষ্টি ও কম গতির ইন্টারনেট নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার', a11y_dec: 'অক্ষর ছোট (A−)', a11y_inc: 'অক্ষর বড় (A+)',
+    sw_mono: 'মনোক্রোম (সাদাকালো)', sw_inv: 'রঙ উল্টান', sw_hc: 'উচ্চ কনট্রাস্ট', sw_cur: 'বড় কার্সার', sw_lnk: 'লিংক হাইলাইট', sw_hdg: 'শিরোনাম হাইলাইট', sw_gd: 'রিডিং গাইড', sw_lt: 'অ্যানিমেশন কমান (লাইট মোড)',
+    a11y_speak: 'পাতাটি শুনুন', a11y_reset: 'রিসেট করুন', a11y_nvda: 'বিনামূল্যে স্ক্রিন রিডার ডাউনলোড (NVDA) ↗',
+  },
+};
+
+let lang = 'en';
+let persona = 'teachers';
+let activeTab = 'notices';
+let dirFilter = 'all';
+let dirExpanded = false;
+let query = '';
+let scale = 1;
+
+const RECENT_KEY = 'mopme_recent_links_v1';
+function loadRecent() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch { return []; }
+}
+function saveRecent(item) {
+  try {
+    const list = loadRecent().filter(x => x.id !== item.id);
+    list.unshift(item);
+    localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 4)));
+  } catch {}
+}
+
+function renderTicker() {
+  const track = document.getElementById('ticker-track');
+  if (!track) return;
+  const rows = [...BULLETINS.notices, ...BULLETINS.news];
+  const html = rows.map(b => `
+    <a href="notices.html" class="ticker-item">
+      <span class="ticker-date mono">${b.date[lang]}</span>
+      <span>${b.title[lang]}</span>
+    </a>
+    <span class="ticker-sep" aria-hidden="true">•</span>
+  `).join('');
+  track.innerHTML = html + html;
+}
+
+function syncPersonaTabs() {
+  const rec = loadRecent();
+  const recTab = document.getElementById('tab-recent');
+  const clearBtn = document.getElementById('quick-clear-btn');
+  const pill = document.getElementById('quick-mode-pill');
+  if (recTab) recTab.hidden = rec.length === 0;
+  if (persona === 'recent' && rec.length === 0) persona = 'teachers';
+  document.querySelectorAll('[data-persona]').forEach(b => {
+    const active = b.dataset.persona === persona;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+  if (clearBtn) clearBtn.hidden = !(persona === 'recent' && rec.length > 0);
+  if (pill) pill.textContent = persona === 'recent' ? DICT[lang].quick_mode_recent : DICT[lang].quick_mode_popular;
+}
+
+function renderPersona() {
+  syncPersonaTabs();
+  const el = document.getElementById('persona-grid');
+  const items = persona === 'recent' ? loadRecent() : PERSONA_SERVICES[persona];
+  el.innerHTML = items.map(s => `
+    <a href="${s.href || '#pathways'}" class="p-card" data-track-id="${s.id}">
+      <div class="p-card-top">
+        <span class="p-icon" style="background:${s.bg || '#E9F7EE'}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></span>
+        <span class="p-arr" aria-hidden="true">↗</span>
+      </div>
+      <h3>${s.title[lang]}</h3>
+      <p>${s.desc[lang]}</p>
+    </a>
+  `).join('');
+
+  el.querySelectorAll('[data-track-id]').forEach(a => {
+    a.addEventListener('click', () => {
+      const found = items.find(x => x.id === a.dataset.trackId);
+      if (found) {
+        saveRecent(found);
+        syncPersonaTabs();
+      }
+    });
+  });
+}
+
+function renderBulletins() {
+  const ul = document.getElementById('bulletin-list');
+  const fb = document.getElementById('search-feedback');
+  const prevTxt = lang === 'bn' ? 'প্রিভিউ' : 'Preview';
+  const pdfTxt = lang === 'bn' ? 'পিডিএফ ↓' : 'PDF ↓';
+
+  const items = query
+    ? Object.values(BULLETINS).flat().filter(b => (b.title.en + b.title.bn + b.cat.en + b.cat.bn).toLowerCase().includes(query.toLowerCase()))
+    : BULLETINS[activeTab];
+
+  fb.textContent = query ? (lang === 'bn' ? `"${query}"-এর জন্য ${items.length}টি ফলাফল।` : `${items.length} notice(s) matching "${query}".`) : '';
+  if (!items.length) {
+    ul.innerHTML = `<li class="b-row"><p class="b-title">${lang === 'bn' ? 'কোনো নোটিশ পাওয়া যায়নি।' : 'No matching notices found.'}</p></li>`;
+    return;
+  }
+
+  ul.innerHTML = items.map((b) => {
+    const qParam = encodeURIComponent(b.title.en.split(' ')[0]);
+    const href = `notices.html?cat=${encodeURIComponent(activeTab)}`;
+    return `
+    <li class="b-row">
+      <div class="b-date-col">
+        <span class="b-date-line mono">${b.isNew ? '<span class="new-dot" aria-hidden="true"></span>' : ''}<span>${b.date[lang]}</span></span>
+        <span class="b-cat ${b.isNew ? 'is-new' : ''}">${b.cat[lang]}</span>
+      </div>
+      <div class="b-body">
+        <a href="${href}" class="b-title-btn">${b.title[lang]}</a>
+      </div>
+      <div class="b-acts">
+        <a href="${href}" class="act-btn">${prevTxt}</a>
+        <a href="${href}" class="act-btn is-pdf">${pdfTxt}</a>
+      </div>
+    </li>
+  `;
+  }).join('');
+}
+
+function renderDirectory() {
+  const el = document.getElementById('dir-grid');
+  const moreWrap = document.getElementById('dir-more-wrap');
+  const moreBtn = document.getElementById('dir-more-btn');
+  const moreTxt = document.getElementById('dir-more-text');
+  const allRows = dirFilter === 'all' ? DIRECTORY : DIRECTORY.filter(d => d.group === dirFilter);
+  const canCollapse = dirFilter === 'all' && allRows.length > 6;
+  const rows = canCollapse && !dirExpanded ? allRows.slice(0, 6) : allRows;
+
+  el.innerHTML = rows.map(c => `
+    <article class="dir-card">
+      <div class="dir-head">
+        <span class="dir-icon-badge" style="background:${c.bg}"><svg class="ic-filled" viewBox="0 0 24 24" aria-hidden="true">${c.svg}</svg></span>
+        <h3>${c.title[lang]}</h3>
+      </div>
+      <ul class="dir-links" role="list">
+        ${c.links.map(l => `<li><a href="#directory" class="dir-link"><span>${l[lang]}</span><span aria-hidden="true">→</span></a></li>`).join('')}
+      </ul>
+    </article>
+  `).join('');
+
+  if (moreWrap && moreBtn && moreTxt) {
+    moreWrap.hidden = !canCollapse;
+    moreBtn.setAttribute('aria-expanded', String(dirExpanded));
+    const hiddenCount = allRows.length - 6;
+    moreTxt.textContent = dirExpanded
+      ? (lang === 'bn' ? 'কম দেখান' : 'Show fewer sections')
+      : (lang === 'bn' ? `আরও ${hiddenCount}টি বিভাগ দেখুন (মোট ১৩)` : `Show all 13 sections (+${hiddenCount} more)`);
+  }
+}
+
+function renderBooks() {
+  const el = document.getElementById('books-grid');
+  if (!el) return;
+}
+
+function setLanguage(next) {
+  lang = next;
+  try { localStorage.setItem('mopme_lang_v1', next); } catch {}
+  document.documentElement.lang = next;
+  const d = DICT[next];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
+  });
+  const searchEl = document.getElementById('site-search');
+  if (searchEl && d.search_placeholder) searchEl.placeholder = d.search_placeholder;
+  const lt = document.getElementById('lang-text');
+  lt.textContent = next === 'en' ? 'বাংলা' : 'English';
+  lt.lang = next === 'en' ? 'bn' : 'en';
+  renderTicker();
+  renderPersona();
+  renderBulletins();
+  renderDirectory();
+  renderBooks();
+  if (window.renderPortalSwitcher) window.renderPortalSwitcher();
+  if (window.syncHeroCounters) window.syncHeroCounters();
+  if (window.renderMoreHelplines) window.renderMoreHelplines();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedLang = localStorage.getItem('mopme_lang_v1');
+    if (savedLang === 'bn' || savedLang === 'en') lang = savedLang;
+  } catch {}
+  // Returning users automatically land on their Previously Visited links; new users see Most Visited by category
+  if (loadRecent().length > 0) persona = 'recent';
+  if (lang === 'bn') {
+    setLanguage('bn');
+  } else {
+    renderTicker();
+    renderPersona();
+    renderBulletins();
+    renderDirectory();
+    renderBooks();
+  }
+
+  // Live Updates Icon-Only Pause/Play toggle
+  const tickerEl = document.querySelector('.live-ticker');
+  const tickerBtn = document.getElementById('ticker-toggle');
+  const icPause = document.getElementById('ticker-ic-pause');
+  const icPlay = document.getElementById('ticker-ic-play');
+  if (tickerEl && tickerBtn) {
+    tickerBtn.addEventListener('click', () => {
+      const paused = tickerEl.classList.toggle('is-paused');
+      tickerBtn.setAttribute('aria-pressed', String(paused));
+      tickerBtn.setAttribute('aria-label', paused ? 'Play live updates' : 'Pause live updates');
+      if (icPause) icPause.hidden = paused;
+      if (icPlay) icPlay.hidden = !paused;
+    });
+  }
+
+  // Clear Recent History button
+  const clearRecentBtn = document.getElementById('quick-clear-btn');
+  if (clearRecentBtn) {
+    clearRecentBtn.addEventListener('click', () => {
+      try { localStorage.removeItem(RECENT_KEY); } catch {}
+      persona = 'teachers';
+      renderPersona();
+    });
+  }
+
+  // Track clicks on Directory subsection links into Recently Visited too
+  document.getElementById('dir-grid')?.addEventListener('click', e => {
+    const link = e.target.closest('.dir-link');
+    if (!link) return;
+    const card = link.closest('.dir-card');
+    const cardTitle = card?.querySelector('h3')?.textContent?.trim() || 'Service';
+    const linkText = link.querySelector('span')?.textContent?.trim() || cardTitle;
+    const matched = DIRECTORY.find(d => d.title.en === cardTitle || d.title.bn === cardTitle);
+    const matchedLink = matched?.links.find(l => l.en === linkText || l.bn === linkText);
+    if (matched && matchedLink) {
+      saveRecent({
+        id: `dir-${matchedLink.en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+        bg: matched.bg,
+        svg: matched.svg,
+        title: matchedLink,
+        desc: matched.title,
+        href: '#directory',
+      });
+      syncPersonaTabs();
+    }
+  });
+
+  document.getElementById('lang-btn').addEventListener('click', () => setLanguage(lang === 'en' ? 'bn' : 'en'));
+
+  document.querySelectorAll('[data-persona]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-persona]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+      persona = btn.dataset.persona;
+      renderPersona();
+    });
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+      activeTab = btn.dataset.tab; query = '';
+      document.getElementById('site-search').value = '';
+      renderBulletins();
+    });
+  });
+
+  document.querySelectorAll('[data-dir]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-dir]').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      dirFilter = btn.dataset.dir;
+      renderDirectory();
+    });
+  });
+
+  const dirMoreBtn = document.getElementById('dir-more-btn');
+  if (dirMoreBtn) {
+    dirMoreBtn.addEventListener('click', () => {
+      dirExpanded = !dirExpanded;
+      renderDirectory();
+    });
+  }
+
+  const SEARCH_ITEMS = [
+    { label: 'Online Teacher Transfer', tag: 'e-Service', target: '#pathways', q: '' },
+    { label: 'IPEMIS School Portal', tag: 'e-Service', target: '#pathways', q: '' },
+    { label: 'Joining Endorsement (22 Dec 2026)', tag: 'Notice', target: '#notices', q: 'Joining' },
+    { label: 'Ex-Bangladesh Leave & Passport NOC', tag: 'Notice', target: '#notices', q: 'Leave' },
+    { label: 'PTI Instructor Appointment Order', tag: 'Notice', target: '#notices', q: 'PTI' },
+    { label: 'All Notices & Official Circulars Archive', tag: 'Page', href: 'notices.html', q: '' },
+    { label: 'Citizen Charter & Right to Information', tag: 'Directory', target: '#directory', q: '' },
+    { label: 'Emergency Helplines (333 / 999 / 102)', tag: 'Helpline', target: '#helplines', q: '' },
+  ];
+  const sIn = document.getElementById('site-search');
+  const sug = document.getElementById('sug-list');
+  let sugIdx = -1;
+
+  function showSug(val) {
+    const q = val.trim().toLowerCase();
+    const list = q ? SEARCH_ITEMS.filter(x => (x.label + x.tag).toLowerCase().includes(q)) : SEARCH_ITEMS.slice(0, 6);
+    sug.innerHTML = list.length
+      ? list.map((m, i) => `<li class="sug-item" role="option" data-si="${i}"><span>${m.label}</span><span class="sug-tag">${m.tag}</span></li>`).join('')
+      : `<li class="sug-item"><span>Press Enter to search notices for "${val}"</span></li>`;
+    sug.querySelectorAll('[data-si]').forEach(li => {
+      li.addEventListener('mousedown', e => {
+        e.preventDefault();
+        const item = list[Number(li.dataset.si)];
+        sIn.value = item.label;
+        if (item.href) { window.location.href = item.href; return; }
+        if (item.q) { query = item.q; renderBulletins(); }
+        sug.hidden = true; sIn.setAttribute('aria-expanded', 'false');
+        document.querySelector(item.target)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    sugIdx = -1; sug.hidden = false; sIn.setAttribute('aria-expanded', 'true');
+  }
+  sIn.addEventListener('focus', () => showSug(sIn.value));
+  sIn.addEventListener('input', () => { query = sIn.value.trim(); renderBulletins(); showSug(sIn.value); });
+  sIn.addEventListener('blur', () => setTimeout(() => { sug.hidden = true; sIn.setAttribute('aria-expanded', 'false'); }, 150));
+  sIn.addEventListener('keydown', e => {
+    const rows = Array.from(sug.querySelectorAll('[data-si]'));
+    if (sug.hidden || !rows.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); sugIdx = (sugIdx + 1) % rows.length; rows.forEach((r, i) => r.classList.toggle('is-active', i === sugIdx)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sugIdx = (sugIdx - 1 + rows.length) % rows.length; rows.forEach((r, i) => r.classList.toggle('is-active', i === sugIdx)); }
+    else if (e.key === 'Enter' && sugIdx >= 0) { e.preventDefault(); rows[sugIdx].dispatchEvent(new MouseEvent('mousedown')); }
+    else if (e.key === 'Escape') { sug.hidden = true; sIn.setAttribute('aria-expanded', 'false'); }
+  });
+  document.getElementById('search-form').addEventListener('submit', e => {
+    e.preventDefault(); query = sIn.value.trim(); renderBulletins(); sug.hidden = true;
+    document.getElementById('notices').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  const vp = document.getElementById('lead-viewport');
+  const track = document.getElementById('lead-track');
+  const orig = Array.from(track.querySelectorAll('.lead-slide'));
+  if (orig.length > 1) {
+    const clone = orig[0].cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+    let li = 0, paused = false;
+    vp.addEventListener('mouseenter', () => { paused = true; });
+    vp.addEventListener('mouseleave', () => { paused = false; });
+    vp.addEventListener('focusin', () => { paused = true; });
+    vp.addEventListener('focusout', () => { paused = false; });
+    track.addEventListener('transitionend', () => {
+      if (li === orig.length) {
+        track.classList.add('no-anim'); li = 0; track.style.transform = 'translateX(0%)';
+        track.offsetHeight; track.classList.remove('no-anim');
+      }
+    });
+    setInterval(() => {
+      if (paused || document.documentElement.classList.contains('a11y-lite-mode')) return;
+      li++; track.style.transform = `translateX(-${li * 100}%)`;
+    }, 4200);
+  }
+  track.addEventListener('click', e => {
+    const btn = e.target.closest('[data-bio-idx]');
+    if (!btn) return;
+    const b = BIOS[Number(btn.dataset.bioIdx)];
+    const dlg = document.getElementById('preview-dialog');
+    document.getElementById('modal-badge').textContent = b.role[lang];
+    document.getElementById('modal-title').textContent = b.name;
+    document.getElementById('modal-desc').textContent = b.bio[lang];
+    document.getElementById('modal-pdf').hidden = true;
+    dlg.showModal();
+  });
+
+  const dlg = document.getElementById('preview-dialog');
+  document.getElementById('modal-close').addEventListener('click', () => dlg.close());
+  document.getElementById('modal-cancel').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // Complete Accessibility Suite + Draggable Magnetic Edge-Snap FAB + Compact Popover
+  const aPop = document.getElementById('a11y-pop');
+  const aFab = document.getElementById('a11y-fab');
+  const aFabCount = document.getElementById('a11y-fab-count');
+  const aOpen = document.getElementById('a11y-open');
+  const aClose = document.getElementById('a11y-close');
+  const aCount = document.getElementById('a11y-count');
+  const aStatus = document.getElementById('a11y-status');
+  const scaleOut = document.getElementById('scale-readout');
+  const ruler = document.getElementById('reading-ruler');
+  const sws = Array.from(document.querySelectorAll('.sw'));
+  const CLS = { monochrome: 'a11y-monochrome', invert: 'a11y-invert', 'high-contrast': 'high-contrast', 'big-cursor': 'a11y-big-cursor', 'highlight-links': 'a11y-highlight-links', 'highlight-headings': 'a11y-highlight-headings', 'lite-mode': 'a11y-lite-mode' };
+
+  function syncBadge() {
+    let n = sws.filter(s => s.checked).length + (Math.abs(scale - 1) > 0.01 ? 1 : 0);
+    aCount.textContent = String(n); aCount.hidden = n === 0;
+    if (aFabCount) { aFabCount.textContent = String(n); aFabCount.hidden = n === 0; }
+  }
+  function setScale(v) {
+    scale = Math.max(0.85, Math.min(1.35, +v.toFixed(2)));
+    document.documentElement.style.setProperty('--font-scale', scale);
+    scaleOut.textContent = `${Math.round(scale * 100)}%`;
+    syncBadge();
+  }
+  function applyOpt(opt, on) {
+    if (opt === 'reading-guide') ruler.hidden = !on;
+    else if (CLS[opt]) document.documentElement.classList.toggle(CLS[opt], on);
+    syncBadge();
+  }
+
+  const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const lowEndHardware =
+    (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 && (!navigator.deviceMemory || navigator.deviceMemory <= 4));
+  if ((c && (c.saveData || ['slow-2g', '2g', '3g'].includes(c.effectiveType))) || lowEndHardware || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lt = document.getElementById('sw-lt');
+    if (lt) { lt.checked = true; applyOpt('lite-mode', true); }
+  }
+
+  sws.forEach(sw => sw.addEventListener('change', () => {
+    applyOpt(sw.dataset.opt, sw.checked);
+    aStatus.textContent = `${sw.dataset.opt} ${sw.checked ? 'on' : 'off'}`;
+  }));
+  window.addEventListener('pointermove', e => { if (!ruler.hidden) ruler.style.top = `${e.clientY}px`; });
+
+  // Draggable Magnetic Edge-Snap Logic (auto-glues to left or right edge; bottom-right on mobile so it never covers content)
+  const getVW = () => document.documentElement.clientWidth || window.innerWidth;
+  const getVH = () => document.documentElement.clientHeight || window.innerHeight;
+  const getFabSize = () => (getVW() <= 680 ? 44 : 52);
+  const EDGE_GAP = 14;
+  const FAB_KEY = 'mopme_a11y_fab_pos_v1';
+  let fabSide = 'right';
+  let fabTop = getVW() <= 680 ? getVH() - 62 : Math.round(getVH() * 0.56);
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAB_KEY) || 'null');
+    if (saved && (saved.side === 'left' || saved.side === 'right')) {
+      fabSide = saved.side;
+      fabTop = Number(saved.top) || fabTop;
+    }
+  } catch {}
+
+  const clampTop = y => Math.max(70, Math.min(getVH() - getFabSize() - 16, y));
+  const getEdgeLeft = side => (side === 'left' ? EDGE_GAP : getVW() - getFabSize() - EDGE_GAP);
+
+  function positionPop() {
+    if (!aPop || aPop.hidden || !aFab) return;
+    const vw = getVW(), vh = getVH();
+    const isMob = vw <= 680;
+    const popW = isMob ? vw - 24 : Math.min(322, vw - 24);
+    const popH = aPop.offsetHeight || 310;
+    const left = isMob
+      ? 12
+      : fabSide === 'left'
+        ? Math.min(vw - popW - 12, EDGE_GAP + getFabSize() + 10)
+        : Math.max(12, vw - EDGE_GAP - getFabSize() - 10 - popW);
+    const top = isMob
+      ? Math.max(60, vh - popH - getFabSize() - 28)
+      : Math.max(76, Math.min(vh - popH - 14, fabTop - Math.round(popH / 2) + 26));
+    aPop.style.left = `${left}px`;
+    aPop.style.top = `${top}px`;
+    aPop.style.transformOrigin = isMob ? 'bottom center' : (fabSide === 'left' ? 'left center' : 'right center');
+  }
+
+  function snapFab(side, top, animate = true) {
+    if (!aFab) return;
+    fabSide = side;
+    fabTop = clampTop(top);
+    aFab.classList.toggle('is-snapping', animate);
+    aFab.style.left = `${getEdgeLeft(fabSide)}px`;
+    aFab.style.top = `${fabTop}px`;
+    try { localStorage.setItem(FAB_KEY, JSON.stringify({ side: fabSide, top: fabTop })); } catch {}
+    if (!aPop.hidden) positionPop();
+  }
+
+  const openA11y = () => {
+    aPop.hidden = false;
+    aOpen?.setAttribute('aria-expanded', 'true');
+    aFab?.setAttribute('aria-expanded', 'true');
+    positionPop();
+    aClose?.focus();
+  };
+  const closeA11y = () => {
+    aPop.hidden = true;
+    aOpen?.setAttribute('aria-expanded', 'false');
+    aFab?.setAttribute('aria-expanded', 'false');
+  };
+  const toggleA11y = () => (aPop.hidden ? openA11y() : closeA11y());
+
+  if (aFab) {
+    snapFab(fabSide, fabTop, false);
+    let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+    aFab.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      const r = aFab.getBoundingClientRect();
+      origLeft = r.left;
+      origTop = r.top;
+      aFab.classList.remove('is-snapping');
+      aFab.setPointerCapture(e.pointerId);
+    });
+
+    aFab.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) > 6) {
+        moved = true;
+        aFab.classList.add('is-dragging');
+        if (!aPop.hidden) closeA11y();
+      }
+      if (moved) {
+        const nextL = Math.max(8, Math.min(window.innerWidth - getFabSize() - 8, origLeft + dx));
+        const nextT = clampTop(origTop + dy);
+        aFab.style.left = `${nextL}px`;
+        aFab.style.top = `${nextT}px`;
+      }
+    });
+
+    const endDrag = e => {
+      if (!dragging) return;
+      dragging = false;
+      aFab.classList.remove('is-dragging');
+      try { aFab.releasePointerCapture(e.pointerId); } catch {}
+      if (moved) {
+        const r = aFab.getBoundingClientRect();
+        const centerX = r.left + getFabSize() / 2;
+        const targetSide = centerX < window.innerWidth / 2 ? 'left' : 'right';
+        snapFab(targetSide, r.top, true);
+      } else {
+        toggleA11y();
+      }
+    };
+    aFab.addEventListener('pointerup', endDrag);
+    aFab.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', () => snapFab(fabSide, fabTop, false), { passive: true });
+  }
+
+  aOpen?.addEventListener('click', e => { e.stopPropagation(); toggleA11y(); });
+  aClose?.addEventListener('click', closeA11y);
+  document.addEventListener('click', e => {
+    if (!aPop.hidden && !aPop.contains(e.target) && !aFab?.contains(e.target) && !aOpen?.contains(e.target)) {
+      closeA11y();
+    }
+  });
+
+  document.getElementById('q-inc').addEventListener('click', () => setScale(scale + 0.08));
+  document.getElementById('q-dec').addEventListener('click', () => setScale(scale - 0.08));
+  document.getElementById('q-rst').addEventListener('click', () => setScale(1));
+  document.getElementById('a-inc').addEventListener('click', () => setScale(scale + 0.08));
+  document.getElementById('a-dec').addEventListener('click', () => setScale(scale - 0.08));
+  document.getElementById('a11y-reset').addEventListener('click', () => {
+    setScale(1);
+    sws.forEach(s => { s.checked = false; applyOpt(s.dataset.opt, false); });
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    document.getElementById('a11y-speak').setAttribute('aria-pressed', 'false');
+    aStatus.textContent = 'All accessibility settings reset.';
+  });
+  document.getElementById('a11y-speak').addEventListener('click', e => {
+    if (!('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); e.currentTarget.setAttribute('aria-pressed', 'false'); }
+    else {
+      const utt = new SpeechSynthesisUtterance(lang === 'bn'
+        ? 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার। সর্বশেষ নোটিশ ও ডিজিটাল সেবাসমূহ।'
+        : 'Ministry of Primary and Mass Education, Government of Bangladesh. Official notices and digital education services.');
+      utt.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
+      window.speechSynthesis.speak(utt);
+      e.currentTarget.setAttribute('aria-pressed', 'true');
+    }
+  });
+
+  const mDrawer = document.getElementById('mob-drawer');
+  const mOpen = document.getElementById('mob-open');
+  const closeMob = () => { mDrawer.hidden = true; mOpen.setAttribute('aria-expanded', 'false'); mOpen.focus(); };
+  mOpen.addEventListener('click', () => { mDrawer.hidden = false; mOpen.setAttribute('aria-expanded', 'true'); document.getElementById('mob-close')?.focus(); });
+  document.getElementById('mob-close').addEventListener('click', closeMob);
+  document.getElementById('mob-scrim').addEventListener('click', closeMob);
+  mDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+  document.getElementById('mob-open-a11y')?.addEventListener('click', e => { e.stopPropagation(); closeMob(); openA11y(); });
+  document.getElementById('mob-portal-go')?.addEventListener('click', () => {
+    const sel = document.getElementById('mob-portal-sel');
+    if (sel?.value) window.open(sel.value, '_blank', 'noopener');
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!aPop.hidden) closeA11y();
+      if (!mDrawer.hidden) closeMob();
+    }
+  });
+
+  // Bangladesh National Portal Custom Switcher Dropdowns (Left Header)
+  const PORTAL_OFFICES = {
+    ministry: {
+      label: { en: 'Ministry', bn: 'মন্ত্রণালয়' },
+      items: [
+        { label: { en: 'Primary & Mass Ed.', bn: 'প্রাথমিক ও গণশিক্ষা' }, url: 'https://mopme.gov.bd/' },
+        { label: { en: 'Ministry of Education', bn: 'শিক্ষা মন্ত্রণালয়' }, url: 'https://shed.gov.bd/' },
+        { label: { en: 'Ministry of Finance', bn: 'অর্থ মন্ত্রণালয়' }, url: 'https://mof.gov.bd/' },
+        { label: { en: 'Cabinet Division', bn: 'মন্ত্রিপরিষদ বিভাগ' }, url: 'https://cabinet.gov.bd/' },
+      ],
+    },
+    directorate: {
+      label: { en: 'Directorate', bn: 'অধিদপ্তর' },
+      items: [
+        { label: { en: 'Primary Education (DPE)', bn: 'প্রাথমিক শিক্ষা (DPE)' }, url: 'https://dpe.gov.bd/' },
+        { label: { en: 'Non-Formal Ed. (BNFE)', bn: 'উপানুষ্ঠানিক শিক্ষা (BNFE)' }, url: 'https://bnfe.gov.bd/' },
+        { label: { en: 'National Academy (NAPE)', bn: 'ন্যাপ (NAPE)' }, url: 'https://nape.gov.bd/' },
+        { label: { en: 'NCTB Textbooks', bn: 'এনসিটিবি (NCTB)' }, url: 'https://nctb.gov.bd/' },
+      ],
+    },
+    division: {
+      label: { en: 'Division', bn: 'বিভাগ' },
+      items: [
+        { label: { en: 'Dhaka Division', bn: 'ঢাকা বিভাগ' }, url: 'https://dhakadiv.gov.bd/' },
+        { label: { en: 'Chattogram Division', bn: 'চট্টগ্রাম বিভাগ' }, url: 'https://chittagongdiv.gov.bd/' },
+        { label: { en: 'Rajshahi Division', bn: 'রাজশাহী বিভাগ' }, url: 'https://rajshahidiv.gov.bd/' },
+        { label: { en: 'Sylhet Division', bn: 'সিলেট বিভাগ' }, url: 'https://sylhetdiv.gov.bd/' },
+      ],
+    },
+  };
+  let pType = 'ministry';
+  let pOfficeIdx = 0;
+
+  const tWrap = document.querySelector('[data-select="type"]');
+  const oWrap = document.querySelector('[data-select="office"]');
+  const tBtn = document.getElementById('portal-type-btn');
+  const oBtn = document.getElementById('portal-office-btn');
+  const tVal = document.getElementById('portal-type-val');
+  const oVal = document.getElementById('portal-office-val');
+  const tMenu = document.getElementById('portal-type-menu');
+  const oMenu = document.getElementById('portal-office-menu');
+  const goBtn = document.getElementById('portal-go-btn');
+
+  function closePortalMenus() {
+    [tWrap, oWrap].forEach(w => {
+      if (!w) return;
+      w.classList.remove('is-open');
+      w.querySelector('.c-select-btn')?.setAttribute('aria-expanded', 'false');
+      const m = w.querySelector('.c-select-menu');
+      if (m) m.hidden = true;
+    });
+  }
+
+  window.renderPortalSwitcher = function renderPortalSwitcher() {
+    if (!tMenu || !oMenu) return;
+    tVal.textContent = PORTAL_OFFICES[pType].label[lang];
+    const offices = PORTAL_OFFICES[pType].items;
+    if (pOfficeIdx >= offices.length) pOfficeIdx = 0;
+    oVal.textContent = offices[pOfficeIdx].label[lang];
+
+    tMenu.innerHTML = Object.entries(PORTAL_OFFICES).map(([k, v]) => `
+      <li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}">
+        <span>${v.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
+      </li>
+    `).join('');
+
+    oMenu.innerHTML = offices.map((it, i) => `
+      <li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}">
+        <span>${it.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
+      </li>
+    `).join('');
+
+    tMenu.querySelectorAll('[data-pt]').forEach(li => {
+      li.addEventListener('click', () => {
+        pType = li.dataset.pt;
+        pOfficeIdx = 0;
+        renderPortalSwitcher();
+        closePortalMenus();
+      });
+    });
+    oMenu.querySelectorAll('[data-po]').forEach(li => {
+      li.addEventListener('click', () => {
+        pOfficeIdx = Number(li.dataset.po);
+        renderPortalSwitcher();
+        closePortalMenus();
+      });
+    });
+  };
+
+  if (tBtn && oBtn) {
+    window.renderPortalSwitcher();
+    const toggleSel = (wrap, btn, menu) => {
+      const wasOpen = wrap.classList.contains('is-open');
+      closePortalMenus();
+      if (!wasOpen) {
+        wrap.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+        menu.hidden = false;
+      }
+    };
+    tBtn.addEventListener('click', e => { e.stopPropagation(); toggleSel(tWrap, tBtn, tMenu); });
+    oBtn.addEventListener('click', e => { e.stopPropagation(); toggleSel(oWrap, oBtn, oMenu); });
+    document.addEventListener('click', closePortalMenus);
+    goBtn.addEventListener('click', () => {
+      const target = PORTAL_OFFICES[pType].items[pOfficeIdx];
+      if (target?.url) window.open(target.url, '_blank', 'noopener');
+    });
+  }
+
+  // Hero KPI Analog Odometer Drum Counter (digits roll upward; last digit settles very slowly)
+  const counterEls = Array.from(document.querySelectorAll('[data-count-to]'));
+  const EN_DIGITS = '0123456789';
+  const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+  const toLocaleDigit = d => (lang === 'bn' ? BN_DIGITS[d] : EN_DIGITS[d]);
+  const formatCount = n => n.toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US');
+
+  function buildOdometer(el, animate) {
+    const target = Number(el.dataset.countTo);
+    const rawSuffix = el.dataset.countSuffix || '';
+    const suffix = lang === 'bn' ? rawSuffix.replace('Districts', 'জেলা') : rawSuffix;
+    const finalStr = `${formatCount(target)}${suffix}`;
+    el.setAttribute('aria-label', finalStr);
+
+    if (!animate) {
+      el.textContent = finalStr;
+      return;
+    }
+
+    const chars = Array.from(finalStr);
+    const digitPositions = chars.reduce((acc, ch, idx) => {
+      if (EN_DIGITS.includes(ch) || BN_DIGITS.includes(ch)) acc.push(idx);
+      return acc;
+    }, []);
+    const totalDigits = digitPositions.length;
+    const reelsToRoll = [];
+
+    const wrap = document.createElement('span');
+    wrap.className = 'odo';
+    wrap.setAttribute('aria-hidden', 'true');
+
+    chars.forEach((ch, charIdx) => {
+      const enIdx = EN_DIGITS.indexOf(ch);
+      const bnIdx = BN_DIGITS.indexOf(ch);
+      const digitVal = enIdx !== -1 ? enIdx : bnIdx;
+
+      if (digitVal === -1) {
+        const sep = document.createElement('span');
+        sep.className = 'odo-sep';
+        sep.textContent = ch;
+        wrap.appendChild(sep);
+        return;
+      }
+
+      const dOrder = digitPositions.indexOf(charIdx);
+      const isLast = dOrder === totalDigits - 1;
+      const isSecondLast = dOrder === totalDigits - 2;
+      // Progressive mechanical revolutions: leading digits settle early, rightmost rolls extra cycles
+      const extraCycles = dOrder === 0 ? 0 : dOrder < totalDigits - 2 ? 1 : 2;
+      const totalSteps = extraCycles * 10 + (digitVal === 0 && extraCycles === 0 ? 10 : digitVal);
+
+      const col = document.createElement('span');
+      col.className = 'odo-col';
+      const reel = document.createElement('span');
+      reel.className = 'odo-reel';
+
+      for (let s = 0; s <= totalSteps; s++) {
+        const span = document.createElement('span');
+        span.className = 'odo-digit';
+        span.textContent = toLocaleDigit(s % 10);
+        reel.appendChild(span);
+      }
+
+      col.appendChild(reel);
+      wrap.appendChild(col);
+
+      const duration = isLast
+        ? 1650
+        : isSecondLast
+          ? 1750
+          : 1000 + dOrder * 240;
+      const easing = isLast
+        ? 'cubic-bezier(0.22, 0.65, 0.35, 1)'
+        : 'cubic-bezier(0.18, 0.88, 0.24, 1)';
+      reelsToRoll.push({ reel, totalSteps, duration, easing, isLast });
+    });
+
+    el.innerHTML = '';
+    el.appendChild(wrap);
+
+    // Trigger upward drum roll; last digit does a 2-stage mechanical settle (last 2 digits creep very slowly)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        reelsToRoll.forEach(({ reel, totalSteps, duration, easing, isLast }) => {
+          if (isLast && totalSteps >= 2) {
+            const fastSteps = totalSteps - 2;
+            reel.style.transition = `transform ${duration}ms ${easing}`;
+            reel.style.transform = `translateY(-${fastSteps * 1.2}em)`;
+            reel.addEventListener('transitionend', () => {
+              // Stage 2: very slow, tactile crawl for the final 2 digits so the user clearly detects it stopping
+              reel.style.transition = 'transform 1650ms cubic-bezier(0.16, 0.84, 0.28, 1)';
+              reel.style.transform = `translateY(-${totalSteps * 1.2}em)`;
+            }, { once: true });
+          } else {
+            reel.style.transition = `transform ${duration}ms ${easing}`;
+            reel.style.transform = `translateY(-${totalSteps * 1.2}em)`;
+          }
+        });
+      });
+    });
+  }
+
+  window.syncHeroCounters = function syncHeroCounters() {
+    counterEls.forEach(el => buildOdometer(el, false));
+  };
+
+  if (counterEls.length) {
+    const skipAnim =
+      document.documentElement.classList.contains('a11y-lite-mode') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    counterEls.forEach(el => buildOdometer(el, !skipAnim));
+  }
+
+  // Emergency Contacts Inline Expand (all 20 additional official helplines from live mopme.gov.bd)
+  const MORE_HELPLINES = [
+    { num: '16107', bnNum: '১৬১০৭', en: 'BRTA Service Portal (BSP)', bn: 'বিআরটিএ সার্ভিস পোর্টাল (বিএসপি)' },
+    { num: '103', bnNum: '১০৩', en: 'Supreme Court Helpline', bn: 'সুপ্রীম কোর্ট হেল্পলাইন' },
+    { num: '109', bnNum: '১০৯', en: 'Women & Child Violence Prevention', bn: 'নারী ও শিশু নির্যাতন প্রতিরোধ' },
+    { num: '106', bnNum: '১০৬', en: 'Anti-Corruption Commission (ACC)', bn: 'দুদক' },
+    { num: '1090', bnNum: '১০৯০', en: 'Disaster Early Warning', bn: 'দুর্যোগের আগাম বার্তা' },
+    { num: '16122', bnNum: '১৬১২২', en: 'Smart Land Services', bn: 'স্মার্ট ভূমি সেবা' },
+    { num: '1098', bnNum: '১০৯৮', en: 'Child Helpline', bn: 'শিশু সহায়তা লাইন' },
+    { num: '16109', bnNum: '১৬১০৯', en: 'Bangladesh Employees Welfare Board', bn: 'বাংলাদেশ কর্মচারী কল্যাণ বোর্ড হটলাইন' },
+    { num: '01908888888', bnNum: '০১৯০৮৮৮৮৮৮৮', en: 'Narcotics Control Hotline', bn: 'মাদকদ্রব্য নিয়ন্ত্রণ হটলাইন' },
+    { num: '16113', bnNum: '১৬১১৩', en: 'Inland Water Transport Emergency', bn: 'জরুরী অভ্যন্তরীণ নৌ-পরিবহন হটলাইন' },
+    { num: '16445', bnNum: '১৬৪৪৫', en: 'Passport Services Hotline', bn: 'পাসপোর্ট বাতায়ন হটলাইন' },
+    { num: '16171', bnNum: '১৬১৭১', en: 'Freedom Fighters Welfare Trust', bn: 'বাংলাদেশ মুক্তিযোদ্ধা কল্যাণ ট্রাস্ট' },
+    { num: '16135', bnNum: '১৬১৩৫', en: 'Expatriate Call Center', bn: 'প্রবাসী কল সেন্টার' },
+    { num: '16575', bnNum: '১৬৫৭৫', en: 'e-GP Emergency Hotline', bn: 'ই-জিপি ইমার্জেন্সি হটলাইন' },
+    { num: '100', bnNum: '১০০', en: 'Telecommunication Services', bn: 'বাংলাদেশ টেলিযোগাযোগ সেবা হটলাইন' },
+    { num: '16999', bnNum: '১৬৯৯৯', en: 'Power Division Services', bn: 'বিদ্যুৎ বিভাগ সেবা হটলাইন' },
+    { num: '16699', bnNum: '১৬৬৯৯', en: 'Legal Aid Helpline', bn: 'লিগ্যাল এইড হেল্পলাইন' },
+    { num: '16357', bnNum: '১৬৩৫৭', en: 'Workers Helpline', bn: 'শ্রমিক হেল্পলাইন' },
+    { num: '16131', bnNum: '১৬১৩১', en: 'Universal Pension Scheme', bn: 'সর্বজনীন পেনশন স্কিম হটলাইন' },
+    { num: '16111', bnNum: '১৬১১১', en: 'Bangladesh Coast Guard', bn: 'বাংলাদেশ কোস্ট গার্ড হটলাইন' },
+  ];
+  const helpToggle = document.getElementById('help-toggle');
+  const helpMoreList = document.getElementById('help-more-list');
+  let helpExpanded = false;
+
+  window.renderMoreHelplines = function renderMoreHelplines() {
+    if (!helpMoreList || !helpToggle) return;
+    helpMoreList.innerHTML = MORE_HELPLINES.map(h => `
+      <li>
+        <a href="tel:${h.num}" class="help-more-row">
+          <span>${h[lang]}</span>
+          <span class="mono help-more-num">${lang === 'bn' ? h.bnNum : h.num}</span>
+        </a>
+      </li>
+    `).join('');
+    const lbl = helpToggle.querySelector('span');
+    if (lbl) lbl.textContent = helpExpanded ? DICT[lang].help_less : DICT[lang].help_all;
+  };
+
+  if (helpToggle && helpMoreList) {
+    window.renderMoreHelplines();
+    helpToggle.addEventListener('click', () => {
+      helpExpanded = !helpExpanded;
+      helpMoreList.hidden = !helpExpanded;
+      helpToggle.setAttribute('aria-expanded', String(helpExpanded));
+      window.renderMoreHelplines();
+    });
+  }
+
+  // Header Hero-Color Grab Effect: once scrolled past the hero, navbar sweeps up the hero emerald theme & rounds bottom corners
+  const navbarEl = document.querySelector('.navbar');
+  const heroEl = document.querySelector('.civic-hero');
+  if (navbarEl && heroEl) {
+    const syncNavbarTheme = () => {
+      const heroBottom = heroEl.getBoundingClientRect().bottom;
+      const navH = navbarEl.offsetHeight || 68;
+      navbarEl.classList.toggle('is-scrolled', heroBottom <= navH + 2);
+    };
+    window.addEventListener('scroll', syncNavbarTheme, { passive: true });
+    window.addEventListener('resize', syncNavbarTheme, { passive: true });
+    syncNavbarTheme();
+  }
+
+  // Smart Side-Aware Scrolling:
+  // Hover LEFT -> only left column scrolls (right rail stays pinned).
+  // Hover RIGHT -> both right rail and left column scroll together 1:1.
+  const wsGrid = document.querySelector('.workspace-grid');
+  const wsMain = document.querySelector('.workspace-main');
+  const rail = document.querySelector('.civic-rail');
+  if (wsGrid && wsMain && rail) {
+    const MAX_TOP = 92;
+    let railTop = MAX_TOP;
+    let lastY = window.scrollY;
+    let pointerOnRight = false;
+
+    const trackSide = e => {
+      if (window.innerWidth <= 1180) { pointerOnRight = false; return; }
+      const mainRect = wsMain.getBoundingClientRect();
+      pointerOnRight = e.clientX >= mainRect.right;
+    };
+    window.addEventListener('pointermove', trackSide, { passive: true });
+    window.addEventListener('wheel', trackSide, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+
+      if (window.innerWidth <= 1180) {
+        rail.style.top = '';
+        railTop = MAX_TOP;
+        return;
+      }
+
+      const gridTop = wsGrid.getBoundingClientRect().top;
+      if (gridTop > MAX_TOP) {
+        railTop = MAX_TOP;
+        rail.style.top = `${MAX_TOP}px`;
+        return;
+      }
+
+      if (pointerOnRight) {
+        const minTop = Math.min(MAX_TOP, window.innerHeight - rail.offsetHeight - 24);
+        railTop = Math.max(minTop, Math.min(MAX_TOP, railTop - dy));
+        rail.style.top = `${railTop}px`;
+      }
+    }, { passive: true });
+  }
+
+  // Hero Bengal Delta SVG: Auto 5s Weather Cycle + Offscreen Auto-Pause + On-Demand Parallax
+  const deltaSvg = document.getElementById('deltaSvg');
+  const heroStage = document.getElementById('heroSceneStage');
+  if (deltaSvg && heroStage) {
+    const themes = ['morning', 'golden', 'monsoon'];
+    let themeIdx = 0;
+    let heroInView = true;
+    const motionBlocked = () =>
+      !heroInView ||
+      document.documentElement.classList.contains('a11y-lite-mode') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function applySceneTheme(theme) {
+      themeIdx = Math.max(0, themes.indexOf(theme));
+      deltaSvg.classList.remove('theme-morning', 'theme-golden', 'theme-monsoon');
+      deltaSvg.classList.add(`theme-${theme}`);
+    }
+
+    // Pause all SVG animations automatically whenever hero scrolls off-screen (0% background CPU)
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        heroInView = entries[0].isIntersecting;
+        deltaSvg.classList.toggle('is-paused', !heroInView);
+      }, { threshold: 0.05 }).observe(heroStage);
+    }
+
+    setInterval(() => {
+      if (motionBlocked()) return;
+      themeIdx = (themeIdx + 1) % themes.length;
+      applySceneTheme(themes[themeIdx]);
+    }, 5000);
+
+    // On-demand mouse parallax: desktop fine-pointer only; stops rAF completely when settled
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const pLayers = deltaSvg.querySelectorAll('.parallax-layer');
+      let tX = 0, tY = 0, cX = 0, cY = 0, rafId = 0;
+
+      function tickHeroParallax() {
+        rafId = 0;
+        if (motionBlocked()) return;
+        cX += (tX - cX) * 0.08;
+        cY += (tY - cY) * 0.08;
+        pLayers.forEach(layer => {
+          const depth = parseFloat(layer.dataset.depth || '0');
+          layer.setAttribute('transform', `translate(${(cX * depth).toFixed(2)}, ${(cY * depth).toFixed(2)})`);
+        });
+        if (Math.abs(tX - cX) > 0.05 || Math.abs(tY - cY) > 0.05) {
+          rafId = requestAnimationFrame(tickHeroParallax);
+        }
+      }
+
+      const wakeParallax = () => { if (!rafId && !motionBlocked()) rafId = requestAnimationFrame(tickHeroParallax); };
+      heroStage.addEventListener('pointermove', e => {
+        if (motionBlocked()) return;
+        const rect = heroStage.getBoundingClientRect();
+        tX = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+        tY = ((e.clientY - rect.top) / rect.height - 0.5) * 9;
+        wakeParallax();
+      }, { passive: true });
+      heroStage.addEventListener('pointerleave', () => { tX = 0; tY = 0; wakeParallax(); }, { passive: true });
+    }
+  }
+});
