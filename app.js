@@ -506,8 +506,8 @@ document.addEventListener('DOMContentLoaded', () => {
       tickerBtn.setAttribute('aria-pressed', String(paused));
       tickerBtn.setAttribute('aria-label', lbl);
       tickerBtn.title = lbl;
-      if (icPause) icPause.hidden = paused;
-      if (icPlay) icPlay.hidden = !paused;
+      icPause?.toggleAttribute('hidden', paused);
+      icPlay?.toggleAttribute('hidden', !paused);
     });
   }
 

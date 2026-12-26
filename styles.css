@@ -802,6 +802,10 @@ html[lang="bn"] .hero-kicker {
   transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease), transform 0.16s var(--ease);
 }
 .ticker-ctrl svg[hidden] { display: none; }
+.live-ticker.is-paused #ticker-ic-pause,
+.live-ticker:not(.is-paused) #ticker-ic-play { display: none; }
+.live-ticker.is-paused #ticker-ic-play,
+.live-ticker:not(.is-paused) #ticker-ic-pause { display: block; }
 .ticker-ctrl:hover { border-color: var(--brand); color: var(--brand-deep); background: var(--brand-tint); transform: scale(1.05); }
 .ticker-ctrl[aria-pressed="true"] {
   background: var(--brand);
