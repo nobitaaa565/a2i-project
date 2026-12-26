@@ -653,22 +653,6 @@ document.addEventListener('DOMContentLoaded', () => {
       li++; track.style.transform = `translateX(-${li * 100}%)`;
     }, 4200);
   }
-  track.addEventListener('click', e => {
-    const btn = e.target.closest('[data-bio-idx]');
-    if (!btn) return;
-    const b = BIOS[Number(btn.dataset.bioIdx)];
-    const dlg = document.getElementById('preview-dialog');
-    document.getElementById('modal-badge').textContent = b.role[lang];
-    document.getElementById('modal-title').textContent = b.name;
-    document.getElementById('modal-desc').textContent = b.bio[lang];
-    document.getElementById('modal-pdf').hidden = true;
-    dlg.showModal();
-  });
-
-  const dlg = document.getElementById('preview-dialog');
-  document.getElementById('modal-close').addEventListener('click', () => dlg.close());
-  document.getElementById('modal-cancel').addEventListener('click', () => dlg.close());
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   // Complete Accessibility Suite + Draggable Magnetic Edge-Snap FAB + Compact Popover
   const aPop = document.getElementById('a11y-pop');
