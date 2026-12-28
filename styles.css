@@ -129,6 +129,7 @@ html.high-contrast .civic-hero .btn-light {
   background: #FFFFFF !important;
   color: #000000 !important;
 }
+
 html.high-contrast .footer-skyline {
   background: #FFFFFF !important;
 }
@@ -1075,9 +1076,10 @@ aside [id] {
 
 .hero-emblem-row {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 0.45rem;
 }
 
 .hero-crest {
@@ -3183,26 +3185,52 @@ aside [id] {
   opacity: 1;
 }
 
-.drawer-box > * {
+.drawer-box>* {
   opacity: 0;
   transform: translateX(14px);
   transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.drawer-root.is-open .drawer-box > * {
+.drawer-root.is-open .drawer-box>* {
   opacity: 1;
   transform: translateX(0);
 }
 
-.drawer-root.is-open .drawer-box > :nth-child(1) { transition-delay: 0.04s; }
-.drawer-root.is-open .drawer-box > :nth-child(2) { transition-delay: 0.08s; }
-.drawer-root.is-open .drawer-box > :nth-child(3) { transition-delay: 0.11s; }
-.drawer-root.is-open .drawer-box > :nth-child(4) { transition-delay: 0.14s; }
-.drawer-root.is-open .drawer-box > :nth-child(5) { transition-delay: 0.17s; }
-.drawer-root.is-open .drawer-box > :nth-child(6) { transition-delay: 0.20s; }
-.drawer-root.is-open .drawer-box > :nth-child(7) { transition-delay: 0.23s; }
-.drawer-root.is-open .drawer-box > :nth-child(8) { transition-delay: 0.26s; }
-.drawer-root.is-open .drawer-box > :nth-child(9) { transition-delay: 0.29s; }
+.drawer-root.is-open .drawer-box> :nth-child(1) {
+  transition-delay: 0.04s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(3) {
+  transition-delay: 0.11s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(4) {
+  transition-delay: 0.14s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(5) {
+  transition-delay: 0.17s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(6) {
+  transition-delay: 0.20s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(7) {
+  transition-delay: 0.23s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(8) {
+  transition-delay: 0.26s;
+}
+
+.drawer-root.is-open .drawer-box> :nth-child(9) {
+  transition-delay: 0.29s;
+}
 
 .drawer-head {
   display: flex;
@@ -3294,7 +3322,7 @@ aside [id] {
   transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding-bottom 0.28s ease;
 }
 
-.mob-acc-panel > * {
+.mob-acc-panel>* {
   overflow: hidden;
   min-height: 0;
   transform: translateY(-6px);
@@ -3307,7 +3335,7 @@ aside [id] {
   padding-bottom: 10px;
 }
 
-.mob-acc.is-open .mob-acc-panel > * {
+.mob-acc.is-open .mob-acc-panel>* {
   transform: translateY(0);
 }
 
@@ -3984,7 +4012,7 @@ aside [id] {
     display: none;
   }
 
-  .civic-hero > .wrap.hero-grid {
+  .civic-hero>.wrap.hero-grid {
     position: relative;
     isolation: isolate;
     max-width: none;
@@ -4024,35 +4052,29 @@ aside [id] {
   }
 
   /* Layer 2: Directional top-left & left dark-green shadow over balanced emerald veil */
-  .civic-hero > .wrap.hero-grid::before {
+  .civic-hero>.wrap.hero-grid::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(
-        ellipse 98% 92% at 6% 10%,
+      radial-gradient(ellipse 98% 92% at 6% 10%,
         rgba(2, 26, 14, 0.92) 0%,
         rgba(4, 42, 22, 0.72) 46%,
-        rgba(4, 42, 22, 0.06) 100%
-      ),
-      linear-gradient(
-        98deg,
+        rgba(4, 42, 22, 0.06) 100%),
+      linear-gradient(98deg,
         rgba(3, 30, 16, 0.84) 0%,
         rgba(4, 54, 27, 0.58) 48%,
-        rgba(2, 108, 44, 0.28) 100%
-      ),
-      linear-gradient(
-        152deg,
+        rgba(2, 108, 44, 0.28) 100%),
+      linear-gradient(152deg,
         rgba(5, 42, 23, 0.62) 0%,
         rgba(3, 84, 40, 0.54) 52%,
-        rgba(2, 116, 48, 0.52) 100%
-      );
+        rgba(2, 116, 48, 0.52) 100%);
   }
 
   /* Layer 3: Geometric Jamdani mosaic watermark above the green gradient */
-  .civic-hero > .wrap.hero-grid::after {
+  .civic-hero>.wrap.hero-grid::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -4071,8 +4093,8 @@ aside [id] {
   }
 
   .civic-hero .hero-emblem-row {
-    gap: 10px;
-    margin-bottom: 0.85rem;
+    gap: 8px;
+    margin-bottom: 0.35rem;
   }
 
   .civic-hero .hero-crest {
@@ -4533,7 +4555,7 @@ aside [id] {
     transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
   }
 
-  .navbar > .wrap.nav-inner {
+  .navbar>.wrap.nav-inner {
     position: relative;
     z-index: 1;
   }
@@ -4777,7 +4799,7 @@ aside [id] {
     color: var(--ink-2);
   }
 
-  .civic-hero > .hero-ledger-bar {
+  .civic-hero>.hero-ledger-bar {
     position: relative;
     z-index: 5;
   }
