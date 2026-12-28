@@ -631,6 +631,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-persona]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
       btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+      if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       persona = btn.dataset.persona;
       renderPersona();
     });
@@ -640,6 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-tab]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
       btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+      if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       activeTab = btn.dataset.tab; query = '';
       document.getElementById('site-search').value = '';
       renderBulletins();
@@ -650,6 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-dir]').forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
+      if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       dirFilter = btn.dataset.dir;
       renderDirectory();
     });

@@ -3808,10 +3808,6 @@ aside [id] {
 }
 
 @media (max-width: 480px) {
-  .persona-grid {
-    grid-template-columns: 1fr;
-  }
-
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -4258,6 +4254,105 @@ aside [id] {
     justify-content: center;
     min-height: 42px;
     font-size: 0.9rem;
+  }
+
+  /* Mobile Single-Line Horizontal Slider Nav Bars (Quick Access, Notice Board, Directory) */
+  .qa-head,
+  .notices-top,
+  .dir-top {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .quick-tabs-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .persona-pills,
+  .seg-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding: 3px;
+    background: rgba(17, 28, 21, 0.05);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+
+  .persona-pills::-webkit-scrollbar,
+  .seg-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .persona-btn,
+  .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    min-height: 34px;
+    height: 34px;
+    padding: 0 13px;
+    font-size: 0.83rem;
+    border-radius: calc(var(--r-md) - 2px);
+  }
+
+  .quick-clear-btn {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Mobile Compact 2-Column Quick Access Grid */
+  .persona-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .p-card {
+    padding: 0.9rem 0.8rem;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .p-card-top {
+    margin-bottom: 2px;
+  }
+
+  .p-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .p-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .p-arr {
+    font-size: 0.88rem;
+  }
+
+  .p-card h3 {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .p-card p {
+    font-size: 0.78rem;
+    line-height: 1.38;
   }
 
   .civic-hero > .hero-ledger-bar {
