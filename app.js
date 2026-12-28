@@ -232,7 +232,10 @@ const DICT = {
     f_all: 'All (13)', f_orders: 'Orders & e-Services', f_account: 'Accountability', f_innov: 'Innovation, Budget & More',
     books_eyebrow: 'NCTB FREE DIGITAL LIBRARY', books_title: 'Primary Education Textbooks',
     books_sub: 'Instant free PDF access for students, parents, and teachers from Pre-Primary to Class 5.', books_cta: 'Full Library →',
-    lead_title: 'Ministry Leadership', lead_all: 'All officers', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
+    lead_title: 'Ministry Leadership', lead_all: 'All officers', lead_see_all: 'See All Officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
+    lead_bio_0: 'Leading national policy, curriculum modernization, and universal primary education initiatives.',
+    lead_bio_1: 'Advancing teacher capacity building, school quality standards, and inclusive digital learning.',
+    lead_bio_2: 'Directing ministry administration, field operations, and transparent public education delivery.',
     help_title: 'Emergency Contacts', help_all: 'All (23)', help_less: 'Less',
     h_333: 'Govt Info', h_999: 'Emergency', h_102: 'Fire Service',
     ag_title: 'Subordinate Agencies & Important Links', mob_home: 'Home',
@@ -280,7 +283,10 @@ const DICT = {
     f_all: 'সকল (১৩)', f_orders: 'আদেশ ও ই-সেবা', f_account: 'জবাবদিহিতা', f_innov: 'উদ্ভাবন, বাজেট ও অন্যান্য',
     books_eyebrow: 'এনসিটিবি বিনামূল্যের ডিজিটাল লাইব্রেরি', books_title: 'প্রাথমিক শিক্ষার পাঠ্যপুস্তক',
     books_sub: 'প্রাক-প্রাথমিক থেকে ৫ম শ্রেণির সকল সরকারি পাঠ্যবইয়ের সরাসরি পিডিএফ।', books_cta: 'সম্পূর্ণ লাইব্রেরি →',
-    lead_title: 'মন্ত্রণালয়ের নেতৃত্ব', lead_all: 'কর্মকর্তাদের তালিকা →', role_minister: 'মাননীয় মন্ত্রী', role_state: 'মাননীয় প্রতিমন্ত্রী', role_secretary: 'সচিব', details_btn: 'বিস্তারিত',
+    lead_title: 'মন্ত্রণালয়ের নেতৃত্ব', lead_all: 'কর্মকর্তাদের তালিকা →', lead_see_all: 'সকল কর্মকর্তা দেখুন →', role_minister: 'মাননীয় মন্ত্রী', role_state: 'মাননীয় প্রতিমন্ত্রী', role_secretary: 'সচিব', details_btn: 'বিস্তারিত',
+    lead_bio_0: 'জাতীয় প্রাথমিক শিক্ষানীতি, শিক্ষাক্রম আধুনিকায়ন ও সর্বজনীন প্রাথমিক শিক্ষার নেতৃত্ব দিচ্ছেন।',
+    lead_bio_1: 'শিক্ষকদের দক্ষতা উন্নয়ন, বিদ্যালয়ের মানোন্নয়ন ও অন্তর্ভুক্তিমূলক ডিজিটাল শিক্ষা প্রসারে কাজ করছেন।',
+    lead_bio_2: 'মন্ত্রণালয়ের প্রশাসনিক কার্যক্রম, মাঠ পর্যায়ের তদারকি ও স্বচ্ছ শিক্ষাসেবা নিশ্চিত করছেন।',
     help_title: 'জরুরি যোগাযোগ', help_all: 'সকল (২৩)', help_less: 'সংক্ষিপ্ত',
     h_333: 'সরকারি তথ্য', h_999: 'জরুরি সেবা', h_102: 'ফায়ার সার্ভিস',
     ag_title: 'অধীনস্থ দপ্তর ও গুরুত্বপূর্ণ লিংকসমূহ', mob_home: 'হোম',
@@ -549,6 +555,7 @@ function setLanguage(next) {
   if (window.syncHeroCounters) window.syncHeroCounters();
   if (window.renderMoreHelplines) window.renderMoreHelplines();
   if (window.syncGalleryLang) window.syncGalleryLang();
+  if (window.syncLeadSliderLang) window.syncLeadSliderLang();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -705,7 +712,130 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('notices').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Ministry Leadership displays all 3 leaders side-by-side (calm layout; no auto-carousel)
+  // Mobile-Only Ministry Leadership Auto-Slideshow (Desktop stays calm 3-column grid)
+  const leadVp = document.getElementById('lead-viewport');
+  const leadTrack = document.getElementById('lead-track');
+  const leadDots = document.getElementById('lead-dots');
+  if (leadVp && leadTrack && leadDots) {
+    const origSlides = Array.from(leadTrack.querySelectorAll('.lead-slide'));
+    const L = origSlides.length;
+    if (L > 1) {
+      const clone = origSlides[0].cloneNode(true);
+      clone.classList.add('lead-clone');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('button, a').forEach(el => el.setAttribute('tabindex', '-1'));
+      leadTrack.appendChild(clone);
+
+      const mobMQ = window.matchMedia('(max-width: 720px)');
+      let lIdx = 0;
+      let leadPaused = false;
+      let leadInView = true;
+      let leadTimer = 0;
+
+      const renderLeadDots = () => {
+        leadDots.innerHTML = origSlides.map((_, i) => {
+          const name = DICT[lang][`lead_name_${i}`] || `Leader ${i + 1}`;
+          const active = (lIdx % L) === i;
+          return `<button type="button" class="lead-dot ${active ? 'is-active' : ''}" role="tab" aria-selected="${active}" aria-label="${name}" title="${name}" data-lead-idx="${i}"></button>`;
+        }).join('');
+      };
+
+      const syncLeadDots = () => {
+        const logical = lIdx % L;
+        leadDots.querySelectorAll('[data-lead-idx]').forEach(b => {
+          const active = Number(b.dataset.leadIdx) === logical;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+      };
+
+      const goLead = (next, smooth = true) => {
+        if (!mobMQ.matches) {
+          leadTrack.style.transform = '';
+          return;
+        }
+        lIdx = next;
+        leadTrack.classList.toggle('no-anim', !smooth);
+        leadTrack.style.transform = `translateX(-${lIdx * 100}%)`;
+        if (!smooth) void leadTrack.offsetWidth;
+        syncLeadDots();
+      };
+
+      const scheduleLeadAuto = () => {
+        clearInterval(leadTimer);
+        leadTimer = setInterval(() => {
+          if (!mobMQ.matches || leadPaused || !leadInView || document.documentElement.classList.contains('a11y-lite-mode')) return;
+          goLead(lIdx + 1, true);
+        }, 4200);
+      };
+
+      leadTrack.addEventListener('transitionend', () => {
+        if (lIdx === L) {
+          leadTrack.classList.add('no-anim');
+          lIdx = 0;
+          leadTrack.style.transform = 'translateX(0%)';
+          void leadTrack.offsetWidth;
+          leadTrack.classList.remove('no-anim');
+        }
+      });
+
+      leadDots.addEventListener('click', e => {
+        const btn = e.target.closest('[data-lead-idx]');
+        if (!btn) return;
+        goLead(Number(btn.dataset.leadIdx), true);
+        scheduleLeadAuto();
+      });
+
+      let leadSwipeX = 0;
+      leadVp.addEventListener('pointerdown', e => {
+        if (!mobMQ.matches) return;
+        leadSwipeX = e.clientX;
+        leadPaused = true;
+      });
+      leadVp.addEventListener('pointerup', e => {
+        if (!mobMQ.matches) return;
+        leadPaused = false;
+        const dx = e.clientX - leadSwipeX;
+        if (Math.abs(dx) > 40) {
+          if (dx < 0) goLead(lIdx >= L ? 1 : lIdx + 1, true);
+          else goLead(lIdx <= 0 ? L - 1 : lIdx - 1, true);
+          scheduleLeadAuto();
+        }
+      });
+      leadVp.addEventListener('pointercancel', () => { leadPaused = false; });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          leadInView = entries[0].isIntersecting;
+        }, { threshold: 0.1 }).observe(leadVp);
+      }
+
+      const handleViewportSwitch = () => {
+        if (mobMQ.matches) {
+          goLead(lIdx % L, false);
+          scheduleLeadAuto();
+        } else {
+          clearInterval(leadTimer);
+          leadTrack.classList.add('no-anim');
+          leadTrack.style.transform = '';
+          lIdx = 0;
+        }
+      };
+      if (mobMQ.addEventListener) mobMQ.addEventListener('change', handleViewportSwitch);
+      else mobMQ.addListener(handleViewportSwitch);
+
+      window.syncLeadSliderLang = () => {
+        renderLeadDots();
+        const cloneNodes = clone.querySelectorAll('[data-i18n]');
+        cloneNodes.forEach(el => {
+          if (DICT[lang][el.dataset.i18n]) el.textContent = DICT[lang][el.dataset.i18n];
+        });
+      };
+
+      renderLeadDots();
+      handleViewportSwitch();
+    }
+  }
 
   // Complete Accessibility Suite + Draggable Magnetic Edge-Snap FAB + Compact Popover
   const aPop = document.getElementById('a11y-pop');

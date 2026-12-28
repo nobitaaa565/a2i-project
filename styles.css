@@ -1844,6 +1844,13 @@ aside [id] {
   color: var(--ink-2);
 }
 
+.lead-bio,
+.lead-dots,
+.lead-mob-footer,
+.lead-clone {
+  display: none;
+}
+
 .details-link {
   margin-top: 1.25rem;
   display: inline-flex;
@@ -4079,6 +4086,178 @@ aside [id] {
     background: rgba(6, 36, 20, 0.24);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* Mobile Live Updates Ticker: maximize visible sliding news width */
+  .live-ticker .wrap.ticker-inner {
+    width: 100%;
+    max-width: none;
+    min-height: 36px;
+    padding-block: 3px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+
+  .live-ticker .ticker-badge {
+    gap: 0;
+  }
+
+  .live-ticker .ticker-badge [data-i18n="live_badge"] {
+    display: none;
+  }
+
+  .live-ticker .ticker-viewport {
+    mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  }
+
+  .live-ticker .ticker-item {
+    min-height: 28px;
+    padding-block: 2px;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+
+  .live-ticker .ticker-ctrl {
+    min-width: 26px;
+    width: 26px;
+    min-height: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+
+  /* Mobile Ministry Leadership: single centered auto-sliding card + See All Officers button */
+  .leadership-head {
+    margin-bottom: 1.15rem;
+  }
+
+  .leadership-head .lead-all-link {
+    display: none;
+  }
+
+  .lead-viewport {
+    overflow: clip;
+    background: #FFFFFF;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    box-shadow: 0 10px 28px rgba(6, 27, 16, 0.06);
+  }
+
+  .lead-track {
+    display: flex;
+    gap: 0;
+    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .lead-track.no-anim {
+    transition: none !important;
+  }
+
+  .lead-clone {
+    display: flex;
+  }
+
+  .lead-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 24px 20px 14px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .lead-photo {
+    width: 196px;
+    height: 196px;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 24px rgba(6, 27, 16, 0.10);
+    margin-inline: auto;
+  }
+
+  .lead-meta {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .lead-meta h3 {
+    font-size: 1.24rem;
+    line-height: 1.2;
+  }
+
+  .lead-role {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--brand);
+  }
+
+  .lead-org {
+    margin: 0.18rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .lead-bio {
+    display: block;
+    margin: 0.65rem auto 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+
+  .lead-meta .details-link {
+    align-self: center;
+    margin-top: 0.85rem;
+    min-height: 36px;
+    padding: 0 18px;
+    font-size: 0.84rem;
+  }
+
+  .lead-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 16px 14px;
+  }
+
+  .lead-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(2, 133, 51, 0.22);
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+  }
+
+  .lead-dot.is-active {
+    width: 24px;
+    background: var(--brand);
+  }
+
+  .lead-mob-footer {
+    display: flex;
+    justify-content: center;
+    padding: 12px 20px 18px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-stone);
+  }
+
+  .lead-mob-all-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    font-size: 0.9rem;
   }
 
   .civic-hero > .hero-ledger-bar {
