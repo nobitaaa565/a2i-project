@@ -50,14 +50,14 @@
   src: url('./public-sans-700-normal-ffd576f8.woff2') format('woff2');
 }
 
-/* Hind Siliguri — via fontsource */
+/* Hind Siliguri — via fontsource (Bengali letters; Bengali digits U+09E6-09EF overridden below to fix upstream Hind Siliguri '১' glyph defect) */
 @font-face {
   font-family: 'Hind Siliguri';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url('./hind-siliguri-400-normal-bengali-6d9ece0a.woff2') format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 
 @font-face {
@@ -66,7 +66,7 @@
   font-weight: 500;
   font-display: swap;
   src: url('./hind-siliguri-500-normal-bengali-eb39bdd6.woff2') format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 
 @font-face {
@@ -75,7 +75,7 @@
   font-weight: 600;
   font-display: swap;
   src: url('./hind-siliguri-600-normal-bengali-b314b82f.woff2') format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 
 @font-face {
@@ -84,7 +84,17 @@
   font-weight: 700;
   font-display: swap;
   src: url('./hind-siliguri-700-normal-bengali-55cb1386.woff2') format('woff2');
-  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09E5, U+09F0-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1;
+}
+
+/* Crisp self-hosted Noto Sans Bengali numerals (০-৯) mapped seamlessly into Hind Siliguri */
+@font-face {
+  font-family: 'Hind Siliguri';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./noto-sans-bengali-digits.woff2') format('woff2');
+  unicode-range: U+09E6-09EF;
 }
 
 @font-face {
