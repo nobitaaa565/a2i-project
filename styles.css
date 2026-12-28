@@ -2352,8 +2352,9 @@ aside [id] {
   position: relative;
   display: flex;
   justify-content: center;
+  align-items: flex-end;
   background: var(--bg-paper);
-  overflow: hidden;
+  overflow: visible;
   line-height: 0;
   margin-bottom: -1px;
 }
@@ -2361,7 +2362,9 @@ aside [id] {
 .footer-skyline-svg {
   display: block;
   width: 100%;
-  height: clamp(96px, 11.2vw, 160px);
+  max-width: var(--container-max);
+  height: auto;
+  aspect-ratio: 1360 / 160;
 }
 
 .skyline-ink {
@@ -4665,17 +4668,18 @@ aside [id] {
     flex-shrink: 0;
   }
 
-  /* Mobile Footer Skyline: centered National Martyrs' Memorial (Smriti Soudho) + flanking park horizon */
+  /* Mobile Footer Skyline: proportional full-scene scaling with zero top clipping */
   .footer-skyline {
     justify-content: center;
+    overflow: hidden;
   }
 
   .footer-skyline-svg {
     width: 100%;
     flex: 0 0 100%;
     max-width: 100%;
-    height: 102px;
-    aspect-ratio: auto;
+    height: auto;
+    aspect-ratio: 1360 / 160;
     margin-right: 0;
   }
 
