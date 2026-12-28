@@ -1820,8 +1820,8 @@ aside [id] {
 
 .lead-track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.35rem);
 }
 
 .lead-slide {
@@ -1858,9 +1858,9 @@ aside [id] {
 }
 
 .lead-meta h3 {
-  font-size: clamp(1.18rem, 1.5vw, 1.4rem);
+  font-size: clamp(1.06rem, 1.3vw, 1.24rem);
   color: var(--ink-1);
-  line-height: 1.18;
+  line-height: 1.2;
 }
 
 .lead-meta .details-link {
@@ -1870,19 +1870,26 @@ aside [id] {
 }
 
 .lead-role {
-  margin: 0.45rem 0 0;
-  font-size: 0.96rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--brand-deep);
 }
 
 .lead-org {
-  margin: 0.2rem 0 1.1rem;
-  font-size: 0.88rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
   color: var(--ink-2);
+  line-height: 1.35;
 }
 
-.lead-bio,
+.lead-gov {
+  margin: 0.14rem 0 1.05rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
 .lead-dots,
 .lead-mob-footer,
 .lead-clone {
@@ -3540,8 +3547,8 @@ aside [id] {
   }
 
   .lead-track {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
   }
 
   .lead-slide {
@@ -4265,18 +4272,16 @@ aside [id] {
   }
 
   .lead-org {
-    margin: 0.12rem 0 0;
-    font-size: 0.76rem;
-    color: var(--ink-muted);
+    margin: 0.14rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-2);
   }
 
-  .lead-bio {
-    display: block;
-    margin: 0.45rem auto 0;
-    font-size: 0.81rem;
-    line-height: 1.42;
-    color: var(--ink-2);
-    max-width: 34ch;
+  .lead-gov {
+    margin: 0.12rem 0 0;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
   }
 
   .lead-meta .details-link {
