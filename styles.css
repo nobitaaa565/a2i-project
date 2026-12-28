@@ -1087,6 +1087,17 @@ aside [id] {
   margin-bottom: 0.45rem;
 }
 
+.hero-crest-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: transform 0.2s var(--ease);
+}
+
+.hero-crest-link:hover {
+  transform: scale(1.06);
+}
+
 .hero-crest {
   width: 48px;
   height: 48px;
