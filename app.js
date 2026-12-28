@@ -712,7 +712,109 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('notices').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Mobile-Only Ministry Leadership Auto-Slideshow (Desktop stays calm 3-column grid)
+  // Reusable finger-tracking touch + pointer horizontal swipe helper for mobile carousels
+  function attachCarouselSwipe({ el, track, isEnabled, getIndex, onPause, onNext, onPrev, onSnapBack }) {
+    let active = false;
+    let axis = null;
+    let startX = 0, startY = 0, lastDx = 0, startT = 0;
+    let suppressClickUntil = 0;
+
+    const begin = (x, y) => {
+      if (!isEnabled()) return;
+      active = true;
+      axis = null;
+      startX = x;
+      startY = y;
+      lastDx = 0;
+      startT = Date.now();
+      onPause(true);
+    };
+
+    const move = (x, y, evt) => {
+      if (!active) return;
+      const dx = x - startX;
+      const dy = y - startY;
+      if (!axis) {
+        if (Math.hypot(dx, dy) < 6) return;
+        axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      }
+      if (axis === 'y') {
+        active = false;
+        onPause(false);
+        return;
+      }
+      if (evt && evt.cancelable) evt.preventDefault();
+      lastDx = dx;
+      track.classList.add('no-anim');
+      track.style.transform = `translateX(calc(-${getIndex() * 100}% + ${dx.toFixed(1)}px))`;
+    };
+
+    const finish = () => {
+      if (!active) return;
+      active = false;
+      onPause(false);
+      if (axis !== 'x') return;
+      suppressClickUntil = Date.now() + 220;
+      const elapsed = Math.max(1, Date.now() - startT);
+      const velocity = Math.abs(lastDx) / elapsed;
+      const threshold = Math.min(48, Math.max(28, (el.clientWidth || 320) * 0.14));
+      track.classList.remove('no-anim');
+      if (Math.abs(lastDx) > threshold || velocity > 0.35) {
+        if (lastDx < 0) onNext();
+        else onPrev();
+      } else {
+        onSnapBack();
+      }
+    };
+
+    // Real touch devices (iOS Safari, Android Chrome)
+    el.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest('button')) return;
+      begin(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (!active || e.touches.length !== 1) return;
+      move(e.touches[0].clientX, e.touches[0].clientY, e);
+    }, { passive: false });
+    el.addEventListener('touchend', finish, { passive: true });
+    el.addEventListener('touchcancel', () => {
+      if (!active) return;
+      active = false;
+      onPause(false);
+      track.classList.remove('no-anim');
+      onSnapBack();
+    }, { passive: true });
+
+    // Non-touch pointer drag fallback (mouse drag in mobile emulation / touch laptops)
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('button')) return;
+      begin(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointermove', e => {
+      if (!active || e.pointerType === 'touch') return;
+      move(e.clientX, e.clientY, e);
+    });
+    window.addEventListener('pointerup', e => {
+      if (!active || e.pointerType === 'touch') return;
+      finish();
+    });
+    window.addEventListener('pointercancel', e => {
+      if (!active || e.pointerType === 'touch') return;
+      active = false;
+      onPause(false);
+      track.classList.remove('no-anim');
+      onSnapBack();
+    });
+
+    el.addEventListener('click', e => {
+      if (Date.now() < suppressClickUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
+  // Mobile-Only Ministry Leadership Auto-Slideshow (Desktop stays calm 4-column grid)
   const leadVp = document.getElementById('lead-viewport');
   const leadTrack = document.getElementById('lead-track');
   const leadDots = document.getElementById('lead-dots');
@@ -786,23 +888,16 @@ document.addEventListener('DOMContentLoaded', () => {
         scheduleLeadAuto();
       });
 
-      let leadSwipeX = 0;
-      leadVp.addEventListener('pointerdown', e => {
-        if (!mobMQ.matches) return;
-        leadSwipeX = e.clientX;
-        leadPaused = true;
+      attachCarouselSwipe({
+        el: leadVp,
+        track: leadTrack,
+        isEnabled: () => mobMQ.matches,
+        getIndex: () => lIdx,
+        onPause: p => { leadPaused = p; },
+        onNext: () => { goLead(lIdx >= L ? 1 : lIdx + 1, true); scheduleLeadAuto(); },
+        onPrev: () => { goLead(lIdx <= 0 ? L - 1 : lIdx - 1, true); scheduleLeadAuto(); },
+        onSnapBack: () => { goLead(lIdx, true); },
       });
-      leadVp.addEventListener('pointerup', e => {
-        if (!mobMQ.matches) return;
-        leadPaused = false;
-        const dx = e.clientX - leadSwipeX;
-        if (Math.abs(dx) > 40) {
-          if (dx < 0) goLead(lIdx >= L ? 1 : lIdx + 1, true);
-          else goLead(lIdx <= 0 ? L - 1 : lIdx - 1, true);
-          scheduleLeadAuto();
-        }
-      });
-      leadVp.addEventListener('pointercancel', () => { leadPaused = false; });
 
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(entries => {
@@ -1649,16 +1744,16 @@ document.addEventListener('DOMContentLoaded', () => {
     galCard.addEventListener('mouseenter', () => { hovered = true; });
     galCard.addEventListener('mouseleave', () => { hovered = false; });
 
-    // Touch swipe support on mobile
-    let swipeStartX = 0;
-    galStage.addEventListener('pointerdown', e => { swipeStartX = e.clientX; });
-    galStage.addEventListener('pointerup', e => {
-      const dx = e.clientX - swipeStartX;
-      if (Math.abs(dx) > 42) {
-        if (dx < 0) goTo(gIdx >= N ? 1 : gIdx + 1, true);
-        else goTo(gIdx <= 0 ? N - 1 : gIdx - 1, true);
-        scheduleAuto();
-      }
+    // Finger-tracking swipe support across the gallery card (especially mobile)
+    attachCarouselSwipe({
+      el: galCard,
+      track: galTrack,
+      isEnabled: () => true,
+      getIndex: () => gIdx,
+      onPause: p => { hovered = p; },
+      onNext: () => { goTo(gIdx >= N ? 1 : gIdx + 1, true); scheduleAuto(); },
+      onPrev: () => { goTo(gIdx <= 0 ? N - 1 : gIdx - 1, true); scheduleAuto(); },
+      onSnapBack: () => { goTo(gIdx, true); },
     });
 
     if ('IntersectionObserver' in window) {

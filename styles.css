@@ -4216,10 +4216,27 @@ aside [id] {
 
   .lead-viewport {
     overflow: clip;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: grab;
     background: linear-gradient(180deg, #F2EFE5 0%, var(--bg-stone) 100%);
     border: 1px solid var(--line-strong);
     border-radius: var(--r-lg);
     box-shadow: 0 8px 24px rgba(10, 41, 24, 0.06);
+  }
+
+  .lead-viewport img,
+  .gallery-card img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+
+  .gallery-card,
+  .gal-stage {
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   .lead-track {
