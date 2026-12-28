@@ -1050,19 +1050,15 @@ aside [id] {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(
-      ellipse 72% 92% at 8% 12%,
+    radial-gradient(ellipse 72% 92% at 8% 12%,
       rgba(2, 26, 14, 0.94) 0%,
       rgba(4, 42, 22, 0.72) 48%,
-      rgba(4, 42, 22, 0) 100%
-    ),
-    linear-gradient(
-      118deg,
+      rgba(4, 42, 22, 0) 100%),
+    linear-gradient(118deg,
       #042414 0%,
       #073B1F 42%,
       #0A562B 78%,
-      #0D6833 100%
-    );
+      #0D6833 100%);
   color: #FFFFFF;
   padding-top: clamp(2.5rem, 5vw, 4.25rem);
 }
@@ -3509,18 +3505,31 @@ aside [id] {
   }
 }
 
-/* Compact desktop / laptop (960px–1180px): keep 2-column grids intact at 1024px */
+/* Compact desktop / laptop (960px–1180px): keep 2-column grids and National Portal switcher visible */
 @media (max-width: 1180px) {
-  .hide-md {
-    display: none !important;
-  }
-
   .gov-full {
     display: none;
   }
 
   .gov-short {
     display: inline;
+  }
+
+  .c-select-btn {
+    padding: 2px 7px;
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+
+  .c-select-val {
+    max-width: 128px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .portal-go {
+    padding: 2px 10px;
+    font-size: 0.75rem;
   }
 
   .main-nav>ul {
@@ -3555,8 +3564,20 @@ aside [id] {
   }
 }
 
-/* Tablet portrait (<= 959px): stack hero, compact 2-col notices rail, mobile drawer */
+/* Tablet portrait (<= 959px): stack hero, compact top bar switcher, mobile drawer */
 @media (max-width: 959px) {
+  .font-quick {
+    display: none;
+  }
+
+  .tool-a11y [data-i18n="a11y_btn"] {
+    display: none;
+  }
+
+  .c-select-val {
+    max-width: 105px;
+  }
+
   .main-nav {
     display: none;
   }
@@ -3629,7 +3650,8 @@ aside [id] {
 
 /* Mobile (<= 720px): single-column rhythm + 44x44px touch targets + safe-area insets */
 @media (max-width: 720px) {
-  .hide-sm {
+  .hide-sm,
+  .hide-md {
     display: none !important;
   }
 

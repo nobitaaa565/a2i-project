@@ -261,7 +261,7 @@ const DICT = {
   },
   bn: {
     gov_bar: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার', gov_bar_short: 'বাংলাদেশ সরকার', a11y_btn: 'অ্যাক্সেসিবিলিটি',
-    portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন', portal_go: 'যান', nav_home_code: 'হোম',
+    portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন', portal_go: 'দেখুন', nav_home_code: 'হোম',
     brand_title: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়', brand_domain: 'mopme.gov.bd', search_placeholder: 'পোর্টাল অনুসন্ধান করুন...',
     nav_about: 'পরিচিতি', nav_employees: 'জনবল', nav_services: 'সেবাসমূহ', nav_depts: 'অধীনস্থ দপ্তর', nav_projects: 'প্রকল্প', nav_notices: 'নোটিশ', menu: 'মেনু',
     hero_kicker: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',

@@ -415,7 +415,7 @@ const N_DICT = {
   },
   bn: {
     gov_bar_short: 'বাংলাদেশ সরকার', a11y_btn: 'অ্যাক্সেসিবিলিটি',
-    portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন', portal_go: 'যান', nav_home_code: 'হোম',
+    portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন', portal_go: 'দেখুন', nav_home_code: 'হোম',
     brand_title: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়',
     nav_about: 'পরিচিতি', nav_employees: 'জনবল', nav_services: 'সেবাসমূহ', nav_depts: 'অধীনস্থ দপ্তর', nav_projects: 'প্রকল্প', nav_notices: 'নোটিশ', menu: 'মেনু',
     bc_home: 'হোম', bc_notices: 'নোটিশ ও প্রজ্ঞাপন',
