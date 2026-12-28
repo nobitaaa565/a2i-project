@@ -4355,6 +4355,117 @@ aside [id] {
     line-height: 1.38;
   }
 
+  /* Mobile Subordinate Agencies & Important Links: tighter spacing & slightly smaller text */
+  .agencies-band {
+    padding-block: 2rem;
+  }
+
+  .ag-band-head {
+    margin-bottom: 0.9rem;
+  }
+
+  .ag-tile {
+    padding: 0.62rem 0.2rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    gap: 10px;
+  }
+
+  .ag-arr {
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+
+  /* Mobile Footer Skyline: scale full left-to-right horizon (trees + Shaheed Minar) cleanly */
+  .footer-skyline {
+    justify-content: center;
+  }
+
+  .footer-skyline-svg {
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 132;
+    margin-right: 0;
+  }
+
+  /* Mobile Footer: smaller top disclaimer & fully centered editorial alignment */
+  .site-footer {
+    padding-top: 1.75rem;
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+
+  .footer-disclaimer {
+    font-size: 0.74rem;
+    line-height: 1.5;
+    text-align: center;
+    margin-inline: auto;
+    padding-bottom: 1.15rem;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.15rem;
+    padding-top: 1.2rem;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-nav {
+    justify-content: center;
+    gap: 0.15rem 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-nav a {
+    font-size: 0.84rem;
+    min-height: 34px;
+  }
+
+  .footer-updated {
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .footer-right {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .footer-plan {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: center;
+    max-width: 38ch;
+  }
+
+  .footer-support {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 0.76rem;
+  }
+
+  .support-badge {
+    padding: 5px 10px;
+  }
+
+  .support-badge img {
+    height: 24px;
+  }
+
   .civic-hero > .hero-ledger-bar {
     position: relative;
     z-index: 5;
