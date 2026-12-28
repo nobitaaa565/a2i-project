@@ -2049,23 +2049,19 @@ aside [id] {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   font-size: 0.88rem;
 }
 
-.gal-tag {
-  color: #86EFAC;
-  font-weight: 600;
-}
-
 .gal-date {
-  color: var(--ink-on-dark-2);
+  color: #A7F3D0;
+  font-weight: 500;
 }
 
 .gal-caption-title {
-  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
   color: #FFFFFF;
-  line-height: 1.15;
+  line-height: 1.16;
 }
 
 .gal-caption-desc {
@@ -4783,9 +4779,14 @@ aside [id] {
     gap: 0.45rem;
   }
 
+  .gal-meta-top {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+  }
+
   .gal-caption-title {
-    font-size: 1rem;
-    line-height: 1.32;
+    font-size: 1.2rem;
+    line-height: 1.28;
   }
 
   .gal-caption-desc {
