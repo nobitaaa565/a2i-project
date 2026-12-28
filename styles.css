@@ -146,9 +146,15 @@ html.high-contrast .smriti-plinth-mid {
   opacity: 1 !important;
 }
 
-html.high-contrast .skyline-far {
+html.high-contrast .skyline-far,
+html.high-contrast .skyline-horizon-far {
   fill: #000000 !important;
-  opacity: 0.25 !important;
+  opacity: 0.22 !important;
+}
+
+html.high-contrast .skyline-horizon-near {
+  fill: #000000 !important;
+  opacity: 0.55 !important;
 }
 
 html.high-contrast .skyline-cutout {
@@ -2374,6 +2380,16 @@ aside [id] {
 .skyline-far {
   fill: #1F4A34;
   opacity: 0.22;
+}
+
+.skyline-horizon-far {
+  fill: #1C4B32;
+  opacity: 0.26;
+}
+
+.skyline-horizon-near {
+  fill: #0E331F;
+  opacity: 0.58;
 }
 
 .skyline-mid {
