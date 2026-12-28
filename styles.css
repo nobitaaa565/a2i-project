@@ -5518,44 +5518,6 @@ aside [id] {
     padding: 0 7px;
     font-size: 0.78rem;
   }
-
-  /* Compact "Document Verification & Help" placed at the very bottom after pagination */
-  .rail-card.rail-tinted.rail-help-card {
-    order: 3;
-    margin-top: 8px;
-    padding: 11px 12px;
-    border-radius: var(--r-md);
-  }
-
-  .rail-help-card h2 {
-    font-size: 0.86rem;
-    margin-bottom: 4px;
-  }
-
-  .rail-help-card .panel-desc {
-    font-size: 0.75rem;
-    line-height: 1.4;
-    margin-bottom: 9px !important;
-  }
-
-  .rail-help-card .help-compact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .rail-help-card .help-chip {
-    padding: 7px 4px;
-    gap: 2px;
-  }
-
-  .rail-help-card .dial-pill {
-    font-size: 0.9rem;
-  }
-
-  .rail-help-card .help-chip-lbl {
-    font-size: 0.67rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
