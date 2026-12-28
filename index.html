@@ -584,96 +584,139 @@
 
   </main>
 
-  <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER WITH RURAL BENGAL & NATIONAL MARTYRS' MEMORIAL HORIZON -->
+  <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER WITH LOW-HORIZON BENGAL & NATIONAL MARTYRS' MEMORIAL -->
   <div class="footer-skyline" aria-hidden="true">
-    <svg class="footer-skyline-svg" viewBox="0 0 1360 160" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <!-- Soft distant foliage mist tucked quietly behind far-left & far-right village edges -->
-      <g class="skyline-far">
-        <path d="M0 160c14-10 34-14 54-8 14-10 34-12 52-4 16-8 34-6 46 4 14-6 30-4 42 8H0z" />
-        <path d="M1118 160c12-10 26-12 40-6 14-10 34-12 50-2 16-10 38-10 54 0 16-10 38-10 54 0 16-6 32-4 44 8h-242z" />
-      </g>
+    <svg class="footer-skyline-svg" viewBox="0 0 1360 112" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <defs>
+        <!-- Soft morning sunrise glow behind the horizon -->
+        <radialGradient id="skySunGlow" cx="50%" cy="62%" r="48%">
+          <stop offset="0%" stop-color="#D93848" stop-opacity="0.22" />
+          <stop offset="55%" stop-color="#D93848" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#D93848" stop-opacity="0" />
+        </radialGradient>
+        <!-- Sun disc gradient (soft dawn crimson) -->
+        <linearGradient id="skySunDisc" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C81E32" stop-opacity="0.86" />
+          <stop offset="100%" stop-color="#B01528" stop-opacity="0.58" />
+        </linearGradient>
+        <!-- Architectural concrete facet gradients for Jatiyo Smriti Soudho (soft muted emerald, opaque over sun) -->
+        <linearGradient id="smritiLitGrad" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" stop-color="#4A7E62" />
+          <stop offset="100%" stop-color="#295A3F" />
+        </linearGradient>
+        <linearGradient id="smritiDarkGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#28563D" />
+          <stop offset="100%" stop-color="#113321" />
+        </linearGradient>
+        <!-- Soft distant mist fade for far meadow horizon -->
+        <linearGradient id="horizonMist" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#255A3E" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0C2E1B" stop-opacity="0.46" />
+        </linearGradient>
+        <!-- Foreground low meadow grass strip melting seamlessly into footer #061B10 -->
+        <linearGradient id="meadowNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0E3420" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#061B10" stop-opacity="1" />
+        </linearGradient>
+      </defs>
 
-      <!-- Low-height Rural Bengal Horizon & Open Meadow Field (দিগন্ত ও সবুজ মাঠ) hugging the footer edge -->
-      <path class="skyline-horizon-far" d="M0 160 Q140 147 310 151 T680 147 T1050 151 Q1220 147 1360 160 Z" />
-      <path class="skyline-horizon-near" d="M0 160 Q190 153 380 155 T680 152 T980 155 Q1180 153 1360 160 Z" />
+      <!-- 1. Atmospheric Dawn Sun Glow & Low Rising Crimson Sun -->
+      <ellipse class="skyline-glow" cx="680" cy="72" rx="145" ry="52" fill="url(#skySunGlow)" />
+      <circle class="skyline-sun" cx="680" cy="60" r="26" fill="url(#skySunDisc)" />
 
-      <!-- Far-Left & Far-Right Minimal Rural Bengal Edges + Quiet Birds -->
+      <!-- 2. Distant Low-Height Bengal Horizon Line (Open Meadow & Far Treeline) -->
+      <path class="skyline-horizon-far" fill="url(#horizonMist)"
+        d="M0 112 C45 103 82 95 118 96 C144 97 166 101 205 103 C265 105 335 102 415 104 C495 106 555 100 680 99 C805 100 865 106 945 104 C1025 102 1095 105 1155 103 C1194 101 1216 96 1246 95 C1282 94 1318 103 1360 112 Z" />
+
+      <!-- 3. Refined Architectural Village Silhouettes Tucked Low into Far-Left & Far-Right Edges -->
       <g class="skyline-village">
-        <!-- Far-Left: 1 Bangla Village House + 2 Trees (Mango Tree & Coconut Palm) -->
-        <g transform="translate(36, 0)">
-          <!-- Tree 1: Lush Village Mango Tree -->
-          <path d="M24 160v-22h4v22h-4z" />
-          <path d="M26 112c-14 0-22 9-20 19-6 2-8 11-2 16h44c6-5 4-14-2-16 2-10-6-19-20-19z" opacity="0.76" />
-          <!-- 1 Traditional Bangla Village House (দো-চালা ঘর) -->
-          <path d="M52 138 L80 123 L108 138 L104 138 L104 160 L56 160 L56 138 Z" />
-          <path d="M49 138 Q80 120 111 138" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
-          <rect class="skyline-cutout" x="64" y="144" width="6" height="6" rx="0.8" />
-          <rect class="skyline-cutout" x="77" y="145" width="6" height="15" rx="0.8" />
-          <rect class="skyline-cutout" x="90" y="144" width="6" height="6" rx="0.8" />
-          <!-- Tree 2: Graceful Coconut Palm -->
-          <path d="M132 160 Q126 132 136 102" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M136 102 Q121 95 115 104 Q125 100 136 102 Z M136 102 Q125 87 121 91 Q129 94 136 102 Z M136 102 Q139 86 151 90 Q143 95 136 102 Z M136 102 Q151 96 156 106 Q146 101 136 102 Z M136 102 Q147 108 147 116 Q141 109 136 102 Z" />
+        <!-- Far-Left: Organic layered Bengal tree grove + single low curved-roof cottage + slender palm -->
+        <g transform="translate(22, 0)">
+          <!-- Organic distant grove silhouette -->
+          <path d="M10 108 C14 96 24 89 35 90 C42 82 54 80 64 85 C74 82 86 86 92 94 C101 93 108 98 112 108 Z" opacity="0.46" />
+          <!-- Curved-eave traditional Bangla hut nestled low in trees -->
+          <path d="M52 108 L52 98 C64 91 74 91 86 98 L86 108 Z" opacity="0.82" />
+          <path d="M48 98.5 Q69 89 90 98.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
+          <rect class="skyline-cutout" x="67" y="100.5" width="4" height="7.5" rx="0.6" />
+          <rect class="skyline-cutout" x="58" y="100.5" width="3.5" height="3.5" rx="0.5" />
+          <rect class="skyline-cutout" x="76.5" y="100.5" width="3.5" height="3.5" rx="0.5" />
+          <!-- Slender graceful palm (asymmetrical drooping fronds) -->
+          <path d="M114 108 C111 96 112 83 119 71" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.78" />
+          <path d="M119 71 C111 67 104 69 99 74 C106 71 112 71 119 71 Z M119 71 C113 63 109 61 105 63 C111 65 115 68 119 71 Z M119 71 C122 62 128 60 134 64 C128 65 123 68 119 71 Z M119 71 C127 68 134 71 138 77 C131 73 125 72 119 71 Z M119 71 C126 74 129 80 128 85 C125 79 123 74 119 71 Z" opacity="0.76" />
         </g>
 
-        <!-- Far-Right: Small Village Houses & Trees -->
-        <g transform="translate(1134, 0)">
-          <!-- Tree 1: Slender Palm -->
-          <path d="M22 160 Q28 134 19 106" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M19 106 Q6 100 1 108 Q10 104 19 106 Z M19 106 Q10 92 7 96 Q14 99 19 106 Z M19 106 Q23 91 34 95 Q26 100 19 106 Z M19 106 Q33 101 38 110 Q28 106 19 106 Z" />
-          <!-- House 1: Main Bangla Cottage -->
-          <path d="M44 139 L70 125 L96 139 L92 139 L92 160 L48 160 L48 139 Z" />
-          <path d="M41 139 Q70 122 99 139" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-          <rect class="skyline-cutout" x="55" y="145" width="5.5" height="5.5" rx="0.7" />
-          <rect class="skyline-cutout" x="67" y="146" width="5.5" height="14" rx="0.7" />
-          <rect class="skyline-cutout" x="79" y="145" width="5.5" height="5.5" rx="0.7" />
-          <!-- House 2: Smaller Adjoining Village Hut -->
-          <path d="M100 145 L118 135 L136 145 L133 145 L133 160 L103 160 L103 145 Z" opacity="0.86" />
-          <rect class="skyline-cutout" x="115" y="149" width="5" height="5" rx="0.6" />
-          <!-- Tree 2: Lush Village Mango Tree -->
-          <path d="M156 160v-20h3.5v20H156z" />
-          <path d="M158 118c-12 0-19 8-17 17-5 2-7 10-1 14h36c6-4 4-12-1-14 2-9-5-17-17-17z" opacity="0.76" />
-          <!-- Tree 3: Quiet Far-Edge Palm -->
-          <path d="M186 160 Q182 138 190 116" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" opacity="0.82" />
-          <path d="M190 116 Q179 111 175 118 Q183 115 190 116 Z M190 116 Q183 105 181 108 Q187 110 190 116 Z M190 116 Q194 105 203 109 Q196 112 190 116 Z M190 116 Q201 112 205 119 Q197 116 190 116 Z" opacity="0.82" />
+        <!-- Far-Right: Low Bengal cottage pair nestled in layered foliage + slender swaying palms -->
+        <g transform="translate(1168, 0)">
+          <!-- Slender inner palm -->
+          <path d="M36 108 C39 95 38 82 31 70" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" opacity="0.76" />
+          <path d="M31 70 C23 67 17 70 13 76 C19 72 25 71 31 70 Z M31 70 C26 62 21 60 17 63 C23 64 27 67 31 70 Z M31 70 C35 61 42 60 47 64 C41 65 36 67 31 70 Z M31 70 C39 68 46 72 49 78 C43 73 37 71 31 70 Z M31 70 C25 74 22 79 23 84 C26 78 28 74 31 70 Z" opacity="0.74" />
+          <!-- Organic layered grove behind cottages -->
+          <path d="M52 108 C56 97 66 91 78 92 C86 84 99 82 110 88 C120 82 134 85 142 93 C152 91 162 96 168 108 Z" opacity="0.44" />
+          <!-- Main low Bangla cottage -->
+          <path d="M62 108 L62 97.5 C74 91 84 91 96 97.5 L96 108 Z" opacity="0.82" />
+          <path d="M58 98 Q79 88.5 100 98" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" opacity="0.9" />
+          <rect class="skyline-cutout" x="77" y="100.5" width="4" height="7.5" rx="0.6" />
+          <rect class="skyline-cutout" x="68" y="100.5" width="3.5" height="3.5" rx="0.5" />
+          <rect class="skyline-cutout" x="86" y="100.5" width="3.5" height="3.5" rx="0.5" />
+          <!-- Smaller side hut -->
+          <path d="M101 108 L101 100.5 C109 95.5 117 95.5 125 100.5 L125 108 Z" opacity="0.74" />
+          <rect class="skyline-cutout" x="111.5" y="102.5" width="3" height="3" rx="0.4" />
+          <!-- Far-right leaning palm -->
+          <path d="M148 108 C145 97 146 86 152 76" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" opacity="0.7" />
+          <path d="M152 76 C145 73 140 75 136 80 C142 77 147 76 152 76 Z M152 76 C148 69 144 68 141 70 C146 71 149 74 152 76 Z M152 76 C155 69 161 68 165 72 C160 72 156 74 152 76 Z M152 76 C159 74 165 77 167 82 C162 78 157 77 152 76 Z" opacity="0.68" />
         </g>
 
-        <!-- Subtle soaring birds in the open sky -->
-        <path d="M440 60c2.8-3 5.6-3 7.8 0 2.2-3 5-3 7.8 0-2.8-1-5.2-1-7.8 1.8-2.6-2.8-5-2.8-7.8-1.8z" opacity="0.58" />
-        <path d="M466 50c2-2.2 4-2.2 5.6 0 1.6-2.2 3.6-2.2 5.6 0-2-.7-3.7-.7-5.6 1.3-1.9-2-3.6-2-5.6-1.3z" opacity="0.48" />
-        <path d="M884 54c2.8-3 5.6-3 7.8 0 2.2-3 5-3 7.8 0-2.8-1-5.2-1-7.8 1.8-2.6-2.8-5-2.8-7.8-1.8z" opacity="0.56" />
-        <path d="M910 64c2-2.1 4-2.1 5.4 0 1.5-2.1 3.5-2.1 5.4 0-2-.7-3.6-.7-5.4 1.3-1.8-2-3.4-2-5.4-1.3z" opacity="0.46" />
+        <!-- Whisper-light birds in open dawn sky -->
+        <path d="M474 44c2.4-2.4 4.8-2.4 6.6 0 1.8-2.4 4.2-2.4 6.6 0-2.4-.8-4.4-.8-6.6 1.4-2.2-2.2-4.2-2.2-6.6-1.4z" opacity="0.45" />
+        <path d="M498 37c1.8-1.8 3.6-1.8 4.8 0 1.3-1.8 3.1-1.8 4.8 0-1.8-.6-3.2-.6-4.8 1-1.6-1.6-3-1.6-4.8-1z" opacity="0.36" />
+        <path d="M858 40c2.2-2.2 4.4-2.2 6.2 0 1.8-2.2 4-2.2 6.2 0-2.2-.7-4.1-.7-6.2 1.3-2.1-2-4-2-6.2-1.3z" opacity="0.42" />
       </g>
 
-      <!-- Raised National Crimson Rising Sun glowing clearly above & behind the 7 spires -->
-      <circle class="skyline-sun" cx="680" cy="66" r="32" />
-
-      <!-- JATIYO SMRITI SOUDHO (National Martyrs' Memorial, Savar) — Compact, Softened Opacity, 7 Nested Planes -->
+      <!-- 4. Low-Profile, Sweeping Architectural JATIYO SMRITI SOUDHO (7 Gradient-Faceted Planes) -->
       <g class="smriti-soudho">
-        <polygon class="smriti-lit" points="540,153 680,124 680,153" />
-        <polygon class="smriti-shadow" points="680,124 820,153 680,153" />
-        <polyline class="smriti-edge" points="540,153 680,124 820,153" />
-        <polygon class="smriti-lit" points="561,153 680,112 680,153" />
-        <polygon class="smriti-shadow" points="680,112 799,153 680,153" />
-        <polyline class="smriti-edge" points="561,153 680,112 799,153" />
-        <polygon class="smriti-lit" points="581,153 680,100 680,153" />
-        <polygon class="smriti-shadow" points="680,100 779,153 680,153" />
-        <polyline class="smriti-edge" points="581,153 680,100 779,153" />
-        <polygon class="smriti-lit" points="600,153 680,88 680,153" />
-        <polygon class="smriti-shadow" points="680,88 760,153 680,153" />
-        <polyline class="smriti-edge" points="600,153 680,88 760,153" />
-        <polygon class="smriti-lit" points="618,153 680,76 680,153" />
-        <polygon class="smriti-shadow" points="680,76 742,153 680,153" />
-        <polyline class="smriti-edge" points="618,153 680,76 742,153" />
-        <polygon class="smriti-lit" points="634,153 680,62 680,153" />
-        <polygon class="smriti-shadow" points="680,62 726,153 680,153" />
-        <polyline class="smriti-edge" points="634,153 680,62 726,153" />
-        <polygon class="smriti-lit" points="649,153 680,48 680,153" />
-        <polygon class="smriti-shadow" points="680,48 711,153 680,153" />
-        <polyline class="smriti-edge" points="649,153 680,48 711,153" />
-        <line class="smriti-spine" x1="680" y1="48" x2="680" y2="153" />
-        <rect class="smriti-plinth-top" x="524" y="153" width="312" height="3.5" />
-        <rect class="smriti-plinth-mid" x="502" y="156.5" width="356" height="3.5" />
-        <line class="smriti-edge" x1="524" y1="153" x2="836" y2="153" />
+        <!-- Plane 1 (Widest, Low-Hugging Sweep) -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="518,107 680,88 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,88 842,107 680,107" />
+        <polyline class="smriti-edge" points="518,107 680,88 842,107" />
+        <!-- Plane 2 -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="544,107 680,79.5 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,79.5 816,107 680,107" />
+        <polyline class="smriti-edge" points="544,107 680,79.5 816,107" />
+        <!-- Plane 3 -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="569,107 680,71 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,71 791,107 680,107" />
+        <polyline class="smriti-edge" points="569,107 680,71 791,107" />
+        <!-- Plane 4 -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="592,107 680,62.5 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,62.5 768,107 680,107" />
+        <polyline class="smriti-edge" points="592,107 680,62.5 768,107" />
+        <!-- Plane 5 -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="613,107 680,54 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,54 747,107 680,107" />
+        <polyline class="smriti-edge" points="613,107 680,54 747,107" />
+        <!-- Plane 6 -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="632,107 680,45 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,45 728,107 680,107" />
+        <polyline class="smriti-edge" points="632,107 680,45 728,107" />
+        <!-- Plane 7 (Central Spire) -->
+        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="650,107 680,36 680,107" />
+        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,36 710,107 680,107" />
+        <polyline class="smriti-edge" points="650,107 680,36 710,107" />
+        <!-- Razor-crisp Central Dihedral Spine -->
+        <line class="smriti-spine" x1="680" y1="36" x2="680" y2="107" />
+        <!-- Sleek Low Savar Plaza Terrace -->
+        <rect class="smriti-plinth-top" x="498" y="107" width="364" height="2.5" />
+        <line class="smriti-edge" x1="498" y1="107" x2="862" y2="107" />
+      </g>
+
+      <!-- 5. Crisp Foreground Low Meadow Silhouette Hugging the Footer Edge Seamlessly -->
+      <path class="skyline-horizon-near" fill="url(#meadowNear)"
+        d="M0 112 C90 106 185 108 290 107 C400 106 490 108.5 680 108.5 C870 108.5 960 106 1070 107 C1175 108 1270 106 1360 112 Z" />
+      <!-- Subtle golden-green meadow / reflecting-pool shimmer lines along the low horizon -->
+      <g class="skyline-shimmer">
+        <line x1="286" y1="108.5" x2="352" y2="108.5" />
+        <line x1="598" y1="110.2" x2="762" y2="110.2" />
+        <line x1="1008" y1="108.5" x2="1074" y2="108.5" />
       </g>
     </svg>
   </div>

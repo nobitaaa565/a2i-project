@@ -171,7 +171,9 @@ html.high-contrast .smriti-spine {
   stroke-opacity: 0.9 !important;
 }
 
-html.high-contrast .skyline-sun {
+html.high-contrast .skyline-sun,
+html.high-contrast .skyline-glow,
+html.high-contrast .skyline-shimmer {
   display: none;
 }
 
@@ -2370,7 +2372,7 @@ aside [id] {
   width: 100%;
   max-width: var(--container-max);
   height: auto;
-  aspect-ratio: 1360 / 160;
+  aspect-ratio: 1360 / 112;
 }
 
 .skyline-ink {
@@ -2383,13 +2385,18 @@ aside [id] {
 }
 
 .skyline-horizon-far {
-  fill: #1C4B32;
-  opacity: 0.26;
+  opacity: 0.85;
 }
 
 .skyline-horizon-near {
-  fill: #0E331F;
-  opacity: 0.58;
+  opacity: 1;
+}
+
+.skyline-shimmer {
+  stroke: #EFECE2;
+  stroke-opacity: 0.24;
+  stroke-width: 0.9;
+  stroke-linecap: round;
 }
 
 .skyline-mid {
@@ -2399,9 +2406,9 @@ aside [id] {
 }
 
 .skyline-village {
-  fill: #19452E;
-  color: #19452E;
-  opacity: 0.62;
+  fill: #17422B;
+  color: #17422B;
+  opacity: 0.58;
 }
 
 .skyline-cutout {
@@ -2410,42 +2417,29 @@ aside [id] {
 }
 
 .skyline-sun {
-  fill: var(--crimson);
-  opacity: 0.78;
+  opacity: 0.92;
 }
 
 .smriti-soudho {
-  opacity: 0.78;
-}
-
-.smriti-lit {
-  fill: #1A5234;
-}
-
-.smriti-shadow {
-  fill: #0B2D1B;
+  opacity: 1;
 }
 
 .smriti-edge {
   fill: none;
-  stroke: #EFECE2;
-  stroke-opacity: 0.5;
-  stroke-width: 1.05;
+  stroke: #F4F1E8;
+  stroke-opacity: 0.55;
+  stroke-width: 0.9;
   stroke-linejoin: bevel;
 }
 
 .smriti-spine {
-  stroke: #EFECE2;
-  stroke-opacity: 0.62;
-  stroke-width: 1.1;
+  stroke: #F4F1E8;
+  stroke-opacity: 0.7;
+  stroke-width: 1;
 }
 
 .smriti-plinth-top {
-  fill: #134128;
-}
-
-.smriti-plinth-mid {
-  fill: #0C2F1C;
+  fill: #103520;
 }
 
 .site-footer {
@@ -4695,7 +4689,7 @@ aside [id] {
     flex: 0 0 100%;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 1360 / 160;
+    aspect-ratio: 1360 / 112;
     margin-right: 0;
   }
 
