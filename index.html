@@ -587,7 +587,7 @@
 
   <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER WITH JATIYA SMRITI SOUDHO HORIZON -->
   <div class="footer-skyline" aria-hidden="true">
-    <svg id="bd-footer-svg" class="footer-skyline-svg" viewBox="0 80 1440 160" width="100%" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal Bangladesh government footer illustration featuring Jatiya Smriti Soudho and the rising Bangladesh red sun amidst rolling green hills and trees" focusable="false">
+    <svg id="bd-footer-svg" class="footer-skyline-svg" viewBox="0 80 1440 160" width="100%" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal Bangladesh government footer illustration featuring Jatiya Smriti Soudho, the rising Bangladesh red sun, flat horizon layers, and 14 diverse trees" focusable="false">
       <!-- 1. MINIMAL SKY ACCENTS -->
       <g id="layer-sky-accents" transform="translate(0 46)">
         <!-- Minimal flat cloud wisps in pale sage -->
@@ -604,55 +604,112 @@
           <path d="M1012 76 Q1016 72.5 1020 76 Q1024 72.5 1028 76"/>
         </g>
       </g>
-      <!-- 2. DISTANT ROLLING HILL -->
+      <!-- 2. FLAT DISTANT HORIZON BAND -->
       <g id="layer-hill-back">
-        <path d="M0 162 C220 138, 460 172, 720 182 C980 172, 1220 138, 1440 162 L1440 240 L0 240 Z" fill="#E7EFEA"/>
+        <rect x="0" y="176" width="1440" height="64" fill="#E7EFEA"/>
       </g>
       <!-- 3. ICONIC BANGLADESH RED SUN (Rising cleanly behind Jatiya Smriti Soudho) -->
       <g id="layer-red-sun">
         <circle id="red-sun-disc" class="skyline-sun" cx="720" cy="158" r="38" fill="#D92836"/>
       </g>
-      <!-- 4. MID-GROUND HILL (Clips lower edge of the rising red sun naturally) -->
+      <!-- 4. FLAT MID-GROUND PLAIN (Clips lower edge of the rising red sun cleanly) -->
       <g id="layer-hill-mid">
-        <path d="M0 178 C210 156, 450 182, 720 194 C990 182, 1230 156, 1440 178 L1440 240 L0 240 Z" fill="#CFDCD5"/>
+        <rect x="0" y="188" width="1440" height="52" fill="#CFDCD5"/>
       </g>
-      <!-- 5. FOREGROUND LANDSCAPE HILL -->
+      <!-- 5. FLAT FOREGROUND MEADOW -->
       <g id="layer-hill-front">
-        <path d="M0 194 C240 178, 480 198, 720 205 C960 198, 1200 178, 1440 194 L1440 240 L0 240 Z" fill="#A9BEB3"/>
+        <rect x="0" y="198" width="1440" height="42" fill="#A9BEB3"/>
       </g>
-      <!-- 6. MINIMALIST FLANKING FOLIAGE & TREES -->
-      <g id="layer-trees" transform="translate(0 38) scale(1 0.81)">
-        <!-- Far-left cluster -->
-        <g>
-          <line x1="68" y1="168" x2="68" y2="196" stroke="#527B67" stroke-width="2" stroke-linecap="round"/>
-          <rect x="56" y="124" width="24" height="46" rx="12" fill="#799E8C"/>
-          <line x1="112" y1="164" x2="112" y2="198" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="112" cy="148" rx="22" ry="22" fill="#527B67"/>
-          <line x1="152" y1="176" x2="152" y2="198" stroke="#345E4A" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M152 142 C163 156, 164 176, 152 178 C140 176, 141 156, 152 142 Z" fill="#345E4A"/>
+      <!-- 6. EXACTLY 14 DIVERSE TREES (7 Left + 7 Right across 7 distinct species) -->
+      <g id="layer-trees">
+        <!-- Tree 1: Tall Debdaru / Cypress -->
+        <g data-tree="1">
+          <line x1="54" y1="184" x2="54" y2="206" stroke="#345E4A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M54 140 C64 156, 65 182, 54 186 C43 182, 44 156, 54 140 Z" fill="#345E4A"/>
         </g>
-        <!-- Mid-left accent -->
-        <g>
-          <line x1="294" y1="174" x2="294" y2="193" stroke="#527B67" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="294" cy="162" rx="14" ry="15" fill="#799E8C"/>
-          <line x1="322" y1="178" x2="322" y2="195" stroke="#345E4A" stroke-width="1.6" stroke-linecap="round"/>
-          <rect x="313" y="152" width="18" height="28" rx="9" fill="#527B67"/>
+        <!-- Tree 2: Broad Banyan / Bot Gach -->
+        <g data-tree="2">
+          <line x1="106" y1="180" x2="106" y2="206" stroke="#3D6853" stroke-width="3" stroke-linecap="round"/>
+          <line x1="94" y1="184" x2="94" y2="206" stroke="#3D6853" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+          <line x1="118" y1="185" x2="118" y2="206" stroke="#3D6853" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+          <path d="M78 184 C78 165, 91 154, 106 154 C121 154, 134 165, 134 184 Z" fill="#527B67"/>
+          <circle cx="91" cy="172" r="11" fill="#527B67"/>
+          <circle cx="121" cy="173" r="10" fill="#527B67"/>
         </g>
-        <!-- Mid-right accent -->
-        <g>
-          <line x1="1118" y1="178" x2="1118" y2="195" stroke="#345E4A" stroke-width="1.6" stroke-linecap="round"/>
-          <rect x="1109" y="152" width="18" height="28" rx="9" fill="#527B67"/>
-          <line x1="1146" y1="174" x2="1146" y2="193" stroke="#527B67" stroke-width="1.8" stroke-linecap="round"/>
-          <ellipse cx="1146" cy="162" rx="14" ry="15" fill="#799E8C"/>
+        <!-- Tree 3: Curved Coconut Palm -->
+        <g data-tree="3">
+          <path d="M164 206 Q158 176 168 148" fill="none" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M168 148 Q154 142 148 150 Q158 146 168 148 Z M168 148 Q158 135 154 138 Q162 141 168 148 Z M168 148 Q172 134 183 138 Q175 142 168 148 Z M168 148 Q182 143 188 152 Q178 148 168 148 Z M168 148 Q178 155 178 163 Q172 156 168 148 Z" fill="#47745E"/>
         </g>
-        <!-- Far-right cluster -->
-        <g>
-          <line x1="1288" y1="174" x2="1288" y2="198" stroke="#345E4A" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M1288 140 C1299 154, 1300 175, 1288 177 C1276 175, 1277 154, 1288 140 Z" fill="#345E4A"/>
-          <line x1="1328" y1="164" x2="1328" y2="198" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="1328" cy="147" rx="22" ry="22" fill="#527B67"/>
-          <line x1="1372" y1="168" x2="1372" y2="196" stroke="#527B67" stroke-width="2" stroke-linecap="round"/>
-          <rect x="1360" y="124" width="24" height="46" rx="12" fill="#799E8C"/>
+        <!-- Tree 4: Layered Jhau / Pine -->
+        <g data-tree="4">
+          <line x1="224" y1="188" x2="224" y2="206" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="224,148 212,167 236,167" fill="#47745E"/>
+          <polygon points="224,159 209,180 239,180" fill="#3C6853"/>
+          <polygon points="224,171 206,192 242,192" fill="#345E4A"/>
+        </g>
+        <!-- Tree 5: Kadam / Umbrella-Canopy Tree -->
+        <g data-tree="5">
+          <line x1="308" y1="180" x2="308" y2="206" stroke="#527B67" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M308 186 L299 177 M308 184 L317 177" stroke="#527B67" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M284 178 C286 164, 297 159, 308 159 C319 159, 330 164, 332 178 Z" fill="#799E8C"/>
+        </g>
+        <!-- Tree 6: Lush Mango / Aam Gach -->
+        <g data-tree="6">
+          <line x1="376" y1="182" x2="376" y2="206" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="376" cy="168" r="16" fill="#527B67"/>
+          <circle cx="364" cy="176" r="11" fill="#527B67"/>
+          <circle cx="388" cy="175" r="11" fill="#527B67"/>
+        </g>
+        <!-- Tree 7: Tall Straight Tal Palm -->
+        <g data-tree="7">
+          <line x1="454" y1="152" x2="454" y2="206" stroke="#47745E" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M454 152 L440 146 L447 154 L438 159 L450 157 L454 166 L458 157 L470 159 L461 154 L468 146 L458 149 L454 139 L450 149 Z" fill="#6A927E"/>
+        </g>
+
+        <!-- Tree 8: Curved Coconut Palm (Inner-Right) -->
+        <g data-tree="8">
+          <path d="M984 206 Q990 178 980 150" fill="none" stroke="#47745E" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M980 150 Q967 145 961 153 Q971 149 980 150 Z M980 150 Q971 138 967 141 Q975 144 980 150 Z M980 150 Q985 137 995 141 Q987 145 980 150 Z M980 150 Q994 146 999 155 Q989 150 980 150 Z M980 150 Q972 157 972 164 Q977 157 980 150 Z" fill="#6A927E"/>
+        </g>
+        <!-- Tree 9: Layered Jhau / Pine -->
+        <g data-tree="9">
+          <line x1="1062" y1="188" x2="1062" y2="206" stroke="#345E4A" stroke-width="2.1" stroke-linecap="round"/>
+          <polygon points="1062,152 1051,169 1073,169" fill="#527B67"/>
+          <polygon points="1062,162 1048,181 1076,181" fill="#47745E"/>
+          <polygon points="1062,173 1045,193 1079,193" fill="#345E4A"/>
+        </g>
+        <!-- Tree 10: Lush Mango / Aam Gach -->
+        <g data-tree="10">
+          <line x1="1132" y1="182" x2="1132" y2="206" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="1132" cy="167" r="16" fill="#527B67"/>
+          <circle cx="1120" cy="175" r="11" fill="#527B67"/>
+          <circle cx="1144" cy="176" r="10.5" fill="#527B67"/>
+        </g>
+        <!-- Tree 11: Tall Straight Tal Palm -->
+        <g data-tree="11">
+          <line x1="1214" y1="148" x2="1214" y2="206" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M1214 148 L1200 142 L1207 150 L1198 155 L1210 153 L1214 162 L1218 153 L1230 155 L1221 150 L1228 142 L1218 145 L1214 135 L1210 145 Z" fill="#345E4A"/>
+        </g>
+        <!-- Tree 12: Broad Banyan / Bot Gach -->
+        <g data-tree="12">
+          <line x1="1274" y1="180" x2="1274" y2="206" stroke="#3D6853" stroke-width="3" stroke-linecap="round"/>
+          <line x1="1262" y1="185" x2="1262" y2="206" stroke="#3D6853" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+          <line x1="1286" y1="184" x2="1286" y2="206" stroke="#3D6853" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+          <path d="M1247 184 C1247 166, 1260 155, 1274 155 C1288 155, 1301 166, 1301 184 Z" fill="#527B67"/>
+          <circle cx="1260" cy="173" r="10.5" fill="#527B67"/>
+          <circle cx="1288" cy="172" r="10.5" fill="#527B67"/>
+        </g>
+        <!-- Tree 13: Kadam / Umbrella-Canopy Tree -->
+        <g data-tree="13">
+          <line x1="1338" y1="181" x2="1338" y2="206" stroke="#527B67" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M1338 186 L1329 178 M1338 184 L1347 178" stroke="#527B67" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M1315 179 C1317 166, 1327 161, 1338 161 C1349 161, 1359 166, 1361 179 Z" fill="#799E8C"/>
+        </g>
+        <!-- Tree 14: Tall Debdaru / Cypress -->
+        <g data-tree="14">
+          <line x1="1388" y1="184" x2="1388" y2="206" stroke="#345E4A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M1388 142 C1398 157, 1399 182, 1388 186 C1377 182, 1378 157, 1388 142 Z" fill="#345E4A"/>
         </g>
       </g>
       <!-- 7. CENTERPIECE: JATIYA SMRITI SOUDHO (Compact Proportional Scale) -->
@@ -691,16 +748,16 @@
         <rect x="498" y="198" width="444" height="5" fill="#214B38"/>
         <rect x="480" y="203" width="480" height="5" fill="#143627"/>
       </g>
-      <!-- 8. SEAMLESS FOREGROUND FOOTER MERGE CONTOUR -->
+      <!-- 8. SEAMLESS FLAT FOREGROUND FOOTER MERGE -->
       <g id="layer-foreground">
-        <!-- Delicate dark midground ridge behind the merge wave (#113224) -->
-        <path d="M0 202 C220 192, 460 210, 720 210 C980 210, 1220 192, 1440 202 L1440 240 L0 240 Z" fill="#113224"/>
-        <!-- Main seamless footer merge wave matched to .site-footer background -->
-        <path id="footer-merge-wave" d="M0 212 C240 204, 480 220, 720 214 C960 208, 1200 220, 1440 212 L1440 240 L0 240 Z" fill="#061B10"/>
-        <!-- 3 subtle thin horizontal reflection lines on the dark foreground ground/water -->
-        <line x1="636" y1="220" x2="804" y2="220" stroke="#799E8C" stroke-width="0.9" opacity="0.32"/>
-        <line x1="660" y1="225" x2="780" y2="225" stroke="#799E8C" stroke-width="0.8" opacity="0.22"/>
-        <line x1="686" y1="230" x2="754" y2="230" stroke="#799E8C" stroke-width="0.75" opacity="0.15"/>
+        <!-- Crisp flat dark ridge behind the footer base (#113224) -->
+        <rect x="0" y="206" width="1440" height="34" fill="#113224"/>
+        <!-- Main seamless flat footer merge base matched to .site-footer background -->
+        <rect id="footer-merge-wave" x="0" y="214" width="1440" height="26" fill="#061B10"/>
+        <!-- 3 subtle thin horizontal reflection lines beneath the monument -->
+        <line x1="636" y1="221" x2="804" y2="221" stroke="#799E8C" stroke-width="0.9" opacity="0.32"/>
+        <line x1="660" y1="226" x2="780" y2="226" stroke="#799E8C" stroke-width="0.8" opacity="0.22"/>
+        <line x1="686" y1="231" x2="754" y2="231" stroke="#799E8C" stroke-width="0.75" opacity="0.15"/>
       </g>
     </svg>
   </div>

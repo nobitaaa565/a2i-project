@@ -180,7 +180,8 @@ html.high-contrast #footer-merge-wave {
 
 html.high-contrast #layer-smriti-soudho polygon,
 html.high-contrast #layer-smriti-soudho rect,
-html.high-contrast #layer-foreground path {
+html.high-contrast #layer-foreground path,
+html.high-contrast #layer-foreground rect {
   fill: #000000 !important;
 }
 
