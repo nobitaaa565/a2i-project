@@ -552,7 +552,8 @@ function syncStaticTooltipsAndAlts() {
     'a-dec': isBn ? 'অক্ষরের আকার ছোট করুন' : 'Decrease text size',
     'a-inc': isBn ? 'অক্ষরের আকার বড় করুন' : 'Increase text size',
     'a11y-speak': isBn ? 'পাতার সারসংক্ষেপ পড়ে শোনান' : 'Read page summary aloud using speech synthesis',
-    'mob-portal-sel': isBn ? 'সরকারি দপ্তরের পোর্টাল নির্বাচন করুন' : 'Select a government office portal',
+    'mob-portal-type-btn': isBn ? 'দপ্তরের ধরন নির্বাচন করুন' : 'Select government office category',
+    'mob-portal-office-btn': isBn ? 'সরকারি দপ্তরের পোর্টাল নির্বাচন করুন' : 'Select a government office portal',
     'mob-portal-go': isBn ? 'নির্বাচিত পোর্টাল খুলুন' : 'Open selected government portal',
     'mob-open-a11y': isBn ? 'অ্যাক্সেসিবিলিটি কন্ট্রোল খুলুন' : 'Open accessibility display and vision controls',
   };
@@ -1270,10 +1271,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   document.getElementById('mob-open-a11y')?.addEventListener('click', e => { e.stopPropagation(); closeMob(); openA11y(); });
-  document.getElementById('mob-portal-go')?.addEventListener('click', () => {
-    const sel = document.getElementById('mob-portal-sel');
-    if (sel?.value) window.open(sel.value, '_blank', 'noopener');
-  });
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       if (!aPop.hidden) closeA11y();
@@ -1324,8 +1321,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const oMenu = document.getElementById('portal-office-menu');
   const goBtn = document.getElementById('portal-go-btn');
 
+  const mtWrap = document.querySelector('[data-mob-select="type"]');
+  const moWrap = document.querySelector('[data-mob-select="office"]');
+  const mtBtn = document.getElementById('mob-portal-type-btn');
+  const moBtn = document.getElementById('mob-portal-office-btn');
+  const mtVal = document.getElementById('mob-portal-type-val');
+  const moVal = document.getElementById('mob-portal-office-val');
+  const mtMenu = document.getElementById('mob-portal-type-menu');
+  const moMenu = document.getElementById('mob-portal-office-menu');
+  const mGoBtn = document.getElementById('mob-portal-go');
+
   function closePortalMenus() {
-    [tWrap, oWrap].forEach(w => {
+    [tWrap, oWrap, mtWrap, moWrap].forEach(w => {
       if (!w) return;
       w.classList.remove('is-open');
       w.querySelector('.c-select-btn')?.setAttribute('aria-expanded', 'false');
@@ -1335,60 +1342,78 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.renderPortalSwitcher = function renderPortalSwitcher() {
-    if (!tMenu || !oMenu) return;
-    tVal.textContent = PORTAL_OFFICES[pType].label[lang];
+    const typeLbl = PORTAL_OFFICES[pType].label[lang];
     const offices = PORTAL_OFFICES[pType].items;
     if (pOfficeIdx >= offices.length) pOfficeIdx = 0;
-    oVal.textContent = offices[pOfficeIdx].label[lang];
+    const officeLbl = offices[pOfficeIdx].label[lang];
 
-    tMenu.innerHTML = Object.entries(PORTAL_OFFICES).map(([k, v]) => `
-      <li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}" title="${v.label[lang]}">
-        <span>${v.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
+    if (tVal) tVal.textContent = typeLbl;
+    if (oVal) oVal.textContent = officeLbl;
+    if (mtVal) mtVal.textContent = typeLbl;
+    if (moVal) moVal.textContent = officeLbl;
+
+    const buildTypeItems = (useCheck) => Object.entries(PORTAL_OFFICES).map(([k, v]) => `
+      <li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" aria-selected="${k === pType}" data-pt="${k}" title="${v.label[lang]}">
+        <span>${v.label[lang]}</span>${useCheck ? `<span class="c-opt-check" aria-hidden="true">${k === pType ? '✓' : ''}</span>` : '<span class="dd-arr" aria-hidden="true">→</span>'}
       </li>
     `).join('');
 
-    oMenu.innerHTML = offices.map((it, i) => `
-      <li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}" title="${it.label[lang]}">
-        <span>${it.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
+    const buildOfficeItems = (useCheck) => offices.map((it, i) => `
+      <li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" aria-selected="${i === pOfficeIdx}" data-po="${i}" title="${it.label[lang]}">
+        <span>${it.label[lang]}</span>${useCheck ? `<span class="c-opt-check" aria-hidden="true">${i === pOfficeIdx ? '✓' : ''}</span>` : '<span class="dd-arr" aria-hidden="true">→</span>'}
       </li>
     `).join('');
 
-    tMenu.querySelectorAll('[data-pt]').forEach(li => {
-      li.addEventListener('click', () => {
-        pType = li.dataset.pt;
-        pOfficeIdx = 0;
-        renderPortalSwitcher();
-        closePortalMenus();
+    [[tMenu, false], [mtMenu, true]].forEach(([menu, useCheck]) => {
+      if (!menu) return;
+      menu.innerHTML = buildTypeItems(useCheck);
+      menu.querySelectorAll('[data-pt]').forEach(li => {
+        li.addEventListener('click', e => {
+          e.stopPropagation();
+          pType = li.dataset.pt;
+          pOfficeIdx = 0;
+          renderPortalSwitcher();
+          closePortalMenus();
+        });
       });
     });
-    oMenu.querySelectorAll('[data-po]').forEach(li => {
-      li.addEventListener('click', () => {
-        pOfficeIdx = Number(li.dataset.po);
-        renderPortalSwitcher();
-        closePortalMenus();
+
+    [[oMenu, false], [moMenu, true]].forEach(([menu, useCheck]) => {
+      if (!menu) return;
+      menu.innerHTML = buildOfficeItems(useCheck);
+      menu.querySelectorAll('[data-po]').forEach(li => {
+        li.addEventListener('click', e => {
+          e.stopPropagation();
+          pOfficeIdx = Number(li.dataset.po);
+          renderPortalSwitcher();
+          closePortalMenus();
+        });
       });
     });
   };
 
-  if (tBtn && oBtn) {
-    window.renderPortalSwitcher();
-    const toggleSel = (wrap, btn, menu) => {
-      const wasOpen = wrap.classList.contains('is-open');
-      closePortalMenus();
-      if (!wasOpen) {
-        wrap.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        menu.hidden = false;
-      }
-    };
-    tBtn.addEventListener('click', e => { e.stopPropagation(); toggleSel(tWrap, tBtn, tMenu); });
-    oBtn.addEventListener('click', e => { e.stopPropagation(); toggleSel(oWrap, oBtn, oMenu); });
-    document.addEventListener('click', closePortalMenus);
-    goBtn.addEventListener('click', () => {
-      const target = PORTAL_OFFICES[pType].items[pOfficeIdx];
-      if (target?.url) window.open(target.url, '_blank', 'noopener');
-    });
-  }
+  const togglePortalSel = (wrap, btn, menu) => {
+    const wasOpen = wrap.classList.contains('is-open');
+    closePortalMenus();
+    if (!wasOpen) {
+      wrap.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      menu.hidden = false;
+    }
+  };
+  const openSelectedPortal = () => {
+    const target = PORTAL_OFFICES[pType].items[pOfficeIdx];
+    if (target?.url) window.open(target.url, '_blank', 'noopener');
+  };
+
+  window.renderPortalSwitcher();
+  [[tWrap, tBtn, tMenu], [oWrap, oBtn, oMenu], [mtWrap, mtBtn, mtMenu], [moWrap, moBtn, moMenu]].forEach(([w, b, m]) => {
+    if (!w || !b || !m) return;
+    b.addEventListener('click', e => { e.stopPropagation(); togglePortalSel(w, b, m); });
+  });
+  document.addEventListener('click', closePortalMenus);
+  goBtn?.addEventListener('click', openSelectedPortal);
+  mGoBtn?.addEventListener('click', openSelectedPortal);
 
   // Hero KPI Analog Odometer Drum Counter (digits roll upward; last digit settles very slowly)
   const counterEls = Array.from(document.querySelectorAll('[data-count-to]'));

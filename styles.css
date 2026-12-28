@@ -3875,10 +3875,12 @@ aside [id] {
 }
 
 .mob-portal-box {
+  position: relative;
+  z-index: 40;
   padding: 12px;
   background: var(--bg-stone);
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
 }
 
 .mob-portal-title {
@@ -3888,20 +3890,61 @@ aside [id] {
   margin-bottom: 8px;
 }
 
-.mob-portal-row {
+.mob-portal-stack {
+  position: relative;
   display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mob-portal-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
   gap: 6px;
 }
 
-.mob-portal-sel {
-  flex: 1;
+.mob-c-select {
+  flex: 1 1 auto;
   min-width: 0;
-  min-height: 36px;
-  border: 1px solid var(--line-strong);
+  width: 100%;
+}
+
+.mob-portal-row .mob-c-select {
+  position: static;
+}
+
+.c-select.is-light .mob-c-btn {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 0.84rem;
+}
+
+.c-select.is-light .mob-c-btn>span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.mob-c-menu {
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  max-height: 210px;
+  z-index: 120;
+}
+
+.mob-c-menu .c-opt {
+  white-space: nowrap;
+}
+
+.mob-portal-row .portal-go {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0 14px;
   border-radius: var(--r-sm);
-  background: #FFFFFF;
-  padding: 0 8px;
-  font-size: 0.85rem;
 }
 
 .mob-a11y-row {

@@ -561,6 +561,38 @@
         </div>
       </div>
 
+      <div class="mob-portal-box">
+        <span class="mob-portal-title" data-i18n="portal_kicker">Bangladesh National Portal</span>
+        <div class="mob-portal-stack">
+          <div class="c-select is-light mob-c-select" data-mob-select="type">
+            <button type="button" class="c-select-btn mob-c-btn" id="mob-portal-type-btn"
+              aria-haspopup="listbox" aria-expanded="false" aria-label="Select office category"
+              title="Select government office category">
+              <span id="mob-portal-type-val">Ministry</span>
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </button>
+            <ul class="c-select-menu mob-c-menu" id="mob-portal-type-menu" role="listbox" aria-label="Office category" hidden></ul>
+          </div>
+          <div class="mob-portal-row">
+            <div class="c-select is-light mob-c-select" data-mob-select="office">
+              <button type="button" class="c-select-btn mob-c-btn" id="mob-portal-office-btn"
+                aria-haspopup="listbox" aria-expanded="false" aria-label="Select government office"
+                title="Select a government office portal">
+                <span id="mob-portal-office-val">Primary &amp; Mass Ed.</span>
+                <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" />
+                </svg>
+              </button>
+              <ul class="c-select-menu mob-c-menu" id="mob-portal-office-menu" role="listbox" aria-label="Government office" hidden></ul>
+            </div>
+            <button type="button" class="portal-go" id="mob-portal-go" data-i18n="portal_go"
+              title="Open selected government portal">Show</button>
+          </div>
+        </div>
+      </div>
+
       <div class="mob-a11y-row">
         <span style="font-size:0.8rem;font-weight:700;color:var(--brand-deep);" data-i18n="a11y_h">Accessibility</span>
         <button type="button" class="mob-a11y-btn" id="mob-open-a11y" data-i18n="a11y_btn" title="Open accessibility display and vision controls">Accessibility</button>
