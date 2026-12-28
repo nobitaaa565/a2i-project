@@ -585,139 +585,122 @@
 
   </main>
 
-  <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER WITH LOW-HORIZON BENGAL & NATIONAL MARTYRS' MEMORIAL -->
+  <!-- 6. MINIMAL OFFICIAL CIVIC FOOTER WITH JATIYA SMRITI SOUDHO HORIZON -->
   <div class="footer-skyline" aria-hidden="true">
-    <svg class="footer-skyline-svg" viewBox="0 0 1360 112" preserveAspectRatio="xMidYMax meet" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-      <defs>
-        <!-- Soft morning sunrise glow behind the horizon -->
-        <radialGradient id="skySunGlow" cx="50%" cy="62%" r="48%">
-          <stop offset="0%" stop-color="#D93848" stop-opacity="0.22" />
-          <stop offset="55%" stop-color="#D93848" stop-opacity="0.06" />
-          <stop offset="100%" stop-color="#D93848" stop-opacity="0" />
-        </radialGradient>
-        <!-- Sun disc gradient (soft dawn crimson) -->
-        <linearGradient id="skySunDisc" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#C81E32" stop-opacity="0.86" />
-          <stop offset="100%" stop-color="#B01528" stop-opacity="0.58" />
-        </linearGradient>
-        <!-- Architectural concrete facet gradients for Jatiyo Smriti Soudho (soft muted emerald, opaque over sun) -->
-        <linearGradient id="smritiLitGrad" x1="0" y1="0" x2="0.2" y2="1">
-          <stop offset="0%" stop-color="#4A7E62" />
-          <stop offset="100%" stop-color="#295A3F" />
-        </linearGradient>
-        <linearGradient id="smritiDarkGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#28563D" />
-          <stop offset="100%" stop-color="#113321" />
-        </linearGradient>
-        <!-- Soft distant mist fade for far meadow horizon -->
-        <linearGradient id="horizonMist" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#255A3E" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#0C2E1B" stop-opacity="0.46" />
-        </linearGradient>
-        <!-- Foreground low meadow grass strip melting seamlessly into footer #061B10 -->
-        <linearGradient id="meadowNear" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0E3420" stop-opacity="0.92" />
-          <stop offset="100%" stop-color="#061B10" stop-opacity="1" />
-        </linearGradient>
-      </defs>
-
-      <!-- 1. Atmospheric Dawn Sun Glow & Low Rising Crimson Sun -->
-      <ellipse class="skyline-glow" cx="680" cy="72" rx="145" ry="52" fill="url(#skySunGlow)" />
-      <circle class="skyline-sun" cx="680" cy="60" r="26" fill="url(#skySunDisc)" />
-
-      <!-- 2. Distant Low-Height Bengal Horizon Line (Open Meadow & Far Treeline) -->
-      <path class="skyline-horizon-far" fill="url(#horizonMist)"
-        d="M0 112 C45 103 82 95 118 96 C144 97 166 101 205 103 C265 105 335 102 415 104 C495 106 555 100 680 99 C805 100 865 106 945 104 C1025 102 1095 105 1155 103 C1194 101 1216 96 1246 95 C1282 94 1318 103 1360 112 Z" />
-
-      <!-- 3. Refined Architectural Village Silhouettes Tucked Low into Far-Left & Far-Right Edges -->
-      <g class="skyline-village">
-        <!-- Far-Left: Organic layered Bengal tree grove + single low curved-roof cottage + slender palm -->
-        <g transform="translate(22, 0)">
-          <!-- Organic distant grove silhouette -->
-          <path d="M10 108 C14 96 24 89 35 90 C42 82 54 80 64 85 C74 82 86 86 92 94 C101 93 108 98 112 108 Z" opacity="0.46" />
-          <!-- Curved-eave traditional Bangla hut nestled low in trees -->
-          <path d="M52 108 L52 98 C64 91 74 91 86 98 L86 108 Z" opacity="0.82" />
-          <path d="M48 98.5 Q69 89 90 98.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.9" />
-          <rect class="skyline-cutout" x="67" y="100.5" width="4" height="7.5" rx="0.6" />
-          <rect class="skyline-cutout" x="58" y="100.5" width="3.5" height="3.5" rx="0.5" />
-          <rect class="skyline-cutout" x="76.5" y="100.5" width="3.5" height="3.5" rx="0.5" />
-          <!-- Slender graceful palm (asymmetrical drooping fronds) -->
-          <path d="M114 108 C111 96 112 83 119 71" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.78" />
-          <path d="M119 71 C111 67 104 69 99 74 C106 71 112 71 119 71 Z M119 71 C113 63 109 61 105 63 C111 65 115 68 119 71 Z M119 71 C122 62 128 60 134 64 C128 65 123 68 119 71 Z M119 71 C127 68 134 71 138 77 C131 73 125 72 119 71 Z M119 71 C126 74 129 80 128 85 C125 79 123 74 119 71 Z" opacity="0.76" />
+    <svg id="bd-footer-svg" class="footer-skyline-svg" viewBox="0 0 1440 240" width="100%" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal Bangladesh government footer illustration featuring Jatiya Smriti Soudho and the rising Bangladesh red sun amidst rolling green hills and trees" focusable="false">
+      <!-- 1. MINIMAL SKY ACCENTS -->
+      <g id="layer-sky-accents">
+        <!-- Minimal flat cloud wisps in pale sage -->
+        <g fill="#E2ECE6" opacity="0.72">
+          <path d="M188 66 H274 A8 8 0 0 0 274 50 H256 A12 12 0 0 0 234 44 A10 10 0 0 0 216 50 H188 A8 8 0 0 0 188 66 Z"/>
+          <path d="M1152 76 H1228 A7 7 0 0 0 1228 62 H1212 A10 10 0 0 0 1193 57 A9 9 0 0 0 1177 62 H1152 A7 7 0 0 0 1152 76 Z"/>
         </g>
-
-        <!-- Far-Right: Low Bengal cottage pair nestled in layered foliage + slender swaying palms -->
-        <g transform="translate(1168, 0)">
-          <!-- Slender inner palm -->
-          <path d="M36 108 C39 95 38 82 31 70" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" opacity="0.76" />
-          <path d="M31 70 C23 67 17 70 13 76 C19 72 25 71 31 70 Z M31 70 C26 62 21 60 17 63 C23 64 27 67 31 70 Z M31 70 C35 61 42 60 47 64 C41 65 36 67 31 70 Z M31 70 C39 68 46 72 49 78 C43 73 37 71 31 70 Z M31 70 C25 74 22 79 23 84 C26 78 28 74 31 70 Z" opacity="0.74" />
-          <!-- Organic layered grove behind cottages -->
-          <path d="M52 108 C56 97 66 91 78 92 C86 84 99 82 110 88 C120 82 134 85 142 93 C152 91 162 96 168 108 Z" opacity="0.44" />
-          <!-- Main low Bangla cottage -->
-          <path d="M62 108 L62 97.5 C74 91 84 91 96 97.5 L96 108 Z" opacity="0.82" />
-          <path d="M58 98 Q79 88.5 100 98" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" opacity="0.9" />
-          <rect class="skyline-cutout" x="77" y="100.5" width="4" height="7.5" rx="0.6" />
-          <rect class="skyline-cutout" x="68" y="100.5" width="3.5" height="3.5" rx="0.5" />
-          <rect class="skyline-cutout" x="86" y="100.5" width="3.5" height="3.5" rx="0.5" />
-          <!-- Smaller side hut -->
-          <path d="M101 108 L101 100.5 C109 95.5 117 95.5 125 100.5 L125 108 Z" opacity="0.74" />
-          <rect class="skyline-cutout" x="111.5" y="102.5" width="3" height="3" rx="0.4" />
-          <!-- Far-right leaning palm -->
-          <path d="M148 108 C145 97 146 86 152 76" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" opacity="0.7" />
-          <path d="M152 76 C145 73 140 75 136 80 C142 77 147 76 152 76 Z M152 76 C148 69 144 68 141 70 C146 71 149 74 152 76 Z M152 76 C155 69 161 68 165 72 C160 72 156 74 152 76 Z M152 76 C159 74 165 77 167 82 C162 78 157 77 152 76 Z" opacity="0.68" />
+        <!-- 5 crisp minimalist V-shaped gliding birds -->
+        <g fill="none" stroke="#8FAEA0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+          <path d="M432 72 Q437 67 442 72 Q447 67 452 72"/>
+          <path d="M464 58 Q468 54 472 58 Q476 54 480 58"/>
+          <path d="M408 82 Q411.5 79 415 82 Q418.5 79 422 82"/>
+          <path d="M978 64 Q983 59 988 64 Q993 59 998 64"/>
+          <path d="M1012 76 Q1016 72.5 1020 76 Q1024 72.5 1028 76"/>
         </g>
-
-        <!-- Whisper-light birds in open dawn sky -->
-        <path d="M474 44c2.4-2.4 4.8-2.4 6.6 0 1.8-2.4 4.2-2.4 6.6 0-2.4-.8-4.4-.8-6.6 1.4-2.2-2.2-4.2-2.2-6.6-1.4z" opacity="0.45" />
-        <path d="M498 37c1.8-1.8 3.6-1.8 4.8 0 1.3-1.8 3.1-1.8 4.8 0-1.8-.6-3.2-.6-4.8 1-1.6-1.6-3-1.6-4.8-1z" opacity="0.36" />
-        <path d="M858 40c2.2-2.2 4.4-2.2 6.2 0 1.8-2.2 4-2.2 6.2 0-2.2-.7-4.1-.7-6.2 1.3-2.1-2-4-2-6.2-1.3z" opacity="0.42" />
       </g>
-
-      <!-- 4. Low-Profile, Sweeping Architectural JATIYO SMRITI SOUDHO (7 Gradient-Faceted Planes) -->
-      <g class="smriti-soudho">
-        <!-- Plane 1 (Widest, Low-Hugging Sweep) -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="518,107 680,88 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,88 842,107 680,107" />
-        <polyline class="smriti-edge" points="518,107 680,88 842,107" />
-        <!-- Plane 2 -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="544,107 680,79.5 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,79.5 816,107 680,107" />
-        <polyline class="smriti-edge" points="544,107 680,79.5 816,107" />
-        <!-- Plane 3 -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="569,107 680,71 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,71 791,107 680,107" />
-        <polyline class="smriti-edge" points="569,107 680,71 791,107" />
-        <!-- Plane 4 -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="592,107 680,62.5 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,62.5 768,107 680,107" />
-        <polyline class="smriti-edge" points="592,107 680,62.5 768,107" />
-        <!-- Plane 5 -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="613,107 680,54 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,54 747,107 680,107" />
-        <polyline class="smriti-edge" points="613,107 680,54 747,107" />
-        <!-- Plane 6 -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="632,107 680,45 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,45 728,107 680,107" />
-        <polyline class="smriti-edge" points="632,107 680,45 728,107" />
-        <!-- Plane 7 (Central Spire) -->
-        <polygon class="smriti-lit" fill="url(#smritiLitGrad)" points="650,107 680,36 680,107" />
-        <polygon class="smriti-shadow" fill="url(#smritiDarkGrad)" points="680,36 710,107 680,107" />
-        <polyline class="smriti-edge" points="650,107 680,36 710,107" />
-        <!-- Razor-crisp Central Dihedral Spine -->
-        <line class="smriti-spine" x1="680" y1="36" x2="680" y2="107" />
-        <!-- Sleek Low Savar Plaza Terrace -->
-        <rect class="smriti-plinth-top" x="498" y="107" width="364" height="2.5" />
-        <line class="smriti-edge" x1="498" y1="107" x2="862" y2="107" />
+      <!-- 2. DISTANT ROLLING HILL -->
+      <g id="layer-hill-back">
+        <path d="M0 152 C220 122, 460 164, 720 176 C980 164, 1220 122, 1440 152 L1440 240 L0 240 Z" fill="#E7EFEA"/>
       </g>
-
-      <!-- 5. Crisp Foreground Low Meadow Silhouette Hugging the Footer Edge Seamlessly -->
-      <path class="skyline-horizon-near" fill="url(#meadowNear)"
-        d="M0 112 C90 106 185 108 290 107 C400 106 490 108.5 680 108.5 C870 108.5 960 106 1070 107 C1175 108 1270 106 1360 112 Z" />
-      <!-- Subtle golden-green meadow / reflecting-pool shimmer lines along the low horizon -->
-      <g class="skyline-shimmer">
-        <line x1="286" y1="108.5" x2="352" y2="108.5" />
-        <line x1="598" y1="110.2" x2="762" y2="110.2" />
-        <line x1="1008" y1="108.5" x2="1074" y2="108.5" />
+      <!-- 3. ICONIC BANGLADESH RED SUN (Rising cleanly behind Jatiya Smriti Soudho) -->
+      <g id="layer-red-sun">
+        <circle id="red-sun-disc" class="skyline-sun" cx="720" cy="140" r="60" fill="#D92836"/>
+      </g>
+      <!-- 4. MID-GROUND HILL (Clips lower edge of the rising red sun naturally) -->
+      <g id="layer-hill-mid">
+        <path d="M0 172 C210 146, 450 176, 720 190 C990 176, 1230 146, 1440 172 L1440 240 L0 240 Z" fill="#CFDCD5"/>
+      </g>
+      <!-- 5. FOREGROUND LANDSCAPE HILL -->
+      <g id="layer-hill-front">
+        <path d="M0 190 C240 172, 480 194, 720 202 C960 194, 1200 172, 1440 190 L1440 240 L0 240 Z" fill="#A9BEB3"/>
+      </g>
+      <!-- 6. MINIMALIST FLANKING FOLIAGE & TREES (Left x=35..340, Right x=1100..1405) -->
+      <g id="layer-trees">
+        <!-- Far-left cluster -->
+        <g>
+          <line x1="68" y1="168" x2="68" y2="196" stroke="#527B67" stroke-width="2" stroke-linecap="round"/>
+          <rect x="56" y="124" width="24" height="46" rx="12" fill="#799E8C"/>
+          <line x1="112" y1="164" x2="112" y2="198" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="112" cy="148" rx="22" ry="22" fill="#527B67"/>
+          <line x1="152" y1="176" x2="152" y2="198" stroke="#345E4A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M152 142 C163 156, 164 176, 152 178 C140 176, 141 156, 152 142 Z" fill="#345E4A"/>
+        </g>
+        <!-- Mid-left accent -->
+        <g>
+          <line x1="294" y1="174" x2="294" y2="193" stroke="#527B67" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="294" cy="162" rx="14" ry="15" fill="#799E8C"/>
+          <line x1="322" y1="178" x2="322" y2="195" stroke="#345E4A" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="313" y="152" width="18" height="28" rx="9" fill="#527B67"/>
+        </g>
+        <!-- Mid-right accent -->
+        <g>
+          <line x1="1118" y1="178" x2="1118" y2="195" stroke="#345E4A" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="1109" y="152" width="18" height="28" rx="9" fill="#527B67"/>
+          <line x1="1146" y1="174" x2="1146" y2="193" stroke="#527B67" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="1146" cy="162" rx="14" ry="15" fill="#799E8C"/>
+        </g>
+        <!-- Far-right cluster -->
+        <g>
+          <line x1="1288" y1="174" x2="1288" y2="198" stroke="#345E4A" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M1288 140 C1299 154, 1300 175, 1288 177 C1276 175, 1277 154, 1288 140 Z" fill="#345E4A"/>
+          <line x1="1328" y1="164" x2="1328" y2="198" stroke="#345E4A" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="1328" cy="147" rx="22" ry="22" fill="#527B67"/>
+          <line x1="1372" y1="168" x2="1372" y2="196" stroke="#527B67" stroke-width="2" stroke-linecap="round"/>
+          <rect x="1360" y="124" width="24" height="46" rx="12" fill="#799E8C"/>
+        </g>
+      </g>
+      <!-- 7. CENTERPIECE: JATIYA SMRITI SOUDHO (7 Symmetrical Pairs, Crisp Contrast) -->
+      <g id="layer-smriti-soudho">
+        <!-- Pair 1 (Outermost, widest, lowest) -->
+        <polygon points="512,202 720,150 720,202" fill="#578770"/>
+        <polygon points="928,202 720,150 720,202" fill="#35634D"/>
+        <polyline points="512,202 720,150 928,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 2 -->
+        <polygon points="544,202 720,130 720,202" fill="#50816A"/>
+        <polygon points="896,202 720,130 720,202" fill="#305D47"/>
+        <polyline points="544,202 720,130 896,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 3 -->
+        <polygon points="574,202 720,110 720,202" fill="#497B63"/>
+        <polygon points="866,202 720,110 720,202" fill="#2B5742"/>
+        <polyline points="574,202 720,110 866,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 4 -->
+        <polygon points="604,202 720,90 720,202" fill="#42755D"/>
+        <polygon points="836,202 720,90 720,202" fill="#26513D"/>
+        <polyline points="604,202 720,90 836,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 5 -->
+        <polygon points="632,202 720,68 720,202" fill="#3C6F57"/>
+        <polygon points="808,202 720,68 720,202" fill="#214B37"/>
+        <polyline points="632,202 720,68 808,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 6 -->
+        <polygon points="658,202 720,46 720,202" fill="#356951"/>
+        <polygon points="782,202 720,46 720,202" fill="#1C4532"/>
+        <polyline points="658,202 720,46 782,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Pair 7 (Tallest razor-sharp central spire reaching y=24) -->
+        <polygon points="682,202 720,24 720,202" fill="#2F634B"/>
+        <polygon points="758,202 720,24 720,202" fill="#173F2D"/>
+        <polyline points="682,202 720,24 758,202" fill="none" stroke="#9BB8A9" stroke-width="0.6" stroke-linejoin="miter"/>
+        <!-- Crisp vertical central ridge line -->
+        <line id="monument-ridge" x1="720" y1="24" x2="720" y2="202" stroke="#9BB8A9" stroke-width="0.6" opacity="0.7"/>
+        <!-- 2-tier stepped ceremonial plinth base (y=198..208) -->
+        <rect x="498" y="198" width="444" height="5" fill="#214B38"/>
+        <rect x="480" y="203" width="480" height="5" fill="#143627"/>
+      </g>
+      <!-- 8. SEAMLESS FOREGROUND FOOTER MERGE CONTOUR -->
+      <g id="layer-foreground">
+        <!-- Delicate dark midground ridge behind the merge wave (#113224) -->
+        <path d="M0 202 C220 192, 460 210, 720 210 C980 210, 1220 192, 1440 202 L1440 240 L0 240 Z" fill="#113224"/>
+        <!-- Main seamless footer merge wave matched to .site-footer background -->
+        <path id="footer-merge-wave" d="M0 212 C240 204, 480 220, 720 214 C960 208, 1200 220, 1440 212 L1440 240 L0 240 Z" fill="#061B10"/>
+        <!-- 3 subtle thin horizontal reflection lines on the dark foreground ground/water -->
+        <line x1="636" y1="220" x2="804" y2="220" stroke="#799E8C" stroke-width="0.9" opacity="0.32"/>
+        <line x1="660" y1="225" x2="780" y2="225" stroke="#799E8C" stroke-width="0.8" opacity="0.22"/>
+        <line x1="686" y1="230" x2="754" y2="230" stroke="#799E8C" stroke-width="0.75" opacity="0.15"/>
       </g>
     </svg>
   </div>
