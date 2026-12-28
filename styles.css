@@ -28,14 +28,14 @@
   --ink-on-dark: #F7F5EE;
   --ink-on-dark-2: #C8D6CD;
 
-  /* Civic Brand Accents */
-  --brand: #028533;
-  --brand-hover: #016B29;
-  --brand-deep: #015821;
+  /* Civic Brand Accents — Deep Forest-Emerald unified with Hero & Archival Typography */
+  --brand: #0A4D27;
+  --brand-hover: #073A1D;
+  --brand-deep: #073A1D;
   --brand-dark: #0A2918;
   --brand-night: #061B10;
-  --brand-tint: #E6F2EA;
-  --brand-tint-2: #D2E8D9;
+  --brand-tint: #E5EFE8;
+  --brand-tint-2: #CFE2D5;
   --crimson: #C8102E;
   --crimson-bg: #FDEEEF;
   --amber: #B45309;
@@ -517,7 +517,7 @@ aside [id] {
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
-  color: var(--ink-2);
+  color: var(--ink-1);
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
@@ -525,12 +525,12 @@ aside [id] {
 }
 
 .seg-btn:hover {
-  color: var(--ink-1);
-  background: rgba(17, 28, 21, 0.045);
+  color: var(--brand-deep);
+  background: rgba(10, 77, 39, 0.07);
 }
 
 .seg-btn.is-active {
-  background: var(--bg-forest);
+  background: var(--brand);
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -585,7 +585,7 @@ aside [id] {
   height: 9px;
   border-radius: 50%;
   background: var(--crimson);
-  box-shadow: 0 0 0 2px #028533;
+  box-shadow: 0 0 0 2px var(--brand);
   flex-shrink: 0;
 }
 
@@ -1445,19 +1445,19 @@ aside [id] {
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
-  color: var(--ink-2);
+  color: var(--ink-1);
   font-size: 0.92rem;
   font-weight: 500;
   transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
 }
 
 .persona-btn:hover {
-  color: var(--ink-1);
-  background: rgba(17, 28, 21, 0.05);
+  color: var(--brand-deep);
+  background: rgba(10, 77, 39, 0.07);
 }
 
 .persona-btn.is-active {
-  background: var(--bg-forest);
+  background: var(--brand);
   color: #FFFFFF;
   font-weight: 600;
 }
@@ -2837,8 +2837,8 @@ aside [id] {
   pointer-events: none;
   z-index: 950;
   background: rgba(254, 240, 138, 0.28);
-  border-top: 2px solid #028533;
-  border-bottom: 2px solid #028533;
+  border-top: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
 }
 
 .reading-ruler[hidden] {
