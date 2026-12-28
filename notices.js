@@ -394,7 +394,7 @@ const N_DICT = {
     sort_lbl: 'Sort:', sort_newest: 'Newest First', sort_oldest: 'Oldest First', sort_az: 'Title (A–Z)',
     date_range_lbl: 'Date Range:', per_page_lbl: 'Show:',
     reset_filters: 'Reset filters', ledger_title: 'Official Document Archive',
-    rail_cats: 'Browse by Category', rail_wings: 'Issuing Branches', rail_help: 'Document Verification & Help',
+    rail_cats: 'Browse by Category', rail_cats_short: 'Category', rail_wings: 'Issuing Branches', rail_wings_short: 'Branches', rail_help: 'Document Verification & Help',
     rail_help_desc: 'Need a certified copy or help locating an older Government Order? Contact the Ministry Information Desk or dial 333.',
     h_333: 'Govt Info', h_999: 'Emergency', rti_short: 'Info Officer',
     ft_disclaimer: 'All information published on this website is regularly updated by the respective government office. The office makes every effort to ensure that the information is accurate, correct, and reliable.',
@@ -425,7 +425,7 @@ const N_DICT = {
     sort_lbl: 'সাজান:', sort_newest: 'সর্বশেষ প্রথম', sort_oldest: 'পুরাতন প্রথম', sort_az: 'শিরোনাম (A–Z)',
     date_range_lbl: 'তারিখ সীমা:', per_page_lbl: 'প্রতি পাতায়:',
     reset_filters: 'ফিল্টার মুছুন', ledger_title: 'দাপ্তরিক নথিপত্রের তালিকা',
-    rail_cats: 'বিভাগ অনুযায়ী দেখুন', rail_wings: 'ইস্যুকারী শাখাসমূহ', rail_help: 'নথি যাচাই ও সহায়তা',
+    rail_cats: 'বিভাগ অনুযায়ী দেখুন', rail_cats_short: 'বিভাগ', rail_wings: 'ইস্যুকারী শাখাসমূহ', rail_wings_short: 'শাখাসমূহ', rail_help: 'নথি যাচাই ও সহায়তা',
     rail_help_desc: 'কোনো পুরোনো সরকারি আদেশের সত্যায়িত কপি বা সহায়তার জন্য মন্ত্রণালয়ের তথ্য ডেস্কে যোগাযোগ করুন অথবা ৩৩৩ নম্বরে কল করুন।',
     h_333: 'সরকারি তথ্য', h_999: 'জরুরি সেবা', rti_short: 'তথ্য কর্মকর্তা',
     ft_disclaimer: 'এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট সরকারি দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের নির্ভুলতা ও নির্ভরযোগ্যতা নিশ্চিত করতে দপ্তর সর্বাত্মক চেষ্টা করে।',
@@ -886,6 +886,18 @@ function renderArchive() {
       renderArchive();
     }));
   }
+
+  // Update mobile dropdown selected-count badges
+  const catBadge = document.getElementById('rail-cat-badge');
+  if (catBadge) {
+    catBadge.hidden = selectedCats.size === 0;
+    catBadge.textContent = selectedCats.size > 0 ? fmtNum(selectedCats.size) : '';
+  }
+  const wingBadge = document.getElementById('rail-wing-badge');
+  if (wingBadge) {
+    wingBadge.hidden = selectedWings.size === 0;
+    wingBadge.textContent = selectedWings.size > 0 ? fmtNum(selectedWings.size) : '';
+  }
 }
 
 function resetAllFilters() {
@@ -1100,6 +1112,33 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', syncNav, { passive: true });
     syncNav();
   }
+
+  // Mobile Collapsible Filter Dropdowns (Browse by Category & Issuing Branches side-by-side)
+  const filterCards = Array.from(document.querySelectorAll('.rail-filter-card'));
+  const closeFilterDropdowns = () => {
+    filterCards.forEach(card => {
+      card.classList.remove('is-open');
+      card.querySelector('.rail-dd-toggle')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+  filterCards.forEach(card => {
+    const toggle = card.querySelector('.rail-dd-toggle');
+    if (!toggle) return;
+    toggle.addEventListener('click', e => {
+      if (window.innerWidth > 720) return;
+      e.stopPropagation();
+      const willOpen = !card.classList.contains('is-open');
+      closeFilterDropdowns();
+      if (willOpen) {
+        card.classList.add('is-open');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+    card.querySelector('.rail-dd-panel')?.addEventListener('click', e => e.stopPropagation());
+  });
+  document.addEventListener('click', closeFilterDropdowns);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFilterDropdowns(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 720) closeFilterDropdowns(); }, { passive: true });
 
   // Animated Mobile Drawer + Animated Accordion Dropdowns
   const mDrawer = document.getElementById('mob-drawer');

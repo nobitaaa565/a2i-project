@@ -189,19 +189,47 @@
   <div class="workspace-band notices-workspace-band">
     <div class="wrap notices-layout">
 
-      <!-- STICKY LEFT BROWSE SIDEBAR -->
+      <!-- STICKY LEFT BROWSE SIDEBAR (Desktop) / COMPACT DROPDOWN BAR + BOTTOM HELP (Mobile) -->
       <aside class="civic-rail notices-rail" aria-label="Browse archive and citizen help">
-        <section class="rail-card" aria-labelledby="rail-cat-h">
-          <h2 id="rail-cat-h" data-i18n="rail_cats">Browse by Category</h2>
-          <ul class="rail-filter-list" id="rail-cat-list" role="list"></ul>
-        </section>
+        <div class="rail-filters-group">
+          <section class="rail-card rail-filter-card" id="rail-cat-card" aria-labelledby="rail-cat-h">
+            <h2 id="rail-cat-h" class="rail-dd-head">
+              <button type="button" class="rail-dd-toggle" aria-expanded="false" aria-controls="rail-cat-panel"
+                title="Filter notices by category">
+                <span class="rail-dd-title"><span class="rail-dd-full" data-i18n="rail_cats">Browse by Category</span><span class="rail-dd-short" data-i18n="rail_cats_short">Category</span></span>
+                <span class="rail-dd-meta">
+                  <span class="rail-dd-badge mono" id="rail-cat-badge" hidden></span>
+                  <svg class="chev rail-dd-chev" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </span>
+              </button>
+            </h2>
+            <div class="rail-dd-panel" id="rail-cat-panel">
+              <ul class="rail-filter-list" id="rail-cat-list" role="list"></ul>
+            </div>
+          </section>
 
-        <section class="rail-card" aria-labelledby="rail-wing-h">
-          <h2 id="rail-wing-h" data-i18n="rail_wings">Issuing Branches</h2>
-          <ul class="rail-filter-list" id="rail-wing-list" role="list"></ul>
-        </section>
+          <section class="rail-card rail-filter-card" id="rail-wing-card" aria-labelledby="rail-wing-h">
+            <h2 id="rail-wing-h" class="rail-dd-head">
+              <button type="button" class="rail-dd-toggle" aria-expanded="false" aria-controls="rail-wing-panel"
+                title="Filter notices by issuing branch">
+                <span class="rail-dd-title"><span class="rail-dd-full" data-i18n="rail_wings">Issuing Branches</span><span class="rail-dd-short" data-i18n="rail_wings_short">Branches</span></span>
+                <span class="rail-dd-meta">
+                  <span class="rail-dd-badge mono" id="rail-wing-badge" hidden></span>
+                  <svg class="chev rail-dd-chev" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </span>
+              </button>
+            </h2>
+            <div class="rail-dd-panel" id="rail-wing-panel">
+              <ul class="rail-filter-list" id="rail-wing-list" role="list"></ul>
+            </div>
+          </section>
+        </div>
 
-        <section class="rail-card rail-tinted" aria-labelledby="rail-help-h">
+        <section class="rail-card rail-tinted rail-help-card" aria-labelledby="rail-help-h">
           <h2 id="rail-help-h" data-i18n="rail_help">Document Verification &amp; Help</h2>
           <p class="panel-desc" style="margin-bottom:14px;" data-i18n="rail_help_desc">
             Need a certified copy or help locating an older Government Order? Contact the Ministry Information Desk or dial 333.
