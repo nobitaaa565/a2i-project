@@ -4180,20 +4180,20 @@ aside [id] {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 14px;
-    padding: 24px 20px 14px;
+    gap: 10px;
+    padding: 18px 18px 10px;
     border: 0;
     border-radius: 0;
     background: transparent;
   }
 
   .lead-photo {
-    width: 196px;
-    height: 196px;
+    width: 148px;
+    height: 148px;
     aspect-ratio: 1 / 1;
     border-radius: var(--r-md);
     border: 1px solid var(--line-strong);
-    box-shadow: 0 10px 24px rgba(6, 27, 16, 0.10);
+    box-shadow: 0 8px 20px rgba(6, 27, 16, 0.10);
     margin-inline: auto;
   }
 
@@ -4204,50 +4204,52 @@ aside [id] {
   }
 
   .lead-meta h3 {
-    font-size: 1.24rem;
+    font-size: 1.15rem;
     line-height: 1.2;
   }
 
   .lead-role {
-    margin: 0.35rem 0 0;
-    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
     color: var(--brand);
   }
 
   .lead-org {
-    margin: 0.18rem 0 0;
-    font-size: 0.8rem;
+    margin: 0.12rem 0 0;
+    font-size: 0.76rem;
     color: var(--ink-muted);
   }
 
   .lead-bio {
     display: block;
-    margin: 0.65rem auto 0;
-    font-size: 0.85rem;
-    line-height: 1.5;
+    margin: 0.45rem auto 0;
+    font-size: 0.81rem;
+    line-height: 1.42;
     color: var(--ink-2);
     max-width: 34ch;
   }
 
   .lead-meta .details-link {
     align-self: center;
-    margin-top: 0.85rem;
-    min-height: 36px;
-    padding: 0 18px;
-    font-size: 0.84rem;
+    margin-top: 0.65rem;
+    min-height: 32px;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font-size: 0.8rem;
   }
 
   .lead-dots {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 4px 16px 14px;
+    gap: 7px;
+    padding: 2px 16px 14px;
   }
 
   .lead-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     padding: 0;
     border: 0;
     border-radius: 999px;
@@ -4256,23 +4258,28 @@ aside [id] {
   }
 
   .lead-dot.is-active {
-    width: 24px;
+    width: 22px;
     background: var(--brand);
   }
 
   .lead-mob-footer {
     display: flex;
     justify-content: center;
-    padding: 12px 20px 18px;
-    border-top: 1px solid var(--line);
-    background: var(--bg-stone);
+    margin-top: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
 
   .lead-mob-all-btn {
-    width: 100%;
+    width: auto;
     justify-content: center;
-    min-height: 42px;
-    font-size: 0.9rem;
+    min-height: 38px;
+    height: 38px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(2, 133, 51, 0.20);
   }
 
   /* Mobile Single-Line Horizontal Slider Nav Bars (Quick Access, Notice Board, Directory) */
