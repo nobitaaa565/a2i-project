@@ -910,7 +910,7 @@ function resetAllFilters() {
   currentPage = 1;
   document.getElementById('archive-search').value = '';
   document.getElementById('nav-search').value = '';
-  document.getElementById('sort-filter').value = 'newest';
+  if (window.renderArchiveDropdowns) window.renderArchiveDropdowns();
   document.getElementById('date-from').value = '';
   document.getElementById('date-to').value = '';
   renderArchive();
@@ -973,6 +973,7 @@ function setLanguage(next) {
   lt.lang = next === 'en' ? 'bn' : 'en';
   syncNoticesTooltipsAndAlts();
   if (window.renderPortalSwitcher) window.renderPortalSwitcher();
+  if (window.renderArchiveDropdowns) window.renderArchiveDropdowns();
   renderArchive();
 }
 
@@ -1003,18 +1004,91 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
     document.getElementById('archive-search').focus();
   });
-  document.getElementById('sort-filter').addEventListener('change', e => {
-    sortBy = e.target.value; currentPage = 1; renderArchive();
-  });
   document.getElementById('date-from').addEventListener('change', e => {
     dateFrom = e.target.value; currentPage = 1; renderArchive();
   });
   document.getElementById('date-to').addEventListener('change', e => {
     dateTo = e.target.value; currentPage = 1; renderArchive();
   });
-  document.getElementById('per-page-select').addEventListener('change', e => {
-    pageSize = Number(e.target.value) || 10; currentPage = 1; renderArchive();
+
+  // Custom Themed Dropdowns for "Sort" and "Show" (per-page) matching portal dropdown theme
+  const sortWrap = document.getElementById('sort-select-wrap');
+  const sortBtn = document.getElementById('sort-filter');
+  const sortVal = document.getElementById('sort-val');
+  const sortMenu = document.getElementById('sort-menu');
+  const ppWrap = document.getElementById('per-page-wrap');
+  const ppBtn = document.getElementById('per-page-select');
+  const ppVal = document.getElementById('per-page-val');
+  const ppMenu = document.getElementById('per-page-menu');
+
+  const SORT_OPTS = [
+    { value: 'newest', key: 'sort_newest' },
+    { value: 'oldest', key: 'sort_oldest' },
+    { value: 'title_asc', key: 'sort_az' },
+  ];
+  const PAGE_SIZES = [10, 20, 50];
+
+  const closeArchiveDropdowns = () => {
+    [[sortWrap, sortBtn, sortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
+      if (!w) return;
+      w.classList.remove('is-open');
+      b?.setAttribute('aria-expanded', 'false');
+      if (m) m.hidden = true;
+    });
+  };
+
+  window.renderArchiveDropdowns = function renderArchiveDropdowns() {
+    const d = N_DICT[lang];
+    if (sortVal && sortMenu) {
+      const cur = SORT_OPTS.find(o => o.value === sortBy) || SORT_OPTS[0];
+      sortVal.textContent = d[cur.key];
+      sortMenu.innerHTML = SORT_OPTS.map(o => {
+        const active = o.value === sortBy;
+        return `<li class="c-opt ${active ? 'is-selected' : ''}" role="option" aria-selected="${active}" data-sort-opt="${o.value}" title="${d[o.key]}"><span>${d[o.key]}</span><span class="c-opt-check" aria-hidden="true">${active ? '✓' : ''}</span></li>`;
+      }).join('');
+      sortMenu.querySelectorAll('[data-sort-opt]').forEach(li => li.addEventListener('click', () => {
+        sortBy = li.dataset.sortOpt;
+        currentPage = 1;
+        renderArchiveDropdowns();
+        closeArchiveDropdowns();
+        renderArchive();
+      }));
+    }
+    if (ppVal && ppMenu) {
+      ppVal.textContent = fmtNum(pageSize);
+      ppMenu.innerHTML = PAGE_SIZES.map(n => {
+        const active = n === pageSize;
+        const lbl = lang === 'bn' ? `${fmtNum(n)}টি` : `${n}`;
+        const tip = lang === 'bn' ? `প্রতি পৃষ্ঠায় ${fmtNum(n)}টি নোটিশ দেখুন` : `Show ${n} notices per page`;
+        return `<li class="c-opt ${active ? 'is-selected' : ''}" role="option" aria-selected="${active}" data-pp-opt="${n}" title="${tip}"><span class="mono">${lbl}</span><span class="c-opt-check" aria-hidden="true">${active ? '✓' : ''}</span></li>`;
+      }).join('');
+      ppMenu.querySelectorAll('[data-pp-opt]').forEach(li => li.addEventListener('click', () => {
+        pageSize = Number(li.dataset.ppOpt) || 10;
+        currentPage = 1;
+        renderArchiveDropdowns();
+        closeArchiveDropdowns();
+        renderArchive();
+      }));
+    }
+  };
+
+  [[sortWrap, sortBtn, sortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
+    if (!w || !b || !m) return;
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const wasOpen = w.classList.contains('is-open');
+      closeArchiveDropdowns();
+      if (!wasOpen) {
+        w.classList.add('is-open');
+        b.setAttribute('aria-expanded', 'true');
+        m.hidden = false;
+      }
+    });
+    m.addEventListener('click', e => e.stopPropagation());
   });
+  document.addEventListener('click', closeArchiveDropdowns);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArchiveDropdowns(); });
+  window.renderArchiveDropdowns();
   document.getElementById('filter-reset').addEventListener('click', resetAllFilters);
   document.getElementById('lang-btn').addEventListener('click', () => setLanguage(lang === 'en' ? 'bn' : 'en'));
 

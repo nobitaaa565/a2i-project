@@ -245,12 +245,18 @@
             </div>
 
             <div class="sort-wrap">
-              <label for="sort-filter" class="filter-inline-lbl" data-i18n="sort_lbl">Sort:</label>
-              <select id="sort-filter" class="filter-select" title="Sort official notices">
-                <option value="newest" data-i18n="sort_newest">Newest First</option>
-                <option value="oldest" data-i18n="sort_oldest">Oldest First</option>
-                <option value="title_asc" data-i18n="sort_az">Title (A–Z)</option>
-              </select>
+              <span class="filter-inline-lbl" id="sort-filter-lbl" data-i18n="sort_lbl">Sort:</span>
+              <div class="c-select is-light" id="sort-select-wrap">
+                <button type="button" class="c-select-btn sort-select-btn" id="sort-filter"
+                  aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-filter-lbl sort-val"
+                  title="Sort official notices">
+                  <span id="sort-val" data-i18n="sort_newest">Newest First</span>
+                  <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="c-select-menu c-select-menu-right" id="sort-menu" role="listbox" aria-labelledby="sort-filter-lbl" hidden></ul>
+              </div>
             </div>
           </div>
 
@@ -276,12 +282,18 @@
             <h2 id="ledger-heading" data-i18n="ledger_title">Official Document Archive</h2>
             <div class="archive-head-tools">
               <div class="per-page-wrap">
-                <label for="per-page-select" class="filter-inline-lbl" data-i18n="per_page_lbl">Show:</label>
-                <select id="per-page-select" class="per-page-select" aria-label="Notices per page" title="Select how many notices to display per page">
-                  <option value="10" selected>10</option>
-                  <option value="20">20</option>
-                  <option value="50">50</option>
-                </select>
+                <span class="filter-inline-lbl" id="per-page-lbl" data-i18n="per_page_lbl">Show:</span>
+                <div class="c-select is-light" id="per-page-wrap">
+                  <button type="button" class="c-select-btn per-page-select-btn" id="per-page-select"
+                    aria-haspopup="listbox" aria-expanded="false" aria-labelledby="per-page-lbl per-page-val"
+                    title="Select how many notices to display per page">
+                    <span class="mono" id="per-page-val">10</span>
+                    <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </button>
+                  <ul class="c-select-menu c-select-menu-right c-select-menu-compact" id="per-page-menu" role="listbox" aria-labelledby="per-page-lbl" hidden></ul>
+                </div>
               </div>
             </div>
           </div>
