@@ -232,7 +232,7 @@ const DICT = {
     f_all: 'All (13)', f_orders: 'Orders & e-Services', f_account: 'Accountability', f_innov: 'Innovation, Budget & More',
     books_eyebrow: 'NCTB FREE DIGITAL LIBRARY', books_title: 'Primary Education Textbooks',
     books_sub: 'Instant free PDF access for students, parents, and teachers from Pre-Primary to Class 5.', books_cta: 'Full Library →',
-    lead_title: 'Ministry Leadership', lead_desc: 'Honorable Minister, State Minister, Secretary, and Director General guiding primary and mass education nationwide.', lead_all: 'All officers', lead_see_all: 'See All Officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', role_dg: 'Director General', details_btn: 'Details',
+    lead_title: 'Ministry Leadership', lead_desc: 'Honorable Minister, State Minister, Secretary, and Director General guiding primary and mass education nationwide.', lead_all: 'All officers →', lead_see_all: 'See All Officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', role_dg: 'Director General', details_btn: 'Details',
     gov_full_name: "Government of the People's Republic of Bangladesh", org_dpe: 'Directorate of Primary Education',
     help_title: 'Emergency Contacts', help_all: 'All (23)', help_less: 'Less',
     h_333: 'Govt Info', h_999: 'Emergency', h_102: 'Fire Service',
