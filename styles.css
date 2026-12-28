@@ -1703,8 +1703,16 @@ aside [id] {
 
 .notices-bar {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   margin-top: 1.5rem;
+}
+
+.notices-all-btn {
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 0 22px;
+  font-size: 0.88rem;
+  box-shadow: 0 4px 12px rgba(10, 77, 39, 0.20);
 }
 
 /* ==========================================================================

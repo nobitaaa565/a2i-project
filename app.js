@@ -226,7 +226,7 @@ const DICT = {
     p_recent: 'Recently Visited', p_teachers: 'Teachers', p_students: 'Parents & Students', p_officers: 'Officers & Citizens',
     not_title: 'Notice Board',
     tab_notices: 'Notices', tab_circulars: 'Circulars', tab_orders: 'Office Orders', tab_news: 'News',
-    not_all: 'Browse all notices', not_updated: 'Verified 24 Dec 2026',
+    not_all: 'Show All Notices →', not_updated: 'Verified 24 Dec 2026',
     dir_eyebrow: 'COMPLETE PORTAL INDEX', dir_title: 'Ministry Services & Public Disclosures',
     dir_desc: 'All official categories with direct 1-click access to every subsection.',
     f_all: 'All (13)', f_orders: 'Orders & e-Services', f_account: 'Accountability', f_innov: 'Innovation, Budget & More',
@@ -411,7 +411,8 @@ function renderBulletins() {
     return;
   }
 
-  ul.innerHTML = items.map((b) => {
+  const visible = query ? items : items.slice(0, 3);
+  ul.innerHTML = visible.map((b) => {
     const href = `notices.html?cat=${encodeURIComponent(activeTab)}`;
     const safeTitle = b.title[lang].replace(/"/g, '&quot;');
     const openTip = (lang === 'bn' ? `নোটিশ খুলুন: ${b.title[lang]}` : `Open notice: ${b.title[lang]}`).replace(/"/g, '&quot;');
