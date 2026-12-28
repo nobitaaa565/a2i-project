@@ -4004,19 +4004,32 @@ aside [id] {
     filter: saturate(0.88) contrast(1.04);
   }
 
-  /* Layer 2: Balanced translucent emerald green gradient over photo */
+  /* Layer 2: Directional top-left & left dark-green shadow over balanced emerald veil */
   .civic-hero > .wrap.hero-grid::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: linear-gradient(
-      152deg,
-      rgba(6, 46, 26, 0.88) 0%,
-      rgba(4, 86, 41, 0.80) 48%,
-      rgba(2, 118, 49, 0.76) 100%
-    );
+    background:
+      radial-gradient(
+        ellipse 98% 92% at 6% 10%,
+        rgba(2, 26, 14, 0.92) 0%,
+        rgba(4, 42, 22, 0.72) 46%,
+        rgba(4, 42, 22, 0.06) 100%
+      ),
+      linear-gradient(
+        98deg,
+        rgba(3, 30, 16, 0.84) 0%,
+        rgba(4, 54, 27, 0.58) 48%,
+        rgba(2, 108, 44, 0.28) 100%
+      ),
+      linear-gradient(
+        152deg,
+        rgba(5, 42, 23, 0.62) 0%,
+        rgba(3, 84, 40, 0.54) 52%,
+        rgba(2, 116, 48, 0.52) 100%
+      );
   }
 
   /* Layer 3: Geometric Jamdani mosaic watermark above the green gradient */
@@ -4078,10 +4091,16 @@ aside [id] {
     margin-top: 1.5rem;
   }
 
+  .civic-hero .btn-light {
+    box-shadow: 0 6px 18px rgba(2, 24, 12, 0.28);
+  }
+
   .civic-hero .btn-outline {
-    background: rgba(6, 36, 20, 0.24);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(3, 28, 15, 0.42);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 4px 14px rgba(2, 24, 12, 0.22);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
   }
 
   /* Mobile Live Updates Ticker: maximize visible sliding news width */
