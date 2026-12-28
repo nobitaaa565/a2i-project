@@ -12,7 +12,7 @@
 </head>
 
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" title="Skip navigation and jump to main content">Skip to main content</a>
 
   <!-- 1. CIVIC TOP UTILITY RIBBON -->
   <div class="top-ribbon" role="region" aria-label="Bangladesh National Portal and accessibility toolbar">
@@ -25,7 +25,7 @@
           <span class="portal-sep" aria-hidden="true"></span>
           <div class="c-select" data-select="type">
             <button type="button" class="c-select-btn" id="portal-type-btn" aria-haspopup="listbox"
-              aria-expanded="false">
+              aria-expanded="false" aria-label="Select portal category" title="Select government portal category">
               <span class="c-select-val" id="portal-type-val">Ministry</span>
               <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
@@ -36,7 +36,7 @@
 
           <div class="c-select" data-select="office">
             <button type="button" class="c-select-btn" id="portal-office-btn" aria-haspopup="listbox"
-              aria-expanded="false">
+              aria-expanded="false" aria-label="Select government office" title="Select government ministry, directorate, or division">
               <span class="c-select-val" id="portal-office-val">Primary &amp; Mass Ed.</span>
               <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
@@ -45,18 +45,18 @@
             <ul class="c-select-menu c-select-menu-wide" id="portal-office-menu" role="listbox" hidden></ul>
           </div>
 
-          <button type="button" class="portal-go" id="portal-go-btn" data-i18n="portal_go">Show</button>
+          <button type="button" class="portal-go" id="portal-go-btn" data-i18n="portal_go" title="Open selected government portal in a new tab">Show</button>
         </div>
       </div>
 
       <div class="ribbon-tools">
         <div class="font-quick hide-sm" role="group" aria-label="Quick text scaling">
-          <button type="button" class="tool-chip" id="q-dec" aria-label="Decrease text size">A−</button>
-          <button type="button" class="tool-chip" id="q-rst" aria-label="Reset text size">A</button>
-          <button type="button" class="tool-chip" id="q-inc" aria-label="Increase text size">A+</button>
+          <button type="button" class="tool-chip" id="q-dec" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button type="button" class="tool-chip" id="q-rst" aria-label="Reset text size" title="Reset text size to default (100%)">A</button>
+          <button type="button" class="tool-chip" id="q-inc" aria-label="Increase text size" title="Increase text size">A+</button>
         </div>
         <button type="button" class="tool-chip tool-a11y" id="a11y-open" aria-haspopup="dialog" aria-expanded="false"
-          aria-controls="a11y-pop">
+          aria-controls="a11y-pop" title="Open accessibility display and vision controls">
           <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="4.5" r="2" />
             <path d="M5 8.5h14M12 8.5v5.5m0 0l-3.5 6m3.5-6l3.5 6" />
@@ -64,7 +64,7 @@
           <span data-i18n="a11y_btn">Accessibility</span>
           <span class="active-count" id="a11y-count" hidden>0</span>
         </button>
-        <button type="button" class="lang-switch" id="lang-btn" aria-label="Switch portal language">
+        <button type="button" class="lang-switch" id="lang-btn" aria-label="Switch portal language" title="Switch portal language between English and Bangla">
           <span lang="bn" id="lang-text">বাংলা</span>
         </button>
       </div>
@@ -74,7 +74,7 @@
   <!-- 2. STICKY CIVIC NAVBAR -->
   <header class="navbar" id="top">
     <div class="wrap nav-inner">
-      <a href="index.html" class="nav-home-pill" aria-label="Home — Ministry of Primary and Mass Education">
+      <a href="index.html" class="nav-home-pill" aria-label="Home — Ministry of Primary and Mass Education" title="Home — Ministry of Primary and Mass Education">
         <svg class="ic-sm" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z" />
         </svg>
@@ -84,70 +84,70 @@
       <nav class="main-nav" aria-label="Primary">
         <ul role="list">
           <li class="dd">
-            <a href="index.html#directory" class="nav-a"><span data-i18n="nav_about">About</span><svg class="chev"
+            <a href="index.html#directory" class="nav-a" title="About the Ministry of Primary and Mass Education"><span data-i18n="nav_about">About</span><svg class="chev"
                 viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
               </svg></a>
             <ul class="dd-menu" role="list">
-              <li><a href="index.html#directory"><span data-i18n="dd_history">History &amp; Background</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_vision">Vision &amp; Mission</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_functions">Main Functions</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="History and Background of the Ministry"><span data-i18n="dd_history">History &amp; Background</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Ministry Vision and Mission"><span data-i18n="dd_vision">Vision &amp; Mission</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Main Functions of the Ministry"><span data-i18n="dd_functions">Main Functions</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Organogram and Organizational Structure"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
             </ul>
           </li>
           <li class="dd">
-            <a href="index.html#leadership" class="nav-a"><span data-i18n="nav_employees">Employees</span><svg class="chev"
+            <a href="index.html#leadership" class="nav-a" title="Ministry Leadership and Officers"><span data-i18n="nav_employees">Employees</span><svg class="chev"
                 viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
               </svg></a>
             <ul class="dd-menu" role="list">
-              <li><a href="index.html#leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_officers">Officers Directory</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_work">Work Distribution</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#leadership" title="View Ministry Leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Browse Officers Directory"><span data-i18n="dd_officers">Officers Directory</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="View Work Distribution"><span data-i18n="dd_work">Work Distribution</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Information and Grievance Redress Officers"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
             </ul>
           </li>
           <li class="dd">
-            <a href="index.html#pathways" class="nav-a"><span data-i18n="nav_services">Services</span><svg class="chev"
+            <a href="index.html#pathways" class="nav-a" title="Digital Services and Citizen Charter"><span data-i18n="nav_services">Services</span><svg class="chev"
                 viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
               </svg></a>
             <ul class="dd-menu" role="list">
-              <li><a href="index.html#pathways"><span data-i18n="dd_transfer">Online Teacher Transfer</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#pathways"><span data-i18n="dd_ipemis">IPEMIS Management Portal</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#pathways"><span data-i18n="dd_scholar">Primary Scholarship Results</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
-              <li><a href="index.html#directory"><span data-i18n="dd_charter">Citizen Charter</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#pathways" title="Online Teacher Transfer System"><span data-i18n="dd_transfer">Online Teacher Transfer</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#pathways" title="Integrated Primary Education Management Information System (IPEMIS)"><span data-i18n="dd_ipemis">IPEMIS Management Portal</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#pathways" title="Primary Scholarship Results"><span data-i18n="dd_scholar">Primary Scholarship Results</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
+              <li><a href="index.html#directory" title="Ministry Citizen Charter"><span data-i18n="dd_charter">Citizen Charter</span><span class="dd-arr" aria-hidden="true">→</span></a></li>
             </ul>
           </li>
           <li class="dd">
-            <a href="index.html#agencies" class="nav-a"><span data-i18n="nav_depts">Departments</span><svg class="chev"
+            <a href="index.html#agencies" class="nav-a" title="Subordinate Departments and Agencies"><span data-i18n="nav_depts">Departments</span><svg class="chev"
                 viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M4 6l4 4 4-4" />
               </svg></a>
             <ul class="dd-menu" role="list">
-              <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
-              <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
-              <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_nape">National Academy (NAPE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
-              <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener" title="Open Directorate of Primary Education (DPE) website"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener" title="Open Bureau of Non-Formal Education (BNFE) website"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener" title="Open National Academy for Primary Education (NAPE) website"><span data-i18n="dd_nape">National Academy (NAPE)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener" title="Open Shishu Kollyan Trust (SKT) website"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span class="dd-arr" aria-hidden="true">↗</span></a></li>
             </ul>
           </li>
-          <li><a href="index.html#pathways" class="nav-a" data-i18n="nav_projects">Projects</a></li>
-          <li><a href="notices.html" class="nav-a is-current" aria-current="page" data-i18n="nav_notices">Notices</a></li>
+          <li><a href="index.html#pathways" class="nav-a" data-i18n="nav_projects" title="Primary Education Projects and Initiatives">Projects</a></li>
+          <li><a href="notices.html" class="nav-a is-current" aria-current="page" data-i18n="nav_notices" title="Current page: Notices and Official Circulars">Notices</a></li>
         </ul>
       </nav>
 
       <div class="nav-right">
         <form class="search-box" id="nav-search-form" role="search" aria-label="Search notices">
           <label for="nav-search" class="sr-only" data-i18n="sr_nav_search">Search notices and circulars</label>
-          <input type="search" id="nav-search" placeholder="Search notices..." autocomplete="off">
-          <button type="submit" class="search-go" aria-label="Search">
+          <input type="search" id="nav-search" placeholder="Search notices..." autocomplete="off" title="Search notices and official circulars">
+          <button type="submit" class="search-go" aria-label="Search" title="Submit notice search">
             <svg class="ic-sm" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M21 21l-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z" />
             </svg>
           </button>
         </form>
         <button type="button" class="mob-menu-trigger" id="mob-open" aria-expanded="false" aria-controls="mob-drawer"
-          aria-label="Open menu">
+          aria-label="Open menu" title="Open navigation menu">
           <svg class="ic-sm" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 12h18M3 6h18M3 18h18" />
           </svg>
@@ -163,7 +163,7 @@
       <div>
         <nav aria-label="Breadcrumb">
           <ol class="breadcrumb">
-            <li><a href="index.html" data-i18n="bc_home">Home</a></li>
+            <li><a href="index.html" data-i18n="bc_home" title="Return to Ministry Homepage">Home</a></li>
             <li class="bc-sep" aria-hidden="true">/</li>
             <li aria-current="page" data-i18n="bc_notices">Notices &amp; Official Circulars</li>
           </ol>
@@ -208,15 +208,15 @@
             Need a certified copy or help locating an older Government Order? Contact the Ministry Information Desk or dial 333.
           </p>
           <div class="help-compact-grid">
-            <a href="tel:333" class="help-chip">
+            <a href="tel:333" class="help-chip" title="Call 333 — Government Information and Services Helpline">
               <span class="dial-pill is-civic mono">333</span>
               <span class="help-chip-lbl" data-i18n="h_333">Govt Info</span>
             </a>
-            <a href="tel:999" class="help-chip">
+            <a href="tel:999" class="help-chip" title="Call 999 — National Emergency Service">
               <span class="dial-pill mono">999</span>
               <span class="help-chip-lbl" data-i18n="h_999">Emergency</span>
             </a>
-            <a href="index.html#directory" class="help-chip">
+            <a href="index.html#directory" class="help-chip" title="Contact Right to Information (RTI) Designated Officer">
               <span class="dial-pill is-civic">RTI</span>
               <span class="help-chip-lbl" data-i18n="rti_short">Info Officer</span>
             </a>
@@ -234,12 +234,13 @@
               </svg>
               <label for="archive-search" class="sr-only" data-i18n="sr_arch_search">Filter notices by keyword, memo number, or district</label>
               <input type="search" id="archive-search" class="archive-search-input"
-                placeholder="Search by keyword, memo number, officer, or district..." autocomplete="off">
+                placeholder="Search by keyword, memo number, officer, or district..." autocomplete="off"
+                title="Filter notices by keyword, memo number, officer, or district">
             </div>
 
             <div class="sort-wrap">
               <label for="sort-filter" class="filter-inline-lbl" data-i18n="sort_lbl">Sort:</label>
-              <select id="sort-filter" class="filter-select">
+              <select id="sort-filter" class="filter-select" title="Sort official notices">
                 <option value="newest" data-i18n="sort_newest">Newest First</option>
                 <option value="oldest" data-i18n="sort_oldest">Oldest First</option>
                 <option value="title_asc" data-i18n="sort_az">Title (A–Z)</option>
@@ -251,15 +252,15 @@
             <div class="date-range-group" role="group" aria-label="Filter notices by date range">
               <span class="filter-inline-lbl" data-i18n="date_range_lbl">Date Range:</span>
               <label for="date-from" class="sr-only" data-i18n="sr_date_from">Start date</label>
-              <input type="date" id="date-from" class="date-input" aria-label="From date">
+              <input type="date" id="date-from" class="date-input" aria-label="From date" title="Filter notices published on or after this start date">
               <span class="date-sep" aria-hidden="true">–</span>
               <label for="date-to" class="sr-only" data-i18n="sr_date_to">End date</label>
-              <input type="date" id="date-to" class="date-input" aria-label="To date">
+              <input type="date" id="date-to" class="date-input" aria-label="To date" title="Filter notices published on or before this end date">
             </div>
 
             <div class="filter-meta">
               <span id="result-count" aria-live="polite">Showing 24 official records</span>
-              <button type="button" class="filter-reset-btn" id="filter-reset" data-i18n="reset_filters" hidden>Reset filters</button>
+              <button type="button" class="filter-reset-btn" id="filter-reset" data-i18n="reset_filters" title="Clear all search, category, branch, and date filters" hidden>Reset filters</button>
             </div>
           </div>
         </section>
@@ -270,7 +271,7 @@
             <div class="archive-head-tools">
               <div class="per-page-wrap">
                 <label for="per-page-select" class="filter-inline-lbl" data-i18n="per_page_lbl">Show:</label>
-                <select id="per-page-select" class="per-page-select" aria-label="Notices per page">
+                <select id="per-page-select" class="per-page-select" aria-label="Notices per page" title="Select how many notices to display per page">
                   <option value="10" selected>10</option>
                   <option value="20">20</option>
                   <option value="50">50</option>
@@ -346,10 +347,10 @@
       <div class="footer-row">
         <div class="footer-left">
           <nav class="footer-nav" aria-label="Footer links">
-            <a href="index.html#footer" data-i18n="ft_terms">Terms of Use</a>
-            <a href="index.html#footer" data-i18n="ft_contact">Contact</a>
-            <a href="index.html#directory" data-i18n="ft_glance">At a Glance</a>
-            <a href="index.html#footer" data-i18n="ft_privacy">Privacy Policy</a>
+            <a href="index.html#footer" data-i18n="ft_terms" title="Portal Terms of Use">Terms of Use</a>
+            <a href="index.html#footer" data-i18n="ft_contact" title="Ministry Contact Information">Contact</a>
+            <a href="index.html#directory" data-i18n="ft_glance" title="Ministry At a Glance">At a Glance</a>
+            <a href="index.html#footer" data-i18n="ft_privacy" title="Portal Privacy Policy">Privacy Policy</a>
           </nav>
           <p class="footer-updated mono" data-i18n="ft_updated">Site was last updated on: Thursday, December 24, 2026</p>
         </div>
@@ -360,7 +361,8 @@
             <span data-i18n="ft_support">Technical Support</span>
             <span class="support-badge">
               <img src="assets/technical-support.svg"
-                alt="a2i, Cabinet Division, ICT Division, and UNDP Technical Support" width="269" height="49">
+                alt="a2i, Cabinet Division, ICT Division, and UNDP Technical Support"
+                title="Technical Support: a2i, Cabinet Division, ICT Division, and UNDP" width="269" height="49">
             </span>
           </div>
         </div>
@@ -374,7 +376,8 @@
   <!-- FLOATING DRAGGABLE ACCESSIBILITY BUTTON + COMPACT ANIMATED PANEL -->
   <div class="a11y-fab-wrap" id="a11y-fab-wrap">
     <button type="button" class="a11y-fab" id="a11y-fab" aria-haspopup="dialog" aria-expanded="false"
-      aria-controls="a11y-pop" aria-label="Accessibility tools (drag to move left or right)">
+      aria-controls="a11y-pop" aria-label="Accessibility tools (drag to move left or right)"
+      title="Accessibility tools (click to open, drag to snap left or right)">
       <span class="fab-ring" aria-hidden="true"></span>
       <svg class="fab-ic" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="4.5" r="2.1" fill="currentColor" stroke="none" />
@@ -390,34 +393,34 @@
           <p class="pop-sub" data-i18n="a11y_sub">Display, vision &amp; lite controls</p>
         </div>
         <div class="pop-head-acts">
-          <button type="button" class="pop-reset" id="a11y-reset" data-i18n="a11y_reset">Reset</button>
-          <button type="button" class="pop-close" id="a11y-close" aria-label="Close accessibility menu">×</button>
+          <button type="button" class="pop-reset" id="a11y-reset" data-i18n="a11y_reset" title="Reset all accessibility settings to default">Reset</button>
+          <button type="button" class="pop-close" id="a11y-close" aria-label="Close accessibility menu" title="Close accessibility menu">×</button>
         </div>
       </div>
 
       <div class="pop-size-row">
         <span data-i18n="a11y_size">Text Size</span>
         <div class="pop-size-ctrls">
-          <button type="button" class="pop-sz-btn" id="a-dec" aria-label="Decrease text size">A−</button>
+          <button type="button" class="pop-sz-btn" id="a-dec" aria-label="Decrease text size" title="Decrease text size">A−</button>
           <span class="mono pop-sz-val" id="scale-readout">100%</span>
-          <button type="button" class="pop-sz-btn" id="a-inc" aria-label="Increase text size">A+</button>
+          <button type="button" class="pop-sz-btn" id="a-inc" aria-label="Increase text size" title="Increase text size">A+</button>
         </div>
       </div>
 
       <div class="pop-grid" role="group" aria-label="Accessibility options">
-        <label class="pop-tile" for="sw-mono"><input type="checkbox" id="sw-mono" class="sw" data-opt="monochrome"><span class="tile-dot"></span><span data-i18n="sw_mono">Monochrome</span></label>
-        <label class="pop-tile" for="sw-inv"><input type="checkbox" id="sw-inv" class="sw" data-opt="invert"><span class="tile-dot"></span><span data-i18n="sw_inv">Invert Colors</span></label>
-        <label class="pop-tile" for="sw-hc"><input type="checkbox" id="sw-hc" class="sw" data-opt="high-contrast"><span class="tile-dot"></span><span data-i18n="sw_hc">High Contrast</span></label>
-        <label class="pop-tile" for="sw-cur"><input type="checkbox" id="sw-cur" class="sw" data-opt="big-cursor"><span class="tile-dot"></span><span data-i18n="sw_cur">Big Cursor</span></label>
-        <label class="pop-tile" for="sw-lnk"><input type="checkbox" id="sw-lnk" class="sw" data-opt="highlight-links"><span class="tile-dot"></span><span data-i18n="sw_lnk">Highlight Links</span></label>
-        <label class="pop-tile" for="sw-hdg"><input type="checkbox" id="sw-hdg" class="sw" data-opt="highlight-headings"><span class="tile-dot"></span><span data-i18n="sw_hdg">Headings</span></label>
-        <label class="pop-tile" for="sw-gd"><input type="checkbox" id="sw-gd" class="sw" data-opt="reading-guide"><span class="tile-dot"></span><span data-i18n="sw_gd">Reading Guide</span></label>
-        <label class="pop-tile" for="sw-lt"><input type="checkbox" id="sw-lt" class="sw" data-opt="lite-mode"><span class="tile-dot"></span><span data-i18n="sw_lt">Lite Mode</span></label>
+        <label class="pop-tile" for="sw-mono" title="Toggle grayscale monochrome display"><input type="checkbox" id="sw-mono" class="sw" data-opt="monochrome" title="Toggle grayscale monochrome display"><span class="tile-dot"></span><span data-i18n="sw_mono">Monochrome</span></label>
+        <label class="pop-tile" for="sw-inv" title="Toggle inverted page colors"><input type="checkbox" id="sw-inv" class="sw" data-opt="invert" title="Toggle inverted page colors"><span class="tile-dot"></span><span data-i18n="sw_inv">Invert Colors</span></label>
+        <label class="pop-tile" for="sw-hc" title="Toggle high-contrast mode for low vision"><input type="checkbox" id="sw-hc" class="sw" data-opt="high-contrast" title="Toggle high-contrast mode for low vision"><span class="tile-dot"></span><span data-i18n="sw_hc">High Contrast</span></label>
+        <label class="pop-tile" for="sw-cur" title="Toggle enlarged high-visibility pointer cursor"><input type="checkbox" id="sw-cur" class="sw" data-opt="big-cursor" title="Toggle enlarged high-visibility pointer cursor"><span class="tile-dot"></span><span data-i18n="sw_cur">Big Cursor</span></label>
+        <label class="pop-tile" for="sw-lnk" title="Highlight all clickable links on the page"><input type="checkbox" id="sw-lnk" class="sw" data-opt="highlight-links" title="Highlight all clickable links on the page"><span class="tile-dot"></span><span data-i18n="sw_lnk">Highlight Links</span></label>
+        <label class="pop-tile" for="sw-hdg" title="Highlight all section headings on the page"><input type="checkbox" id="sw-hdg" class="sw" data-opt="highlight-headings" title="Highlight all section headings on the page"><span class="tile-dot"></span><span data-i18n="sw_hdg">Headings</span></label>
+        <label class="pop-tile" for="sw-gd" title="Show horizontal reading guide ruler following pointer"><input type="checkbox" id="sw-gd" class="sw" data-opt="reading-guide" title="Show horizontal reading guide ruler following pointer"><span class="tile-dot"></span><span data-i18n="sw_gd">Reading Guide</span></label>
+        <label class="pop-tile" for="sw-lt" title="Reduce motion and decorative textures for slow connections"><input type="checkbox" id="sw-lt" class="sw" data-opt="lite-mode" title="Reduce motion and decorative textures for slow connections"><span class="tile-dot"></span><span data-i18n="sw_lt">Lite Mode</span></label>
       </div>
 
       <div class="pop-foot">
-        <button type="button" class="pop-speak-btn" id="a11y-speak" aria-pressed="false" data-i18n="a11y_speak">Read Aloud</button>
-        <a href="https://www.nvaccess.org/download/" target="_blank" rel="noopener" class="sr-dl" data-i18n="a11y_nvda">NVDA Reader ↗</a>
+        <button type="button" class="pop-speak-btn" id="a11y-speak" aria-pressed="false" data-i18n="a11y_speak" title="Read page summary aloud using speech synthesis">Read Aloud</button>
+        <a href="https://www.nvaccess.org/download/" target="_blank" rel="noopener" class="sr-dl" data-i18n="a11y_nvda" title="Download free NVDA Screen Reader in a new tab">NVDA Reader ↗</a>
         <div id="a11y-status" class="sr-only" aria-live="polite"></div>
       </div>
     </div>
@@ -432,58 +435,58 @@
           <strong data-i18n="brand_title">Ministry of Primary &amp; Mass Education</strong>
           <p class="drawer-sub" data-i18n="portal_kicker">Bangladesh National Portal</p>
         </div>
-        <button type="button" class="icon-close" id="mob-close" aria-label="Close mobile menu">×</button>
+        <button type="button" class="icon-close" id="mob-close" aria-label="Close mobile menu" title="Close navigation menu">×</button>
       </div>
 
       <ul class="mob-links" role="list">
-        <li><a href="index.html"><span data-i18n="bc_home">Home</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="notices.html" aria-current="page"><span data-i18n="nav_notices">Notices &amp; Circulars</span><span aria-hidden="true">→</span></a></li>
-        <li><a href="index.html#pathways"><span data-i18n="nav_services">Quick Access e-Services</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="index.html" title="Return to Ministry Homepage"><span data-i18n="bc_home">Home</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="notices.html" aria-current="page" title="Current page: Notices and Circulars"><span data-i18n="nav_notices">Notices &amp; Circulars</span><span aria-hidden="true">→</span></a></li>
+        <li><a href="index.html#pathways" title="Go to Quick Access e-Services"><span data-i18n="nav_services">Quick Access e-Services</span><span aria-hidden="true">→</span></a></li>
       </ul>
 
       <div class="mob-acc">
-        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_about">About</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button type="button" class="mob-acc-btn" aria-expanded="false" title="Toggle About submenu"><span data-i18n="nav_about">About</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="mob-acc-panel">
           <ul class="mob-sub" role="list">
-            <li><a href="index.html#directory"><span data-i18n="dd_history">History &amp; Background</span><span>→</span></a></li>
-            <li><a href="index.html#directory"><span data-i18n="dd_vision">Vision &amp; Mission</span><span>→</span></a></li>
-            <li><a href="index.html#directory"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span>→</span></a></li>
+            <li><a href="index.html#directory" title="History and Background"><span data-i18n="dd_history">History &amp; Background</span><span>→</span></a></li>
+            <li><a href="index.html#directory" title="Vision and Mission"><span data-i18n="dd_vision">Vision &amp; Mission</span><span>→</span></a></li>
+            <li><a href="index.html#directory" title="Organogram and Structure"><span data-i18n="dd_organogram">Organogram &amp; Structure</span><span>→</span></a></li>
           </ul>
         </div>
       </div>
 
       <div class="mob-acc">
-        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_employees">Employees</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button type="button" class="mob-acc-btn" aria-expanded="false" title="Toggle Employees submenu"><span data-i18n="nav_employees">Employees</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="mob-acc-panel">
           <ul class="mob-sub" role="list">
-            <li><a href="index.html#leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span>→</span></a></li>
-            <li><a href="index.html#directory"><span data-i18n="dd_officers">Officers Directory</span><span>→</span></a></li>
-            <li><a href="index.html#directory"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span>→</span></a></li>
+            <li><a href="index.html#leadership" title="Ministry Leadership"><span data-i18n="dd_leadership">Ministry Leadership</span><span>→</span></a></li>
+            <li><a href="index.html#directory" title="Officers Directory"><span data-i18n="dd_officers">Officers Directory</span><span>→</span></a></li>
+            <li><a href="index.html#directory" title="Info and GRS Officers"><span data-i18n="dd_grs">Info &amp; GRS Officers</span><span>→</span></a></li>
           </ul>
         </div>
       </div>
 
       <div class="mob-acc">
-        <button type="button" class="mob-acc-btn" aria-expanded="false"><span data-i18n="nav_depts">Departments</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <button type="button" class="mob-acc-btn" aria-expanded="false" title="Toggle Departments submenu"><span data-i18n="nav_depts">Departments</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="mob-acc-panel">
           <ul class="mob-sub" role="list">
-            <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span>↗</span></a></li>
-            <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span>↗</span></a></li>
-            <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_nape">National Academy (NAPE)</span><span>↗</span></a></li>
-            <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span>↗</span></a></li>
+            <li><a href="https://dpe.gov.bd/" target="_blank" rel="noopener" title="Open Directorate of Primary Education (DPE) website"><span data-i18n="dd_dpe">Directorate of Primary Education (DPE)</span><span>↗</span></a></li>
+            <li><a href="https://bnfe.gov.bd/" target="_blank" rel="noopener" title="Open Bureau of Non-Formal Education (BNFE) website"><span data-i18n="dd_bnfe">Bureau of Non-Formal Education (BNFE)</span><span>↗</span></a></li>
+            <li><a href="https://nape.gov.bd/" target="_blank" rel="noopener" title="Open National Academy (NAPE) website"><span data-i18n="dd_nape">National Academy (NAPE)</span><span>↗</span></a></li>
+            <li><a href="https://skt.gov.bd/" target="_blank" rel="noopener" title="Open Shishu Kollyan Trust (SKT) website"><span data-i18n="dd_skt">Shishu Kollyan Trust (SKT)</span><span>↗</span></a></li>
           </ul>
         </div>
       </div>
 
       <div class="mob-a11y-row">
         <span style="font-size:0.8rem;font-weight:700;color:var(--brand-deep);" data-i18n="a11y_h">Accessibility</span>
-        <button type="button" class="mob-a11y-btn" id="mob-open-a11y" data-i18n="a11y_btn">Accessibility</button>
+        <button type="button" class="mob-a11y-btn" id="mob-open-a11y" data-i18n="a11y_btn" title="Open accessibility display and vision controls">Accessibility</button>
       </div>
 
       <div class="help-compact-grid" style="margin-top:auto;">
-        <a href="tel:333" class="help-chip"><span class="dial-pill is-civic mono">333</span><span class="help-chip-lbl" data-i18n="h_333">Govt Info</span></a>
-        <a href="tel:999" class="help-chip"><span class="dial-pill mono">999</span><span class="help-chip-lbl" data-i18n="h_999">Emergency</span></a>
-        <a href="index.html#directory" class="help-chip"><span class="dial-pill is-civic">RTI</span><span class="help-chip-lbl" data-i18n="rti_short">Info Officer</span></a>
+        <a href="tel:333" class="help-chip" title="Call 333 — Government Information and Services"><span class="dial-pill is-civic mono">333</span><span class="help-chip-lbl" data-i18n="h_333">Govt Info</span></a>
+        <a href="tel:999" class="help-chip" title="Call 999 — National Emergency Service"><span class="dial-pill mono">999</span><span class="help-chip-lbl" data-i18n="h_999">Emergency</span></a>
+        <a href="index.html#directory" class="help-chip" title="Contact Right to Information (RTI) Designated Officer"><span class="dial-pill is-civic">RTI</span><span class="help-chip-lbl" data-i18n="rti_short">Info Officer</span></a>
       </div>
     </nav>
   </div>

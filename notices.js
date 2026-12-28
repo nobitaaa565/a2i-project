@@ -765,27 +765,30 @@ function renderArchive() {
     ul.innerHTML = `
       <li class="arch-empty">
         <p>${lang === 'bn' ? 'আপনার অনুসন্ধান বা তারিখ সীমার সাথে মিলে এমন কোনো নোটিশ পাওয়া যায়নি।' : 'No official notices match your current search, filter, or date range.'}</p>
-        <button type="button" class="btn btn-primary" id="empty-reset-btn">${N_DICT[lang].reset_filters}</button>
+        <button type="button" class="btn btn-primary" id="empty-reset-btn" title="${lang === 'bn' ? 'সকল ফিল্টার মুছে সব নোটিশ দেখুন' : 'Reset all active filters'}">${N_DICT[lang].reset_filters}</button>
       </li>`;
     document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
   } else {
     ul.innerHTML = slice.map(r => {
       const viewHref = `notice-pdf.html?id=${encodeURIComponent(r.id)}&lang=${encodeURIComponent(lang)}`;
+      const safeTitle = r.title[lang].replace(/"/g, '&quot;');
+      const openTip = (lang === 'bn' ? `নতুন ট্যাবে পিডিএফ খুলুন: ${r.title[lang]}` : `Open official PDF in new tab: ${r.title[lang]}`).replace(/"/g, '&quot;');
+      const dlTip = (lang === 'bn' ? `পিডিএফ ডাউনলোড করুন (${r.size}): ${r.title[lang]}` : `Download PDF (${r.size}): ${r.title[lang]}`).replace(/"/g, '&quot;');
       return `
       <li class="arch-row">
         <div class="arch-date-col">
           <span class="b-date-line mono">${r.isNew ? '<span class="new-dot" aria-hidden="true"></span>' : ''}<span>${r.date[lang]}</span></span>
         </div>
         <div>
-          <a href="${viewHref}" target="_blank" rel="noopener" class="arch-title-btn">${r.title[lang]}</a>
+          <a href="${viewHref}" target="_blank" rel="noopener" class="arch-title-btn" title="${openTip}">${r.title[lang]}</a>
           <div class="arch-submeta">
             <span class="arch-cat-pill ${r.isNew ? 'is-new' : ''}">${r.badge[lang]}</span>
             <span class="arch-size">PDF (${r.size})</span>
           </div>
         </div>
         <div class="b-acts">
-          <a href="${viewHref}" target="_blank" rel="noopener" class="act-btn">${viewTxt}</a>
-          <button type="button" class="act-btn is-pdf" data-download-pdf="${r.id}">${pdfTxt}</button>
+          <a href="${viewHref}" target="_blank" rel="noopener" class="act-btn" title="${openTip}" aria-label="${openTip}">${viewTxt}</a>
+          <button type="button" class="act-btn is-pdf" data-download-pdf="${r.id}" title="${dlTip}" aria-label="${dlTip}">${pdfTxt}</button>
         </div>
       </li>
     `;
@@ -805,16 +808,19 @@ function renderArchive() {
       : `Showing ${fromN}–${toN} of ${list.length}`;
     const prevLbl = lang === 'bn' ? '← পূর্ববর্তী' : '← Prev';
     const nextLbl = lang === 'bn' ? 'পরবর্তী →' : 'Next →';
+    const prevTip = lang === 'bn' ? 'পূর্ববর্তী পৃষ্ঠায় যান' : 'Go to previous page';
+    const nextTip = lang === 'bn' ? 'পরবর্তী পৃষ্ঠায় যান' : 'Go to next page';
     let nums = '';
     for (let p = 1; p <= totalPages; p++) {
-      nums += `<button type="button" class="pg-btn" data-pg="${p}" ${p === currentPage ? 'aria-current="page"' : ''}>${fmtNum(p)}</button>`;
+      const pTip = lang === 'bn' ? `পৃষ্ঠা ${fmtNum(p)}-এ যান` : `Go to page ${p}`;
+      nums += `<button type="button" class="pg-btn" data-pg="${p}" title="${pTip}" aria-label="${pTip}" ${p === currentPage ? 'aria-current="page"' : ''}>${fmtNum(p)}</button>`;
     }
     pag.innerHTML = `
       <span class="page-info mono">${infoTxt}</span>
       <div class="page-btns">
-        <button type="button" class="pg-btn" data-pg="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>${prevLbl}</button>
+        <button type="button" class="pg-btn" data-pg="${currentPage - 1}" title="${prevTip}" aria-label="${prevTip}" ${currentPage <= 1 ? 'disabled' : ''}>${prevLbl}</button>
         ${nums}
-        <button type="button" class="pg-btn" data-pg="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>${nextLbl}</button>
+        <button type="button" class="pg-btn" data-pg="${currentPage + 1}" title="${nextTip}" aria-label="${nextTip}" ${currentPage >= totalPages ? 'disabled' : ''}>${nextLbl}</button>
       </div>
     `;
     pag.querySelectorAll('[data-pg]').forEach(btn => {
@@ -835,7 +841,8 @@ function renderArchive() {
     railCats.innerHTML = Object.entries(CATS).map(([k, lbl]) => {
       const cnt = k === 'all' ? ARCHIVE_RECORDS.length : ARCHIVE_RECORDS.filter(r => r.cat === k).length;
       const isActive = k === 'all' ? selectedCats.size === 0 : selectedCats.has(k);
-      return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-cat="${k}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
+      const tip = `${lbl[lang]} (${fmtNum(cnt)})`.replace(/"/g, '&quot;');
+      return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-cat="${k}" title="${tip}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
     }).join('');
     railCats.querySelectorAll('[data-rail-cat]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.railCat;
@@ -855,7 +862,8 @@ function renderArchive() {
     railWings.innerHTML = Object.entries(WINGS).map(([k, lbl]) => {
       const cnt = k === 'all' ? ARCHIVE_RECORDS.length : ARCHIVE_RECORDS.filter(r => r.wing === k).length;
       const isActive = k === 'all' ? selectedWings.size === 0 : selectedWings.has(k);
-      return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-wing="${k}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
+      const tip = `${lbl[lang]} (${fmtNum(cnt)})`.replace(/"/g, '&quot;');
+      return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-wing="${k}" title="${tip}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
     }).join('');
     railWings.querySelectorAll('[data-rail-wing]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.railWing;
@@ -887,6 +895,48 @@ function resetAllFilters() {
   renderArchive();
 }
 
+function syncNoticesTooltipsAndAlts() {
+  const isBn = lang === 'bn';
+  const idTips = {
+    'portal-type-btn': isBn ? 'সরকারি পোর্টালের ধরন নির্বাচন করুন' : 'Select government portal category',
+    'portal-office-btn': isBn ? 'মন্ত্রণালয়, অধিদপ্তর বা বিভাগ নির্বাচন করুন' : 'Select government ministry, directorate, or division',
+    'portal-go-btn': isBn ? 'নির্বাচিত সরকারি পোর্টাল নতুন ট্যাবে খুলুন' : 'Open selected government portal in a new tab',
+    'q-dec': isBn ? 'অক্ষরের আকার ছোট করুন' : 'Decrease text size',
+    'q-rst': isBn ? 'অক্ষরের আকার স্বাভাবিক করুন (১০০%)' : 'Reset text size to default (100%)',
+    'q-inc': isBn ? 'অক্ষরের আকার বড় করুন' : 'Increase text size',
+    'a11y-open': isBn ? 'অ্যাক্সেসিবিলিটি ও দৃষ্টি সহায়ক কন্ট্রোল খুলুন' : 'Open accessibility display and vision controls',
+    'lang-btn': isBn ? 'পোর্টালের ভাষা ইংরেজিতে পরিবর্তন করুন' : 'Switch portal language to Bangla',
+    'nav-search': isBn ? 'নোটিশ ও প্রজ্ঞাপন অনুসন্ধান করুন' : 'Search notices and official circulars',
+    'archive-search': isBn ? 'কীওয়ার্ড, স্মারক নম্বর, কর্মকর্তা বা জেলা দিয়ে খুঁজুন' : 'Filter notices by keyword, memo number, officer, or district',
+    'sort-filter': isBn ? 'দাপ্তরিক নোটিশ সাজানোর ক্রম নির্বাচন করুন' : 'Sort official notices',
+    'date-from': isBn ? 'এই তারিখ থেকে প্রকাশিত নোটিশ দেখুন' : 'Filter notices published on or after this start date',
+    'date-to': isBn ? 'এই তারিখ পর্যন্ত প্রকাশিত নোটিশ দেখুন' : 'Filter notices published on or before this end date',
+    'filter-reset': isBn ? 'সকল ফিল্টার মুছে ফেলুন' : 'Clear all search, category, branch, and date filters',
+    'per-page-select': isBn ? 'প্রতি পৃষ্ঠায় কতটি নোটিশ দেখাবে তা নির্বাচন করুন' : 'Select how many notices to display per page',
+    'a11y-fab': isBn ? 'অ্যাক্সেসিবিলিটি টুলস (খুলতে ক্লিক করুন বা বাম/ডানে টেনে নিন)' : 'Accessibility tools (click to open, drag to snap left or right)',
+    'a11y-reset': isBn ? 'সকল অ্যাক্সেসিবিলিটি সেটিংস রিসেট করুন' : 'Reset all accessibility settings to default',
+    'a11y-close': isBn ? 'অ্যাক্সেসিবিলিটি মেনু বন্ধ করুন' : 'Close accessibility menu',
+    'a-dec': isBn ? 'অক্ষরের আকার ছোট করুন' : 'Decrease text size',
+    'a-inc': isBn ? 'অক্ষরের আকার বড় করুন' : 'Increase text size',
+    'a11y-speak': isBn ? 'পাতার সারসংক্ষেপ পড়ে শোনান' : 'Read page summary aloud using speech synthesis',
+    'mob-open': isBn ? 'নেভিগেশন মেনু খুলুন' : 'Open navigation menu',
+    'mob-close': isBn ? 'নেভিগেশন মেনু বন্ধ করুন' : 'Close navigation menu',
+    'mob-open-a11y': isBn ? 'অ্যাক্সেসিবিলিটি কন্ট্রোল খুলুন' : 'Open accessibility display and vision controls',
+  };
+  Object.entries(idTips).forEach(([id, tip]) => {
+    const node = document.getElementById(id);
+    if (node) node.title = tip;
+  });
+  const supImg = document.querySelector('.support-badge img');
+  if (supImg) {
+    const txt = isBn
+      ? 'কারিগরি সহায়তায়: এটুআই, মন্ত্রিপরিষদ বিভাগ, তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ এবং ইউএনডিপি'
+      : 'a2i, Cabinet Division, ICT Division, and UNDP Technical Support';
+    supImg.alt = txt;
+    supImg.title = txt;
+  }
+}
+
 function setLanguage(next) {
   lang = next;
   try { localStorage.setItem('mopme_lang_v1', next); } catch {}
@@ -900,6 +950,7 @@ function setLanguage(next) {
   const lt = document.getElementById('lang-text');
   lt.textContent = next === 'en' ? 'বাংলা' : 'English';
   lt.lang = next === 'en' ? 'bn' : 'en';
+  syncNoticesTooltipsAndAlts();
   if (window.renderPortalSwitcher) window.renderPortalSwitcher();
   renderArchive();
 }
@@ -1018,8 +1069,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const offices = PORTAL_OFFICES[pType].items;
     if (pOfficeIdx >= offices.length) pOfficeIdx = 0;
     oVal.textContent = offices[pOfficeIdx].label[lang];
-    tMenu.innerHTML = Object.entries(PORTAL_OFFICES).map(([k, v]) => `<li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}"><span>${v.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span></li>`).join('');
-    oMenu.innerHTML = offices.map((it, i) => `<li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}"><span>${it.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span></li>`).join('');
+    tMenu.innerHTML = Object.entries(PORTAL_OFFICES).map(([k, v]) => `<li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}" title="${v.label[lang]}"><span>${v.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span></li>`).join('');
+    oMenu.innerHTML = offices.map((it, i) => `<li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}" title="${it.label[lang]}"><span>${it.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span></li>`).join('');
     tMenu.querySelectorAll('[data-pt]').forEach(li => li.addEventListener('click', () => { pType = li.dataset.pt; pOfficeIdx = 0; renderPortalSwitcher(); closePortalMenus(); }));
     oMenu.querySelectorAll('[data-po]').forEach(li => li.addEventListener('click', () => { pOfficeIdx = Number(li.dataset.po); renderPortalSwitcher(); closePortalMenus(); }));
   };

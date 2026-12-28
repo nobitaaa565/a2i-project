@@ -332,13 +332,16 @@ function renderTicker() {
   const track = document.getElementById('ticker-track');
   if (!track) return;
   const rows = [...BULLETINS.notices, ...BULLETINS.news];
-  const html = rows.map(b => `
-    <a href="notices.html" class="ticker-item">
+  const html = rows.map(b => {
+    const tip = `${b.title[lang]} (${b.date[lang]})`.replace(/"/g, '&quot;');
+    return `
+    <a href="notices.html" class="ticker-item" title="${tip}">
       <span class="ticker-date mono">${b.date[lang]}</span>
       <span>${b.title[lang]}</span>
     </a>
     <span class="ticker-sep" aria-hidden="true">•</span>
-  `).join('');
+  `;
+  }).join('');
   track.innerHTML = html + html;
 }
 
@@ -365,8 +368,10 @@ function renderPersona() {
   syncPersonaTabs();
   const el = document.getElementById('persona-grid');
   const items = persona === 'recent' ? loadRecent() : PERSONA_SERVICES[persona];
-  el.innerHTML = items.map(s => `
-    <a href="${s.href || '#pathways'}" class="p-card" data-track-id="${s.id}">
+  el.innerHTML = items.map(s => {
+    const tip = `${s.title[lang]} — ${s.desc[lang]}`.replace(/"/g, '&quot;');
+    return `
+    <a href="${s.href || '#pathways'}" class="p-card" data-track-id="${s.id}" title="${tip}">
       <div class="p-card-top">
         <span class="p-icon" style="background:${s.bg || '#E9F7EE'}"><svg viewBox="0 0 24 24" aria-hidden="true">${s.svg}</svg></span>
         <span class="p-arr" aria-hidden="true">↗</span>
@@ -374,7 +379,8 @@ function renderPersona() {
       <h3>${s.title[lang]}</h3>
       <p>${s.desc[lang]}</p>
     </a>
-  `).join('');
+  `;
+  }).join('');
 
   el.querySelectorAll('[data-track-id]').forEach(a => {
     a.addEventListener('click', () => {
@@ -404,8 +410,10 @@ function renderBulletins() {
   }
 
   ul.innerHTML = items.map((b) => {
-    const qParam = encodeURIComponent(b.title.en.split(' ')[0]);
     const href = `notices.html?cat=${encodeURIComponent(activeTab)}`;
+    const safeTitle = b.title[lang].replace(/"/g, '&quot;');
+    const openTip = (lang === 'bn' ? `নোটিশ খুলুন: ${b.title[lang]}` : `Open notice: ${b.title[lang]}`).replace(/"/g, '&quot;');
+    const pdfTip = (lang === 'bn' ? `পিডিএফ ডাউনলোড করুন: ${b.title[lang]}` : `Download PDF: ${b.title[lang]}`).replace(/"/g, '&quot;');
     return `
     <li class="b-row">
       <div class="b-date-col">
@@ -413,11 +421,11 @@ function renderBulletins() {
         <span class="b-cat ${b.isNew ? 'is-new' : ''}">${b.cat[lang]}</span>
       </div>
       <div class="b-body">
-        <a href="${href}" class="b-title-btn">${b.title[lang]}</a>
+        <a href="${href}" class="b-title-btn" title="${safeTitle}">${b.title[lang]}</a>
       </div>
       <div class="b-acts">
-        <a href="${href}" class="act-btn">${prevTxt}</a>
-        <a href="${href}" class="act-btn is-pdf">${pdfTxt}</a>
+        <a href="${href}" class="act-btn" title="${openTip}" aria-label="${openTip}">${prevTxt}</a>
+        <a href="${href}" class="act-btn is-pdf" title="${pdfTip}" aria-label="${pdfTip}">${pdfTxt}</a>
       </div>
     </li>
   `;
@@ -440,7 +448,10 @@ function renderDirectory() {
         <h3>${c.title[lang]}</h3>
       </div>
       <ul class="dir-links" role="list">
-        ${c.links.map(l => `<li><a href="#directory" class="dir-link"><span>${l[lang]}</span><span aria-hidden="true">→</span></a></li>`).join('')}
+        ${c.links.map(l => {
+          const tip = `${l[lang]} — ${c.title[lang]}`.replace(/"/g, '&quot;');
+          return `<li><a href="#directory" class="dir-link" title="${tip}"><span>${l[lang]}</span><span aria-hidden="true">→</span></a></li>`;
+        }).join('')}
       </ul>
     </article>
   `).join('');
@@ -449,15 +460,70 @@ function renderDirectory() {
     moreWrap.hidden = !canCollapse;
     moreBtn.setAttribute('aria-expanded', String(dirExpanded));
     const hiddenCount = allRows.length - 6;
-    moreTxt.textContent = dirExpanded
+    const moreLabel = dirExpanded
       ? (lang === 'bn' ? 'কম দেখান' : 'Show fewer sections')
       : (lang === 'bn' ? `আরও ${hiddenCount}টি বিভাগ দেখুন (মোট ১৩)` : `Show all 13 sections (+${hiddenCount} more)`);
+    moreTxt.textContent = moreLabel;
+    moreBtn.title = moreLabel;
   }
 }
 
 function renderBooks() {
   const el = document.getElementById('books-grid');
   if (!el) return;
+}
+
+function syncStaticTooltipsAndAlts() {
+  const isBn = lang === 'bn';
+  const idTips = {
+    'portal-type-btn': isBn ? 'সরকারি পোর্টালের ধরন নির্বাচন করুন' : 'Select government portal category',
+    'portal-office-btn': isBn ? 'মন্ত্রণালয়, অধিদপ্তর বা বিভাগ নির্বাচন করুন' : 'Select government ministry, directorate, or division',
+    'portal-go-btn': isBn ? 'নির্বাচিত সরকারি পোর্টাল নতুন ট্যাবে খুলুন' : 'Open selected government portal in a new tab',
+    'q-dec': isBn ? 'অক্ষরের আকার ছোট করুন' : 'Decrease text size',
+    'q-rst': isBn ? 'অক্ষরের আকার স্বাভাবিক করুন (১০০%)' : 'Reset text size to default (100%)',
+    'q-inc': isBn ? 'অক্ষরের আকার বড় করুন' : 'Increase text size',
+    'a11y-open': isBn ? 'অ্যাক্সেসিবিলিটি ও দৃষ্টি সহায়ক কন্ট্রোল খুলুন' : 'Open accessibility display and vision controls',
+    'lang-btn': isBn ? 'পোর্টালের ভাষা ইংরেজিতে পরিবর্তন করুন' : 'Switch portal language to Bangla',
+    'site-search': isBn ? 'নোটিশ, পরিপত্র বা ডিজিটাল সেবা অনুসন্ধান করুন' : 'Search notices, circulars, or digital services',
+    'mob-open': isBn ? 'নেভিগেশন মেনু খুলুন' : 'Open navigation menu',
+    'mob-close': isBn ? 'নেভিগেশন মেনু বন্ধ করুন' : 'Close navigation menu',
+    'qa-mob-toggle': isBn ? 'দ্রুত সেবা তালিকা খুলুন বা বন্ধ করুন' : 'Expand or collapse Quick Access services',
+    'quick-clear-btn': isBn ? 'সম্প্রতি পরিদর্শিত তালিকা মুছুন' : 'Clear recently visited links',
+    'gal-prev': isBn ? 'পূর্ববর্তী ছবি' : 'Previous photo',
+    'gal-next': isBn ? 'পরবর্তী ছবি' : 'Next photo',
+    'a11y-fab': isBn ? 'অ্যাক্সেসিবিলিটি টুলস (খুলতে ক্লিক করুন বা বাম/ডানে টেনে নিন)' : 'Accessibility tools (click to open, drag to snap left or right)',
+    'a11y-reset': isBn ? 'সকল অ্যাক্সেসিবিলিটি সেটিংস রিসেট করুন' : 'Reset all accessibility settings to default',
+    'a11y-close': isBn ? 'অ্যাক্সেসিবিলিটি মেনু বন্ধ করুন' : 'Close accessibility menu',
+    'a-dec': isBn ? 'অক্ষরের আকার ছোট করুন' : 'Decrease text size',
+    'a-inc': isBn ? 'অক্ষরের আকার বড় করুন' : 'Increase text size',
+    'a11y-speak': isBn ? 'পাতার সারসংক্ষেপ পড়ে শোনান' : 'Read page summary aloud using speech synthesis',
+    'mob-portal-sel': isBn ? 'সরকারি দপ্তরের পোর্টাল নির্বাচন করুন' : 'Select a government office portal',
+    'mob-portal-go': isBn ? 'নির্বাচিত পোর্টাল খুলুন' : 'Open selected government portal',
+    'mob-open-a11y': isBn ? 'অ্যাক্সেসিবিলিটি কন্ট্রোল খুলুন' : 'Open accessibility display and vision controls',
+  };
+  Object.entries(idTips).forEach(([id, tip]) => {
+    const node = document.getElementById(id);
+    if (node) node.title = tip;
+  });
+
+  const imgMeta = [
+    ['.hero-crest', isBn ? 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের জাতীয় প্রতীক' : 'Government of Bangladesh National Emblem'],
+    ['.hero-photo', isBn ? 'আলোকিত শ্রেণিকক্ষে ইউনিফর্ম পরা বাংলাদেশি প্রাথমিক বিদ্যালয়ের শিক্ষার্থীরা একসাথে বাংলা পাঠ্যবই পড়ছে' : 'Bangladeshi primary school students in uniform smiling and reading their Bangla textbook together beside a sunlit classroom window'],
+    ['[data-idx="0"] .lead-photo img', isBn ? 'ড. আ ন ম এহছানুল হক মিলন — মাননীয় মন্ত্রী' : 'Portrait of Dr. A N M Ehsanul Hoque Milon, Honorable Minister'],
+    ['[data-idx="1"] .lead-photo img', isBn ? 'জনাব ববি হাজ্জাজ — মাননীয় প্রতিমন্ত্রী' : 'Portrait of Mr. Bobby Hajjaj, Honorable State Minister'],
+    ['[data-idx="2"] .lead-photo img', isBn ? 'মোঃ দাউদ মিয়া এনডিসি — সচিব' : 'Portrait of Md. Daud Miah ndc, Secretary'],
+    ['.support-badge img', isBn ? 'কারিগরি সহায়তায়: এটুআই, মন্ত্রিপরিষদ বিভাগ, তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ এবং ইউএনডিপি' : 'a2i, Cabinet Division, ICT Division, and UNDP Technical Support'],
+  ];
+  imgMeta.forEach(([sel, txt]) => {
+    const img = document.querySelector(sel);
+    if (img) { img.alt = txt; img.title = txt; }
+  });
+
+  document.querySelectorAll('.details-link[data-bio-idx]').forEach(btn => {
+    const idx = btn.dataset.bioIdx;
+    const name = DICT[lang][`lead_name_${idx}`] || '';
+    btn.title = isBn ? `বিস্তারিত প্রোফাইল দেখুন — ${name}` : `View profile details — ${name}`;
+  });
 }
 
 function setLanguage(next) {
@@ -478,6 +544,7 @@ function setLanguage(next) {
   renderBulletins();
   renderDirectory();
   renderBooks();
+  syncStaticTooltipsAndAlts();
   if (window.renderPortalSwitcher) window.renderPortalSwitcher();
   if (window.syncHeroCounters) window.syncHeroCounters();
   if (window.renderMoreHelplines) window.renderMoreHelplines();
@@ -607,8 +674,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const q = val.trim().toLowerCase();
     const list = q ? SEARCH_ITEMS.filter(x => (x.label + x.tag).toLowerCase().includes(q)) : SEARCH_ITEMS.slice(0, 6);
     sug.innerHTML = list.length
-      ? list.map((m, i) => `<li class="sug-item" role="option" data-si="${i}"><span>${m.label}</span><span class="sug-tag">${m.tag}</span></li>`).join('')
-      : `<li class="sug-item"><span>Press Enter to search notices for "${val}"</span></li>`;
+      ? list.map((m, i) => `<li class="sug-item" role="option" data-si="${i}" title="${(m.label + ' (' + m.tag + ')').replace(/"/g, '&quot;')}"><span>${m.label}</span><span class="sug-tag">${m.tag}</span></li>`).join('')
+      : `<li class="sug-item" title="Submit search query"><span>Press Enter to search notices for "${val}"</span></li>`;
     sug.querySelectorAll('[data-si]').forEach(li => {
       li.addEventListener('mousedown', e => {
         e.preventDefault();
@@ -976,13 +1043,13 @@ document.addEventListener('DOMContentLoaded', () => {
     oVal.textContent = offices[pOfficeIdx].label[lang];
 
     tMenu.innerHTML = Object.entries(PORTAL_OFFICES).map(([k, v]) => `
-      <li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}">
+      <li class="c-opt ${k === pType ? 'is-selected' : ''}" role="option" data-pt="${k}" title="${v.label[lang]}">
         <span>${v.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
       </li>
     `).join('');
 
     oMenu.innerHTML = offices.map((it, i) => `
-      <li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}">
+      <li class="c-opt ${i === pOfficeIdx ? 'is-selected' : ''}" role="option" data-po="${i}" title="${it.label[lang]}">
         <span>${it.label[lang]}</span><span class="dd-arr" aria-hidden="true">→</span>
       </li>
     `).join('');
@@ -1171,14 +1238,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let helpExpanded = false;
 
   window.renderMoreHelplines = function renderMoreHelplines() {
-    const extraHtml = MORE_HELPLINES.map(h => `
+    const extraHtml = MORE_HELPLINES.map(h => {
+      const dial = lang === 'bn' ? h.bnNum : h.num;
+      const tip = (lang === 'bn' ? `কল করুন ${dial} — ${h.bn}` : `Call ${dial} — ${h.en}`).replace(/"/g, '&quot;');
+      return `
       <li>
-        <a href="tel:${h.num}" class="help-more-row">
+        <a href="tel:${h.num}" class="help-more-row" title="${tip}" aria-label="${tip}">
           <span>${h[lang]}</span>
-          <span class="mono help-more-num">${lang === 'bn' ? h.bnNum : h.num}</span>
+          <span class="mono help-more-num">${dial}</span>
         </a>
       </li>
-    `).join('');
+    `;
+    }).join('');
     if (helpMoreList) helpMoreList.innerHTML = extraHtml;
     if (mobHelpMoreList) {
       const core = [
@@ -1186,19 +1257,26 @@ document.addEventListener('DOMContentLoaded', () => {
         { num: '999', bnNum: '৯৯৯', en: 'National Emergency', bn: 'জাতীয় জরুরি সেবা', urgent: true },
         { num: '102', bnNum: '১০২', en: 'Fire Service', bn: 'ফায়ার সার্ভিস', urgent: true },
       ];
-      const coreHtml = core.map(h => `
+      const coreHtml = core.map(h => {
+        const dial = lang === 'bn' ? h.bnNum : h.num;
+        const tip = (lang === 'bn' ? `কল করুন ${dial} — ${h.bn}` : `Call ${dial} — ${h.en}`).replace(/"/g, '&quot;');
+        return `
         <li>
-          <a href="tel:${h.num}" class="help-more-row">
+          <a href="tel:${h.num}" class="help-more-row" title="${tip}" aria-label="${tip}">
             <span>${h[lang]}</span>
-            <span class="mono help-more-num ${h.urgent ? 'is-urgent' : ''}">${lang === 'bn' ? h.bnNum : h.num}</span>
+            <span class="mono help-more-num ${h.urgent ? 'is-urgent' : ''}">${dial}</span>
           </a>
         </li>
-      `).join('');
+      `;
+      }).join('');
       mobHelpMoreList.innerHTML = coreHtml + extraHtml;
     }
     if (helpToggle) {
       const lbl = helpToggle.querySelector('span');
       if (lbl) lbl.textContent = helpExpanded ? DICT[lang].help_less : DICT[lang].help_all;
+      helpToggle.title = helpExpanded
+        ? (lang === 'bn' ? 'অতিরিক্ত জরুরি নম্বরগুলো লুকান' : 'Collapse emergency helpline list')
+        : (lang === 'bn' ? 'সকল ২৩টি জাতীয় জরুরি নম্বর দেখুন' : 'Show all 23 national emergency helpline numbers');
     }
   };
 
@@ -1315,21 +1393,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const N = GALLERY_SLIDES.length;
     // Render slides + seamless clone of slide 0 at end for smooth right-to-left loop
     const allSlides = [...GALLERY_SLIDES, GALLERY_SLIDES[0]];
-    galTrack.innerHTML = allSlides.map((s, idx) => `
+    galTrack.innerHTML = allSlides.map((s, idx) => {
+      const caption = s.title[lang].replace(/"/g, '&quot;');
+      return `
       <div class="gal-slide" ${idx === N ? 'aria-hidden="true"' : ''}>
-        <img src="${s.src}" alt="${s.title.en}" width="1000" height="666" decoding="async">
+        <img src="${s.src}" alt="${caption}" title="${caption}" width="1000" height="666" decoding="async">
       </div>
-    `).join('');
+    `;
+    }).join('');
 
-    galThumbs.innerHTML = GALLERY_SLIDES.map((s, i) => `
-      <button type="button" class="gal-thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}" data-gal-idx="${i}">
-        <img src="${s.src}" alt="" width="120" height="75" loading="lazy">
+    galThumbs.innerHTML = GALLERY_SLIDES.map((s, i) => {
+      const caption = s.title[lang].replace(/"/g, '&quot;');
+      const thumbAlt = `${lang === 'bn' ? 'ছবি' : 'Photo'} ${i + 1}: ${caption}`;
+      return `
+      <button type="button" class="gal-thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${thumbAlt}" title="${caption}" data-gal-idx="${i}">
+        <img src="${s.src}" alt="${thumbAlt}" title="${caption}" width="120" height="75" loading="lazy">
       </button>
-    `).join('');
+    `;
+    }).join('');
 
-    galDots.innerHTML = GALLERY_SLIDES.map((_, i) => `
-      <button type="button" class="gal-dot ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}" data-gal-idx="${i}"></button>
-    `).join('');
+    galDots.innerHTML = GALLERY_SLIDES.map((s, i) => {
+      const caption = s.title[lang].replace(/"/g, '&quot;');
+      return `
+      <button type="button" class="gal-dot ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="${lang === 'bn' ? 'স্লাইড' : 'Slide'} ${i + 1}: ${caption}" title="${caption}" data-gal-idx="${i}"></button>
+    `;
+    }).join('');
 
     let gIdx = 0;
     let userPaused = false;
@@ -1411,7 +1499,11 @@ document.addEventListener('DOMContentLoaded', () => {
       userPaused = !userPaused;
       galCard.classList.toggle('is-paused', userPaused);
       galPause.setAttribute('aria-pressed', String(userPaused));
-      galPause.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      const pauseLbl = userPaused
+        ? (lang === 'bn' ? 'স্লাইডশো চালু করুন' : 'Play photo slideshow')
+        : (lang === 'bn' ? 'স্লাইডশো বিরতি দিন' : 'Pause photo slideshow');
+      galPause.setAttribute('aria-label', pauseLbl);
+      galPause.title = pauseLbl;
       document.getElementById('gal-ic-pause')?.toggleAttribute('hidden', userPaused);
       document.getElementById('gal-ic-play')?.toggleAttribute('hidden', !userPaused);
       if (!userPaused) restartProgress();
@@ -1445,7 +1537,36 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { threshold: 0.1 }).observe(galCard);
     }
 
-    window.syncGalleryLang = () => syncMeta(gIdx % N, false);
+    window.syncGalleryLang = () => {
+      syncMeta(gIdx % N, false);
+      galTrack.querySelectorAll('.gal-slide img').forEach((img, idx) => {
+        const cap = GALLERY_SLIDES[idx % N].title[lang];
+        img.alt = cap;
+        img.title = cap;
+      });
+      galThumbs.querySelectorAll('[data-gal-idx]').forEach(btn => {
+        const i = Number(btn.dataset.galIdx);
+        const cap = GALLERY_SLIDES[i].title[lang];
+        const thumbAlt = `${lang === 'bn' ? 'ছবি' : 'Photo'} ${i + 1}: ${cap}`;
+        btn.title = cap;
+        btn.setAttribute('aria-label', thumbAlt);
+        const img = btn.querySelector('img');
+        if (img) { img.alt = thumbAlt; img.title = cap; }
+      });
+      galDots.querySelectorAll('[data-gal-idx]').forEach(btn => {
+        const i = Number(btn.dataset.galIdx);
+        const cap = GALLERY_SLIDES[i].title[lang];
+        btn.title = cap;
+        btn.setAttribute('aria-label', `${lang === 'bn' ? 'স্লাইড' : 'Slide'} ${i + 1}: ${cap}`);
+      });
+      if (galPause) {
+        const pauseLbl = userPaused
+          ? (lang === 'bn' ? 'স্লাইডশো চালু করুন' : 'Play photo slideshow')
+          : (lang === 'bn' ? 'স্লাইডশো বিরতি দিন' : 'Pause photo slideshow');
+        galPause.setAttribute('aria-label', pauseLbl);
+        galPause.title = pauseLbl;
+      }
+    };
     syncMeta(0, false);
     restartProgress();
     scheduleAuto();

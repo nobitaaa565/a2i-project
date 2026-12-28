@@ -278,6 +278,21 @@ button {
 img {
   display: block;
   max-width: 100%;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-2);
+  word-break: break-word;
+}
+
+.civic-hero img,
+.gallery-band img,
+.site-footer img {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.support-badge img {
+  color: var(--ink-1);
 }
 
 section[id],

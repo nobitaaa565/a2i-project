@@ -86,18 +86,18 @@
 
 <body>
   <div class="pdf-bar" role="toolbar" aria-label="PDF document controls">
-    <span class="pdf-name" id="pdf-filename">MOPME_Notice.pdf</span>
+    <span class="pdf-name" id="pdf-filename" title="Official PDF document filename">MOPME_Notice.pdf</span>
     <div class="pdf-tools">
-      <button type="button" class="pdf-btn" id="z-out" aria-label="Zoom out">−</button>
-      <span class="pdf-name" id="z-val">100%</span>
-      <button type="button" class="pdf-btn" id="z-in" aria-label="Zoom in">+</button>
-      <button type="button" class="pdf-btn" id="btn-print">Print</button>
-      <button type="button" class="pdf-btn is-primary" id="btn-dl">Download PDF ↓</button>
+      <button type="button" class="pdf-btn" id="z-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <span class="pdf-name" id="z-val" title="Current zoom level">100%</span>
+      <button type="button" class="pdf-btn" id="z-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" class="pdf-btn" id="btn-print" aria-label="Print official notice PDF" title="Print official notice PDF">Print</button>
+      <button type="button" class="pdf-btn is-primary" id="btn-dl" aria-label="Download official notice PDF" title="Download official notice PDF">Download PDF ↓</button>
     </div>
   </div>
 
   <main class="pdf-stage">
-    <img id="pdf-page-img" class="pdf-page-img" alt="Official MOPME Notice PDF Page 1">
+    <img id="pdf-page-img" class="pdf-page-img" alt="Official MOPME Notice PDF Page 1" title="Official MOPME Notice PDF Page 1">
   </main>
 
   <script src="notices.js"></script>
@@ -119,7 +119,19 @@
         const result = renderOfficialNoticeCanvas(record);
         const img = document.getElementById('pdf-page-img');
         img.src = result.canvas.toDataURL('image/png');
-        img.alt = record.title[lang];
+        const altTitle = lang === 'bn' ? `দাপ্তরিক পিডিএফ নথি: ${record.title.bn}` : `Official PDF Document: ${record.title.en}`;
+        img.alt = altTitle;
+        img.title = altTitle;
+        if (lang === 'bn') {
+          document.getElementById('z-out').title = 'জুম কমান';
+          document.getElementById('z-out').setAttribute('aria-label', 'জুম কমান');
+          document.getElementById('z-in').title = 'জুম বাড়ান';
+          document.getElementById('z-in').setAttribute('aria-label', 'জুম বাড়ান');
+          document.getElementById('btn-print').textContent = 'প্রিন্ট';
+          document.getElementById('btn-print').title = 'দাপ্তরিক নোটিশ প্রিন্ট করুন';
+          document.getElementById('btn-dl').textContent = 'পিডিএফ ডাউনলোড ↓';
+          document.getElementById('btn-dl').title = 'দাপ্তরিক পিডিএফ ডাউনলোড করুন';
+        }
 
         let zoom = 100;
         const syncZoom = () => {
