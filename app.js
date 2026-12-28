@@ -347,7 +347,52 @@ function renderTicker() {
   track.innerHTML = html + html;
 }
 
-function syncPersonaTabs() {
+// Spring-gliding active pill indicator + directional staggered content reveal for section tabs
+function syncTabGlide(container, animate = true) {
+  if (!container) return;
+  let glide = container.querySelector(':scope > .tab-glide');
+  if (!glide) {
+    glide = document.createElement('span');
+    glide.className = 'tab-glide no-anim';
+    glide.setAttribute('aria-hidden', 'true');
+    container.prepend(glide);
+    container.classList.add('has-glide');
+  }
+  const active = container.querySelector('.is-active:not([hidden])');
+  if (!active || !active.offsetWidth) {
+    glide.classList.remove('is-ready');
+    return;
+  }
+  if (!animate) glide.classList.add('no-anim');
+  else glide.classList.remove('no-anim');
+  glide.style.width = `${active.offsetWidth}px`;
+  glide.style.height = `${active.offsetHeight}px`;
+  glide.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+  glide.classList.add('is-ready');
+  if (!animate) {
+    void glide.offsetWidth;
+    glide.classList.remove('no-anim');
+  }
+}
+
+function syncAllTabGlides(animate = false) {
+  document.querySelectorAll('.persona-pills, .seg-tabs').forEach(c => syncTabGlide(c, animate));
+}
+
+function animateSectionItems(container, selector, dir = 1) {
+  if (!container) return;
+  const items = Array.from(container.querySelectorAll(selector));
+  const enterX = dir === 0 ? '0px' : `${dir * 18}px`;
+  const enterY = dir === 0 ? '12px' : '4px';
+  items.forEach((item, i) => {
+    item.style.setProperty('--enter-x', enterX);
+    item.style.setProperty('--enter-y', enterY);
+    item.style.setProperty('--stagger', `${Math.min(i * 38, 220)}ms`);
+    item.classList.add('tab-enter');
+  });
+}
+
+function syncPersonaTabs(animateGlide = false) {
   const rec = loadRecent();
   const recTab = document.getElementById('tab-recent');
   const clearBtn = document.getElementById('quick-clear-btn');
@@ -364,10 +409,11 @@ function syncPersonaTabs() {
     pill.textContent = persona === 'recent' ? DICT[lang].quick_mode_recent : DICT[lang].quick_mode_popular;
     pill.hidden = persona !== 'recent';
   }
+  syncTabGlide(document.querySelector('.persona-pills'), animateGlide);
 }
 
-function renderPersona() {
-  syncPersonaTabs();
+function renderPersona(animDir = null) {
+  syncPersonaTabs(animDir !== null);
   const el = document.getElementById('persona-grid');
   const items = persona === 'recent' ? loadRecent() : PERSONA_SERVICES[persona];
   el.innerHTML = items.map(s => {
@@ -384,6 +430,8 @@ function renderPersona() {
   `;
   }).join('');
 
+  if (animDir !== null) animateSectionItems(el, '.p-card', animDir);
+
   el.querySelectorAll('[data-track-id]').forEach(a => {
     a.addEventListener('click', () => {
       const found = items.find(x => x.id === a.dataset.trackId);
@@ -395,7 +443,7 @@ function renderPersona() {
   });
 }
 
-function renderBulletins() {
+function renderBulletins(animDir = null) {
   const ul = document.getElementById('bulletin-list');
   const fb = document.getElementById('search-feedback');
   const prevTxt = lang === 'bn' ? 'খুলুন' : 'Open';
@@ -433,9 +481,11 @@ function renderBulletins() {
     </li>
   `;
   }).join('');
+
+  if (animDir !== null) animateSectionItems(ul, '.b-row', animDir);
 }
 
-function renderDirectory() {
+function renderDirectory(animDir = null) {
   const el = document.getElementById('dir-grid');
   const moreWrap = document.getElementById('dir-more-wrap');
   const moreBtn = document.getElementById('dir-more-btn');
@@ -458,6 +508,8 @@ function renderDirectory() {
       </ul>
     </article>
   `).join('');
+
+  if (animDir !== null) animateSectionItems(el, '.dir-card', animDir);
 
   if (moreWrap && moreBtn && moreTxt) {
     moreWrap.hidden = !canCollapse;
@@ -554,6 +606,7 @@ function setLanguage(next) {
   if (window.renderMoreHelplines) window.renderMoreHelplines();
   if (window.syncGalleryLang) window.syncGalleryLang();
   if (window.syncLeadSliderLang) window.syncLeadSliderLang();
+  requestAnimationFrame(() => syncAllTabGlides(false));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -625,34 +678,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('lang-btn').addEventListener('click', () => setLanguage(lang === 'en' ? 'bn' : 'en'));
 
-  document.querySelectorAll('[data-persona]').forEach(btn => {
+  const personaBtns = Array.from(document.querySelectorAll('[data-persona]'));
+  personaBtns.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-persona]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+      if (btn.dataset.persona === persona) return;
+      const prevIdx = personaBtns.findIndex(b => b.dataset.persona === persona);
+      const dir = prevIdx >= 0 && idx < prevIdx ? -1 : 1;
+      personaBtns.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
       btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
       if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       persona = btn.dataset.persona;
-      renderPersona();
+      renderPersona(dir);
     });
   });
 
-  document.querySelectorAll('[data-tab]').forEach(btn => {
+  const bulletinBtns = Array.from(document.querySelectorAll('[data-tab]'));
+  bulletinBtns.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-tab]').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
+      if (btn.dataset.tab === activeTab && !query) return;
+      const prevIdx = bulletinBtns.findIndex(b => b.dataset.tab === activeTab);
+      const dir = prevIdx >= 0 && idx < prevIdx ? -1 : 1;
+      bulletinBtns.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
       btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
+      syncTabGlide(btn.closest('.seg-tabs'), true);
       if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       activeTab = btn.dataset.tab; query = '';
       document.getElementById('site-search').value = '';
-      renderBulletins();
+      renderBulletins(dir);
     });
   });
 
-  document.querySelectorAll('[data-dir]').forEach(btn => {
+  const dirBtns = Array.from(document.querySelectorAll('[data-dir]'));
+  dirBtns.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-dir]').forEach(b => b.classList.remove('is-active'));
+      if (btn.dataset.dir === dirFilter) return;
+      const prevIdx = dirBtns.findIndex(b => b.dataset.dir === dirFilter);
+      const dir = prevIdx >= 0 && idx < prevIdx ? -1 : 1;
+      dirBtns.forEach(b => b.classList.remove('is-active'));
       btn.classList.add('is-active');
+      syncTabGlide(btn.closest('.seg-tabs'), true);
       if (window.innerWidth <= 720) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       dirFilter = btn.dataset.dir;
-      renderDirectory();
+      renderDirectory(dir);
     });
   });
 
@@ -660,9 +727,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (dirMoreBtn) {
     dirMoreBtn.addEventListener('click', () => {
       dirExpanded = !dirExpanded;
-      renderDirectory();
+      renderDirectory(0);
     });
   }
+
+  requestAnimationFrame(() => syncAllTabGlides(false));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncAllTabGlides(false));
+  }
+  window.addEventListener('resize', () => syncAllTabGlides(false), { passive: true });
 
   const SEARCH_ITEMS = [
     { label: 'Online Teacher Transfer', tag: 'e-Service', target: '#pathways', q: '' },

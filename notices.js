@@ -793,6 +793,15 @@ function renderArchive() {
       </li>
     `;
     }).join('');
+    if (window._archiveMounted) {
+      ul.querySelectorAll('.arch-row').forEach((row, i) => {
+        row.style.setProperty('--enter-x', '0px');
+        row.style.setProperty('--enter-y', '10px');
+        row.style.setProperty('--stagger', `${Math.min(i * 32, 220)}ms`);
+        row.classList.add('tab-enter');
+      });
+    }
+    window._archiveMounted = true;
   }
 
   // Render Pagination

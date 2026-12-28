@@ -121,9 +121,11 @@ html.high-contrast .gallery-band,
 html.high-contrast .site-footer,
 html.high-contrast .sub-hero,
 html.high-contrast .top-ribbon,
-html.high-contrast .navbar.is-scrolled .nav-wave-bg::before {
+html.high-contrast .navbar.is-scrolled .nav-wave-bg::before,
+html.high-contrast .tab-glide {
   background: #000000 !important;
   color: #FFFFFF !important;
+  box-shadow: none !important;
 }
 
 html.high-contrast .civic-hero .btn-light {
@@ -537,8 +539,9 @@ aside [id] {
   border-color: var(--ink-1);
 }
 
-/* Segmented Tabs (Unified Pill-Rail Track matching Mobile & Archival Ink) */
+/* Segmented Tabs (Unified Pill-Rail Track with Spring-Gliding Active Pill) */
 .seg-tabs {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -549,7 +552,34 @@ aside [id] {
   border-radius: var(--r-md);
 }
 
+.tab-glide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: calc(var(--r-md) - 2px);
+  background: var(--brand);
+  box-shadow: 0 2px 8px rgba(10, 77, 39, 0.22);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.tab-glide.is-ready {
+  opacity: 1;
+}
+
+.tab-glide.no-anim {
+  transition: none !important;
+}
+
 .seg-btn {
+  position: relative;
+  z-index: 1;
   padding: 7px 14px;
   min-height: 34px;
   border: 1px solid transparent;
@@ -559,7 +589,7 @@ aside [id] {
   font-size: 0.88rem;
   font-weight: 500;
   white-space: nowrap;
-  transition: color 0.15s var(--ease), background-color 0.15s var(--ease), border-color 0.15s var(--ease);
+  transition: color 0.22s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.14s var(--ease);
 }
 
 .seg-btn:hover {
@@ -567,11 +597,39 @@ aside [id] {
   background: rgba(10, 77, 39, 0.08);
 }
 
+.seg-btn:active {
+  transform: scale(0.97);
+}
+
 .seg-btn.is-active {
   background: var(--brand);
   color: #FFFFFF;
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(10, 77, 39, 0.18);
+}
+
+.seg-tabs.has-glide .seg-btn.is-active,
+.seg-tabs.has-glide .seg-btn.is-active:hover {
+  background: transparent;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+/* Directional Staggered Section Tab Content Reveal */
+@keyframes tabSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 16px), var(--enter-y, 4px), 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.tab-enter {
+  animation: tabSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0ms);
 }
 
 /* ==========================================================================
@@ -1589,6 +1647,7 @@ aside [id] {
 }
 
 .persona-pills {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1600,6 +1659,8 @@ aside [id] {
 }
 
 .persona-btn {
+  position: relative;
+  z-index: 1;
   padding: 7px 14px;
   min-height: 34px;
   border: 1px solid transparent;
@@ -1608,7 +1669,7 @@ aside [id] {
   color: var(--ink-1);
   font-size: 0.9rem;
   font-weight: 500;
-  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  transition: background-color 0.18s var(--ease), color 0.22s var(--ease), transform 0.14s var(--ease);
 }
 
 .persona-btn:hover {
@@ -1616,11 +1677,22 @@ aside [id] {
   background: rgba(10, 77, 39, 0.08);
 }
 
+.persona-btn:active {
+  transform: scale(0.97);
+}
+
 .persona-btn.is-active {
   background: var(--brand);
   color: #FFFFFF;
   font-weight: 600;
   box-shadow: 0 2px 6px rgba(10, 77, 39, 0.18);
+}
+
+.persona-pills.has-glide .persona-btn.is-active,
+.persona-pills.has-glide .persona-btn.is-active:hover {
+  background: transparent;
+  color: #FFFFFF;
+  box-shadow: none;
 }
 
 .persona-btn[hidden] {
