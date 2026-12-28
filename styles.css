@@ -135,9 +135,19 @@ html.high-contrast .footer-skyline {
 }
 
 html.high-contrast .skyline-ink,
-html.high-contrast .skyline-mid {
+html.high-contrast .skyline-mid,
+html.high-contrast .smriti-lit,
+html.high-contrast .smriti-shadow,
+html.high-contrast .smriti-plinth-top,
+html.high-contrast .smriti-plinth-mid {
   fill: #000000 !important;
   color: #000000 !important;
+}
+
+html.high-contrast .smriti-edge,
+html.high-contrast .smriti-spine {
+  stroke: #FFFFFF !important;
+  stroke-opacity: 0.9 !important;
 }
 
 html.high-contrast .skyline-sun {
@@ -2321,7 +2331,7 @@ aside [id] {
 }
 
 /* ==========================================================================
-   6. SHAHEED MINAR HORIZON & MINIMAL OFFICIAL FOOTER
+   6. NATIONAL MARTYRS' MEMORIAL (SMRITI SOUDHO) HORIZON & OFFICIAL FOOTER
    ========================================================================== */
 .footer-skyline {
   position: relative;
@@ -2336,7 +2346,7 @@ aside [id] {
 .footer-skyline-svg {
   display: block;
   width: 100%;
-  height: clamp(72px, 9.2vw, 132px);
+  height: clamp(92px, 10.8vw, 156px);
 }
 
 .skyline-ink {
@@ -2346,26 +2356,42 @@ aside [id] {
 .skyline-mid {
   fill: #1F4A34;
   color: #1F4A34;
-  opacity: 0.78;
+  opacity: 0.72;
 }
 
 .skyline-sun {
   fill: var(--crimson);
-  opacity: 0.88;
+  opacity: 0.86;
 }
 
-@media (max-width: 640px) {
-  .footer-skyline {
-    justify-content: flex-end;
-  }
+.smriti-lit {
+  fill: #0E4527;
+}
 
-  .footer-skyline-svg {
-    width: 960px;
-    flex: 0 0 960px;
-    max-width: none;
-    height: 88px;
-    margin-right: 0;
-  }
+.smriti-shadow {
+  fill: var(--bg-forest-deep);
+}
+
+.smriti-edge {
+  fill: none;
+  stroke: #EFECE2;
+  stroke-opacity: 0.42;
+  stroke-width: 1.1;
+  stroke-linejoin: bevel;
+}
+
+.smriti-spine {
+  stroke: #EFECE2;
+  stroke-opacity: 0.55;
+  stroke-width: 1.15;
+}
+
+.smriti-plinth-top {
+  fill: #0B361E;
+}
+
+.smriti-plinth-mid {
+  fill: #082716;
 }
 
 .site-footer {
@@ -4584,7 +4610,7 @@ aside [id] {
     flex-shrink: 0;
   }
 
-  /* Mobile Footer Skyline: scale full left-to-right horizon (trees + Shaheed Minar) cleanly */
+  /* Mobile Footer Skyline: centered National Martyrs' Memorial (Smriti Soudho) + flanking park horizon */
   .footer-skyline {
     justify-content: center;
   }
@@ -4593,8 +4619,8 @@ aside [id] {
     width: 100%;
     flex: 0 0 100%;
     max-width: 100%;
-    height: auto;
-    aspect-ratio: 1440 / 132;
+    height: 92px;
+    aspect-ratio: auto;
     margin-right: 0;
   }
 
