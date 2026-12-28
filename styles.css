@@ -136,12 +136,27 @@ html.high-contrast .footer-skyline {
 
 html.high-contrast .skyline-ink,
 html.high-contrast .skyline-mid,
+html.high-contrast .skyline-village,
 html.high-contrast .smriti-lit,
 html.high-contrast .smriti-shadow,
 html.high-contrast .smriti-plinth-top,
 html.high-contrast .smriti-plinth-mid {
   fill: #000000 !important;
   color: #000000 !important;
+  opacity: 1 !important;
+}
+
+html.high-contrast .skyline-far {
+  fill: #000000 !important;
+  opacity: 0.25 !important;
+}
+
+html.high-contrast .skyline-cutout {
+  fill: #FFFFFF !important;
+}
+
+html.high-contrast .smriti-soudho {
+  opacity: 1 !important;
 }
 
 html.high-contrast .smriti-edge,
@@ -2346,52 +2361,72 @@ aside [id] {
 .footer-skyline-svg {
   display: block;
   width: 100%;
-  height: clamp(92px, 10.8vw, 156px);
+  height: clamp(96px, 11.2vw, 160px);
 }
 
 .skyline-ink {
   fill: var(--bg-forest-deep);
 }
 
+.skyline-far {
+  fill: #1F4A34;
+  opacity: 0.22;
+}
+
 .skyline-mid {
   fill: #1F4A34;
   color: #1F4A34;
-  opacity: 0.72;
+  opacity: 0.56;
+}
+
+.skyline-village {
+  fill: #19452E;
+  color: #19452E;
+  opacity: 0.62;
+}
+
+.skyline-cutout {
+  fill: var(--bg-paper);
+  opacity: 0.88;
 }
 
 .skyline-sun {
   fill: var(--crimson);
-  opacity: 0.86;
+  opacity: 0.78;
+}
+
+.smriti-soudho {
+  opacity: 0.78;
 }
 
 .smriti-lit {
-  fill: #0E4527;
+  fill: #1A5234;
 }
 
 .smriti-shadow {
-  fill: var(--bg-forest-deep);
+  fill: #0B2D1B;
 }
 
 .smriti-edge {
   fill: none;
   stroke: #EFECE2;
-  stroke-opacity: 0.42;
-  stroke-width: 1.1;
+  stroke-opacity: 0.5;
+  stroke-width: 1.05;
   stroke-linejoin: bevel;
 }
 
 .smriti-spine {
   stroke: #EFECE2;
-  stroke-opacity: 0.55;
-  stroke-width: 1.15;
+  stroke-opacity: 0.62;
+  stroke-width: 1.1;
 }
 
 .smriti-plinth-top {
-  fill: #0B361E;
+  fill: #134128;
 }
 
 .smriti-plinth-mid {
-  fill: #082716;
+  fill: #0C2F1C;
 }
 
 .site-footer {
@@ -4639,7 +4674,7 @@ aside [id] {
     width: 100%;
     flex: 0 0 100%;
     max-width: 100%;
-    height: 92px;
+    height: 102px;
     aspect-ratio: auto;
     margin-right: 0;
   }
