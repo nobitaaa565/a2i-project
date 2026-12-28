@@ -636,6 +636,7 @@ aside [id] {
     opacity: 0;
     transform: translate3d(var(--enter-x, 16px), var(--enter-y, 4px), 0) scale(0.985);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -2557,7 +2558,7 @@ aside [id] {
   width: 100%;
   max-width: none;
   height: auto;
-  aspect-ratio: 1440 / 240;
+  aspect-ratio: 1440 / 160;
 }
 
 #footer-merge-wave {
@@ -4879,7 +4880,7 @@ aside [id] {
     flex: 0 0 100%;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 1440 / 240;
+    aspect-ratio: 1440 / 160;
     margin-right: 0;
   }
 
