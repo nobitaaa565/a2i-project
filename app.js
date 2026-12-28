@@ -1423,13 +1423,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Header Hero-Color Grab Effect: once scrolled past the hero, navbar sweeps up the hero emerald theme & rounds bottom corners
+  // Header Hero-Color Grab Effect: trigger the instant the green hero image section ends
   const navbarEl = document.querySelector('.navbar');
-  const heroEl = document.querySelector('.civic-hero');
-  if (navbarEl && heroEl) {
+  const heroGreenEl = document.querySelector('.civic-hero > .hero-grid') || document.querySelector('.civic-hero');
+  if (navbarEl && heroGreenEl) {
     const syncNavbarTheme = () => {
-      const heroBottom = heroEl.getBoundingClientRect().bottom;
-      const navH = navbarEl.offsetHeight || 68;
+      const heroBottom = heroGreenEl.getBoundingClientRect().bottom;
+      const navH = navbarEl.offsetHeight || 52;
       navbarEl.classList.toggle('is-scrolled', heroBottom <= navH + 2);
     };
     window.addEventListener('scroll', syncNavbarTheme, { passive: true });

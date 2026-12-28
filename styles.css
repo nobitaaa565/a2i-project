@@ -4499,12 +4499,12 @@ aside [id] {
     width: 120%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    background: linear-gradient(135deg, #062E1A 0%, var(--brand-deep) 46%, var(--brand) 100%);
+    background: linear-gradient(125deg, #042414 0%, #073B1F 52%, #0B5229 100%);
     transform: translate(-50%, -50%) scale(0);
     opacity: 0;
     pointer-events: none;
     z-index: 0;
-    transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+    transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
   }
 
   .navbar > .wrap.nav-inner {
