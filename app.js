@@ -216,23 +216,23 @@ const DICT = {
     brand_title: 'Ministry of Primary & Mass Education', brand_domain: 'mopme.gov.bd', search_placeholder: 'Search portal...',
     nav_about: 'About', nav_employees: 'Employees', nav_services: 'Services', nav_depts: 'Departments', nav_projects: 'Projects', nav_notices: 'Notices', menu: 'Menu',
     hero_kicker: 'Ministry of',
-    hero_line1: 'PRIMARY & MASS',
-    hero_line2: 'EDUCATION',
-    hero_lead: 'Official digital gateway for primary school notices, online teacher transfers, IPEMIS, and public education services across Bangladesh.',
-    hero_cta_1: 'Explore Digital Services →', hero_cta_2: 'Latest Notices',
+    hero_line1: 'Primary & Mass',
+    hero_line2: 'Education',
+    hero_lead: 'Official portal for primary school notices, online teacher transfers, IPEMIS records, and public education services across Bangladesh.',
+    hero_cta_1: 'Explore services', hero_cta_2: 'Latest notices',
     kpi_schools: 'Govt Primary Schools', kpi_teachers: 'Teachers & Officers', kpi_districts: 'Coverage Nationwide',
     live_badge: 'Live Updates', live_pause: 'Pause', live_play: 'Play',
     quick_title: 'Quick Access', quick_mode_popular: 'Most visited', quick_mode_recent: 'Your recent visits', quick_clear: 'Clear', qa_open: 'Open', qa_close: 'Close',
     p_recent: 'Recently Visited', p_teachers: 'Teachers', p_students: 'Parents & Students', p_officers: 'Officers & Citizens',
     not_title: 'Notice Board',
     tab_notices: 'Notices', tab_circulars: 'Circulars', tab_orders: 'Office Orders', tab_news: 'News',
-    not_all: 'Browse all notices →', not_updated: 'Verified 24 Dec 2026',
+    not_all: 'Browse all notices', not_updated: 'Verified 24 Dec 2026',
     dir_eyebrow: 'COMPLETE PORTAL INDEX', dir_title: 'Ministry Services & Public Disclosures',
     dir_desc: 'All official categories with direct 1-click access to every subsection.',
     f_all: 'All (13)', f_orders: 'Orders & e-Services', f_account: 'Accountability', f_innov: 'Innovation, Budget & More',
     books_eyebrow: 'NCTB FREE DIGITAL LIBRARY', books_title: 'Primary Education Textbooks',
     books_sub: 'Instant free PDF access for students, parents, and teachers from Pre-Primary to Class 5.', books_cta: 'Full Library →',
-    lead_title: 'Ministry Leadership', lead_all: 'All officers →', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
+    lead_title: 'Ministry Leadership', lead_all: 'All officers', role_minister: 'Honorable Minister', role_state: 'Honorable State Minister', role_secretary: 'Secretary', details_btn: 'Details',
     help_title: 'Emergency Contacts', help_all: 'All (23)', help_less: 'Less',
     h_333: 'Govt Info', h_999: 'Emergency', h_102: 'Fire Service',
     ag_title: 'Subordinate Agencies & Important Links', mob_home: 'Home',
@@ -267,7 +267,7 @@ const DICT = {
     hero_line1: 'প্রাথমিক ও গণশিক্ষা',
     hero_line2: 'মন্ত্রণালয়',
     hero_lead: 'প্রাথমিক বিদ্যালয়ের নোটিশ, অনলাইন শিক্ষক বদলি, আইপিইএমআইএস এবং সরকারি প্রাথমিক শিক্ষাসেবার একক ডিজিটাল প্রবেশদ্বার।',
-    hero_cta_1: 'ডিজিটাল সেবা দেখুন →', hero_cta_2: 'সর্বশেষ নোটিশ',
+    hero_cta_1: 'ডিজিটাল সেবা দেখুন', hero_cta_2: 'সর্বশেষ নোটিশ',
     kpi_schools: 'সরকারি প্রাথমিক বিদ্যালয়', kpi_teachers: 'শিক্ষক ও কর্মকর্তা', kpi_districts: 'সারাদেশে কার্যক্রম',
     live_badge: 'সর্বশেষ আপডেট', live_pause: 'বিরতি', live_play: 'চালু',
     quick_title: 'দ্রুত সেবা', quick_mode_popular: 'সর্বাধিক ব্যবহৃত', quick_mode_recent: 'আপনার সম্প্রতি দেখা', quick_clear: 'মুছুন', qa_open: 'খুলুন', qa_close: 'বন্ধ',
@@ -355,7 +355,10 @@ function syncPersonaTabs() {
     b.setAttribute('aria-selected', String(active));
   });
   if (clearBtn) clearBtn.hidden = !(persona === 'recent' && rec.length > 0);
-  if (pill) pill.textContent = persona === 'recent' ? DICT[lang].quick_mode_recent : DICT[lang].quick_mode_popular;
+  if (pill) {
+    pill.textContent = persona === 'recent' ? DICT[lang].quick_mode_recent : DICT[lang].quick_mode_popular;
+    pill.hidden = persona !== 'recent';
+  }
 }
 
 function renderPersona() {
@@ -387,8 +390,8 @@ function renderPersona() {
 function renderBulletins() {
   const ul = document.getElementById('bulletin-list');
   const fb = document.getElementById('search-feedback');
-  const prevTxt = lang === 'bn' ? 'প্রিভিউ' : 'Preview';
-  const pdfTxt = lang === 'bn' ? 'পিডিএফ ↓' : 'PDF ↓';
+  const prevTxt = lang === 'bn' ? 'খুলুন' : 'Open';
+  const pdfTxt = lang === 'bn' ? 'পিডিএফ' : 'Download PDF';
 
   const items = query
     ? Object.values(BULLETINS).flat().filter(b => (b.title.en + b.title.bn + b.cat.en + b.cat.bn).toLowerCase().includes(query.toLowerCase()))
@@ -635,29 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('notices').scrollIntoView({ behavior: 'smooth' });
   });
 
-  const vp = document.getElementById('lead-viewport');
-  const track = document.getElementById('lead-track');
-  const orig = Array.from(track.querySelectorAll('.lead-slide'));
-  if (orig.length > 1) {
-    const clone = orig[0].cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-    let li = 0, paused = false;
-    vp.addEventListener('mouseenter', () => { paused = true; });
-    vp.addEventListener('mouseleave', () => { paused = false; });
-    vp.addEventListener('focusin', () => { paused = true; });
-    vp.addEventListener('focusout', () => { paused = false; });
-    track.addEventListener('transitionend', () => {
-      if (li === orig.length) {
-        track.classList.add('no-anim'); li = 0; track.style.transform = 'translateX(0%)';
-        track.offsetHeight; track.classList.remove('no-anim');
-      }
-    });
-    setInterval(() => {
-      if (paused || document.documentElement.classList.contains('a11y-lite-mode')) return;
-      li++; track.style.transform = `translateX(-${li * 100}%)`;
-    }, 4200);
-  }
+  // Ministry Leadership displays all 3 leaders side-by-side (calm layout; no auto-carousel)
 
   // Complete Accessibility Suite + Draggable Magnetic Edge-Snap FAB + Compact Popover
   const aPop = document.getElementById('a11y-pop');
@@ -1062,8 +1043,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const chars = Array.from(finalStr);
-    const digitPositions = chars.reduce((acc, ch, idx) => {
+    const numChars = Array.from(formatCount(target));
+    const digitPositions = numChars.reduce((acc, ch, idx) => {
       if (EN_DIGITS.includes(ch) || BN_DIGITS.includes(ch)) acc.push(idx);
       return acc;
     }, []);
@@ -1074,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', () => {
     wrap.className = 'odo';
     wrap.setAttribute('aria-hidden', 'true');
 
-    chars.forEach((ch, charIdx) => {
+    numChars.forEach((ch, charIdx) => {
       const enIdx = EN_DIGITS.indexOf(ch);
       const bnIdx = BN_DIGITS.indexOf(ch);
       const digitVal = enIdx !== -1 ? enIdx : bnIdx;
@@ -1120,6 +1101,13 @@ document.addEventListener('DOMContentLoaded', () => {
       reelsToRoll.push({ reel, totalSteps, duration, easing, isLast });
     });
 
+    if (suffix) {
+      const suffixEl = document.createElement('span');
+      suffixEl.className = 'odo-sep';
+      suffixEl.textContent = suffix;
+      wrap.appendChild(suffixEl);
+    }
+
     el.innerHTML = '';
     el.appendChild(wrap);
 
@@ -1150,10 +1138,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   if (counterEls.length) {
-    const skipAnim =
-      document.documentElement.classList.contains('a11y-lite-mode') ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    counterEls.forEach(el => buildOdometer(el, !skipAnim));
+    // Render figures immediately so the animated schoolhouse SVG remains the sole hero motion focal point
+    counterEls.forEach(el => buildOdometer(el, false));
   }
 
   // Emergency Contacts Inline Expand (all 20 additional official helplines from live mopme.gov.bd)
@@ -1331,13 +1317,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const allSlides = [...GALLERY_SLIDES, GALLERY_SLIDES[0]];
     galTrack.innerHTML = allSlides.map((s, idx) => `
       <div class="gal-slide" ${idx === N ? 'aria-hidden="true"' : ''}>
-        <img src="${s.src}" alt="${s.title.en}" decoding="async">
+        <img src="${s.src}" alt="${s.title.en}" width="1000" height="666" decoding="async">
       </div>
     `).join('');
 
     galThumbs.innerHTML = GALLERY_SLIDES.map((s, i) => `
       <button type="button" class="gal-thumb ${i === 0 ? 'is-active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}" data-gal-idx="${i}">
-        <img src="${s.src}" alt="" loading="lazy">
+        <img src="${s.src}" alt="" width="120" height="75" loading="lazy">
       </button>
     `).join('');
 

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official PDF Viewer — MOPME</title>
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #1B241E;
+      color: #F3F4F1;
+      font-family: "Atkinson Hyperlegible Next", "Hind Siliguri", system-ui, sans-serif;
+    }
+    .pdf-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      padding: 8px 20px;
+      background: #002D21;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .pdf-name {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.82rem;
+      color: #E5E7EB;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdf-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pdf-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pdf-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .pdf-btn.is-primary { background: #028533; border-color: #028533; }
+    .pdf-btn.is-primary:hover { background: #026627; }
+    .pdf-stage {
+      min-height: calc(100vh - 50px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px 40px;
+      overflow: auto;
+    }
+    .pdf-page-img {
+      display: block;
+      width: min(820px, 100%);
+      height: auto;
+      background: #FFFFFF;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+      border-radius: 3px;
+      transition: width 0.15s ease;
+    }
+    @media print {
+      .pdf-bar { display: none !important; }
+      body { background: #FFFFFF; }
+      .pdf-stage { padding: 0; }
+      .pdf-page-img { width: 100% !important; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="pdf-bar" role="toolbar" aria-label="PDF document controls">
+    <span class="pdf-name" id="pdf-filename">MOPME_Notice.pdf</span>
+    <div class="pdf-tools">
+      <button type="button" class="pdf-btn" id="z-out" aria-label="Zoom out">−</button>
+      <span class="pdf-name" id="z-val">100%</span>
+      <button type="button" class="pdf-btn" id="z-in" aria-label="Zoom in">+</button>
+      <button type="button" class="pdf-btn" id="btn-print">Print</button>
+      <button type="button" class="pdf-btn is-primary" id="btn-dl">Download PDF ↓</button>
+    </div>
+  </div>
+
+  <main class="pdf-stage">
+    <img id="pdf-page-img" class="pdf-page-img" alt="Official MOPME Notice PDF Page 1">
+  </main>
+
+  <script src="notices.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'n-01';
+      const reqLang = params.get('lang');
+      if (reqLang === 'bn' || reqLang === 'en') {
+        try { localStorage.setItem('mopme_lang_v1', reqLang); } catch {}
+        lang = reqLang;
+      }
+      const record = (typeof ARCHIVE_RECORDS !== 'undefined' && ARCHIVE_RECORDS.find(r => r.id === id)) || ARCHIVE_RECORDS[0];
+      const fname = `MOPME_${record.memo.replace(/[^a-zA-Z0-9.-]+/g, '_')}.pdf`;
+      document.title = fname;
+      document.getElementById('pdf-filename').textContent = fname;
+
+      function renderPdfPage() {
+        const result = renderOfficialNoticeCanvas(record);
+        const img = document.getElementById('pdf-page-img');
+        img.src = result.canvas.toDataURL('image/png');
+        img.alt = record.title[lang];
+
+        let zoom = 100;
+        const syncZoom = () => {
+          img.style.width = `${Math.round(8.2 * zoom)}px`;
+          document.getElementById('z-val').textContent = `${zoom}%`;
+        };
+        document.getElementById('z-in').addEventListener('click', () => { zoom = Math.min(180, zoom + 15); syncZoom(); });
+        document.getElementById('z-out').addEventListener('click', () => { zoom = Math.max(55, zoom - 15); syncZoom(); });
+        document.getElementById('btn-print').addEventListener('click', () => window.print());
+        document.getElementById('btn-dl').addEventListener('click', () => downloadPdfFile(record));
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(renderPdfPage);
+      } else {
+        renderPdfPage();
+      }
+    })();
+  </script>
+</body>
+
+</html>

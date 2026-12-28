@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>প্রাথমিক ও গণশিক্ষা মন্ত্রণালয় — Hero Experiment</title>
+  <link rel="stylesheet" href="assets/fonts/font.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">মূল বিষয়বস্তুতে যান</a>
+
+  <section class="exp-hero" aria-label="Ministry of Primary and Mass Education hero">
+    <!-- Floating frosted-glass navbar -->
+    <header class="exp-nav-shell">
+      <div class="exp-nav" role="banner">
+        <a href="#top" class="exp-home is-active" aria-current="page">
+          <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+            <path d="M9.5 21v-6h5v6"></path>
+          </svg>
+          <span data-i18n="nav_home">হোম</span>
+        </a>
+
+        <nav class="exp-links" aria-label="Primary navigation">
+          <a href="#about" class="exp-link">
+            <span data-i18n="nav_about">পরিচিতি</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <a href="#officers" class="exp-link">
+            <span data-i18n="nav_officers">কর্মকর্তাবৃন্দ</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <a href="#services" class="exp-link">
+            <span data-i18n="nav_services">সেবাসমূহ</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <a href="#departments" class="exp-link">
+            <span data-i18n="nav_depts">অধীনস্থ দপ্তর</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </a>
+          <a href="#projects" class="exp-link" data-i18n="nav_projects">প্রকল্প</a>
+          <a href="../notices.html" class="exp-link" data-i18n="nav_notices">নোটিশ</a>
+        </nav>
+
+        <div class="exp-nav-tools">
+          <form class="exp-search" id="expSearchForm" role="search">
+            <label for="expSearchInput" class="sr-only" data-i18n="search_label">পোর্টাল অনুসন্ধান করুন</label>
+            <input id="expSearchInput" type="search" data-i18n-placeholder="search_ph" placeholder="পোর্টাল অনুসন্ধান করুন...">
+            <button type="submit" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+            </button>
+          </form>
+
+          <button type="button" class="exp-lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+
+          <button type="button" class="exp-mob-btn" id="mobMenuBtn" aria-expanded="false" aria-controls="mobDrawer" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slide-down mobile navigation drawer -->
+      <div class="exp-mob-drawer" id="mobDrawer" hidden>
+        <form class="exp-mob-search" id="expMobSearchForm" role="search">
+          <input id="expMobSearchInput" type="search" data-i18n-placeholder="search_ph" placeholder="পোর্টাল অনুসন্ধান করুন...">
+          <button type="submit" data-i18n="search_go">খুঁজুন</button>
+        </form>
+        <nav aria-label="Mobile navigation">
+          <a href="#top" data-i18n="nav_home">হোম</a>
+          <a href="#about" data-i18n="nav_about">পরিচিতি</a>
+          <a href="#officers" data-i18n="nav_officers">কর্মকর্তাবৃন্দ</a>
+          <a href="#services" data-i18n="nav_services">সেবাসমূহ</a>
+          <a href="#departments" data-i18n="nav_depts">অধীনস্থ দপ্তর</a>
+          <a href="#projects" data-i18n="nav_projects">প্রকল্প</a>
+          <a href="../notices.html" data-i18n="nav_notices">নোটিশ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Subtle diagonal sun-shower rain overlay -->
+    <div class="exp-rain" aria-hidden="true"></div>
+
+    <!-- Main hero copy -->
+    <main id="main-content" class="exp-stage" tabindex="-1">
+      <div class="exp-copy">
+        <div class="exp-emblem-row">
+          <img src="assets/logo.png" alt="Government of Bangladesh National Emblem" class="exp-crest" width="52" height="52">
+          <span class="exp-gov" data-i18n="gov_label">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</span>
+        </div>
+
+        <h1 class="exp-title">
+          <span class="hl-line" data-i18n="h_line1">প্রাথমিক ও</span>
+          <span class="hl-line" data-i18n="h_line2">গণশিক্ষা</span>
+          <span class="hl-brush-wrap">
+            <svg class="hl-brush-svg" viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true">
+              <!-- Rough painted Bangladesh Flag Green brush stroke -->
+              <path fill="#006A4E" d="M10 24 C32 16, 78 13, 138 14 C205 15, 272 11, 326 16 L346 14 L334 26 L354 31 L338 42 L352 54 L336 63 L348 76 L326 84 C272 90, 198 92, 126 90 C72 89, 34 89, 14 82 L6 75 L18 65 L2 56 L15 45 L4 34 Z" />
+              <!-- Subtle secondary dry-brush feather -->
+              <path fill="#005B42" opacity="0.55" d="M18 30 C92 22, 232 20, 330 24 L318 42 L334 58 C236 66, 98 68, 22 64 Z" />
+              <!-- Warm golden-yellow underline swoop -->
+              <path fill="#F4B400" d="M22 95 C106 88, 212 85, 316 92 C328 93, 330 98, 318 100 C222 95, 114 98, 26 105 C14 106, 12 96, 22 95 Z" />
+            </svg>
+            <span class="hl-brush-text" data-i18n="h_line3">মন্ত্রণালয়</span>
+          </span>
+        </h1>
+
+        <p class="exp-lead" data-i18n="lead">প্রাথমিক বিদ্যালয়ের নোটিশ, অনলাইন শিক্ষক বদলি, আইপিইএমআইএস এবং সরকারি প্রাথমিক শিক্ষাসেবার প্রকৃত ডিজিটাল প্রবেশদ্বার।</p>
+
+        <div class="exp-actions">
+          <a href="../index.html#pathways" class="exp-btn exp-btn-primary">
+            <span data-i18n="cta_primary">ডিজিটাল সেবা দেখুন</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="../notices.html" class="exp-btn exp-btn-secondary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 11 15-6v14L3 13v-2Z"></path>
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+            </svg>
+            <span data-i18n="cta_secondary">সর্বশেষ নোটিশ</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Organic dual-curve wave divider -->
+    <div class="exp-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <!-- Back bright leaf-green swoosh -->
+        <path fill="#43A047" d="M0,26 C180,94 420,98 710,74 C1015,48 1260,52 1440,8 L1440,120 L0,120 Z"></path>
+        <!-- Middle deep Bangladesh-green ribbon -->
+        <path fill="#006A4E" d="M0,42 C210,104 455,104 750,82 C1045,60 1275,62 1440,26 L1440,120 L0,120 Z"></path>
+        <!-- Front daylight-paper curve merging into KPI strip -->
+        <path fill="#FAFBF8" d="M0,66 C225,112 480,108 775,90 C1085,70 1295,72 1440,48 L1440,120 L0,120 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Seamless 3-column KPI strip -->
+  <section class="exp-kpis" aria-label="Ministry scale statistics">
+    <div class="exp-kpis-inner">
+      <div class="kpi-item">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M6 22 24 9l18 13v20H6V22Z" fill="#006A4E"/>
+            <path d="M4 23 24 8l20 15" stroke="#004E39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="20" y="29" width="8" height="13" rx="1.5" fill="#FAFBF8"/>
+            <rect x="11" y="25" width="5.5" height="6" rx="1" fill="#FAFBF8"/>
+            <rect x="31.5" y="25" width="5.5" height="6" rx="1" fill="#FAFBF8"/>
+            <circle cx="24" cy="18" r="2.5" fill="#F4B400"/>
+          </svg>
+        </div>
+        <div class="kpi-text">
+          <strong data-i18n="kpi1_num">৬৫,৫৬৬+</strong>
+          <span data-i18n="kpi1_lbl">সরকারি প্রাথমিক বিদ্যালয়</span>
+        </div>
+      </div>
+
+      <div class="kpi-item">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <circle cx="15" cy="17" r="5" fill="#006A4E"/>
+            <path d="M6 36c0-5 4-9 9-9s9 4 9 9v3H6v-3Z" fill="#006A4E"/>
+            <circle cx="33" cy="17" r="5" fill="#006A4E"/>
+            <path d="M24 36c0-5 4-9 9-9s9 4 9 9v3H24v-3Z" fill="#006A4E"/>
+            <circle cx="24" cy="14" r="6" fill="#004E39" stroke="#FAFBF8" stroke-width="2"/>
+            <path d="M13.5 39c0-6.2 4.7-11 10.5-11s10.5 4.8 10.5 11v2h-21v-2Z" fill="#006A4E" stroke="#FAFBF8" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="kpi-text">
+          <strong data-i18n="kpi2_num">৩,৮৪,০০০+</strong>
+          <span data-i18n="kpi2_lbl">শিক্ষক ও কর্মচারী</span>
+        </div>
+      </div>
+
+      <div class="kpi-item">
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="10" y="6" width="28" height="36" rx="4" fill="#006A4E"/>
+            <rect x="16" y="13" width="16" height="3" rx="1.5" fill="#FAFBF8"/>
+            <rect x="16" y="20" width="16" height="3" rx="1.5" fill="#FAFBF8"/>
+            <rect x="16" y="27" width="10" height="3" rx="1.5" fill="#FAFBF8"/>
+            <circle cx="32" cy="34" r="4" fill="#F4B400"/>
+          </svg>
+        </div>
+        <div class="kpi-text">
+          <strong data-i18n="kpi3_num">৬৪ জেলা</strong>
+          <span data-i18n="kpi3_lbl">সারাদেশে কার্যক্রম</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle bottom-right leaf accent -->
+    <svg class="exp-leaf-accent" viewBox="0 0 160 80" aria-hidden="true">
+      <path fill="#2E7D32" opacity="0.16" d="M160,80 C120,76 88,52 64,20 C102,24 134,42 160,80 Z"/>
+      <path fill="#006A4E" opacity="0.22" d="M160,80 C134,62 122,36 122,4 C146,24 158,48 160,80 Z"/>
+    </svg>
+  </section>
+
+  <!-- Lightweight comparison footer strip -->
+  <footer class="exp-note">
+    <p>
+      <span data-i18n="footer_note">পরীক্ষামূলক হিরো সেকশন — মূল পোর্টাল বা v2 ফ্ল্যাগশিপ অপরিবর্তিত আছে।</span>
+      <a href="../index.html" data-i18n="link_main">মূল পোর্টাল দেখুন</a>
+      <span aria-hidden="true">·</span>
+      <a href="../mopme-v2/index.html" data-i18n="link_v2">v2 ফ্ল্যাগশিপ দেখুন</a>
+    </p>
+  </footer>
+
+  <!-- Toast feedback for search form -->
+  <div class="exp-toast" id="expToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

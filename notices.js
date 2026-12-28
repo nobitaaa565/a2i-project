@@ -758,8 +758,8 @@ function renderArchive() {
   }
 
   const ul = document.getElementById('archive-list');
-  const viewTxt = lang === 'bn' ? 'দেখুন' : 'View';
-  const pdfTxt = lang === 'bn' ? 'পিডিএফ ↓' : 'PDF ↓';
+  const viewTxt = lang === 'bn' ? 'খুলুন' : 'Open';
+  const pdfTxt = lang === 'bn' ? 'পিডিএফ' : 'Download PDF';
 
   if (!slice.length) {
     ul.innerHTML = `
@@ -780,7 +780,7 @@ function renderArchive() {
           <a href="${viewHref}" target="_blank" rel="noopener" class="arch-title-btn">${r.title[lang]}</a>
           <div class="arch-submeta">
             <span class="arch-cat-pill ${r.isNew ? 'is-new' : ''}">${r.badge[lang]}</span>
-            <span class="mono">PDF · ${r.size}</span>
+            <span class="arch-size">PDF (${r.size})</span>
           </div>
         </div>
         <div class="b-acts">
