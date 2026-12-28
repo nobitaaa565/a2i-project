@@ -120,7 +120,8 @@ html.high-contrast .civic-hero,
 html.high-contrast .gallery-band,
 html.high-contrast .site-footer,
 html.high-contrast .sub-hero,
-html.high-contrast .top-ribbon {
+html.high-contrast .top-ribbon,
+html.high-contrast .navbar.is-scrolled .nav-wave-bg::before {
   background: #000000 !important;
   color: #FFFFFF !important;
 }
@@ -803,7 +804,7 @@ aside [id] {
 }
 
 /* ==========================================================================
-   2. CALM AUTHORITATIVE STICKY NAVBAR (No gimmicky floating bloom)
+   2. AUTHORITATIVE STICKY NAVBAR + HERO EMERALD WATER-DROP COLOR-GRAB WAVE
    ========================================================================== */
 .navbar {
   position: sticky;
@@ -814,14 +815,111 @@ aside [id] {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  overflow: visible;
+  transition: border-color 0.35s var(--ease), box-shadow 0.38s var(--ease), border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-wave-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-wave-bg::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: linear-gradient(125deg, #042414 0%, #073B1F 52%, #0B5229 100%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
 }
 
 .nav-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   min-height: 66px;
+}
+
+.navbar.is-scrolled {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 12px 30px rgba(6, 27, 16, 0.24);
+}
+
+.navbar.is-scrolled .nav-wave-bg::before {
+  transform: translate(-50%, -50%) scale(1.22);
+  opacity: 1;
+}
+
+.navbar.is-scrolled .nav-home-pill {
+  color: #FFFFFF;
+}
+
+.navbar.is-scrolled .nav-home-pill:hover {
+  color: #C7F5DA;
+}
+
+.navbar.is-scrolled .nav-a {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.navbar.is-scrolled .nav-a:hover,
+.navbar.is-scrolled .nav-a.is-current {
+  color: #FFFFFF;
+  border-bottom-color: #7EE0A6;
+}
+
+.navbar.is-scrolled .search-box {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.navbar.is-scrolled .search-box:focus-within {
+  background: rgba(255, 255, 255, 0.19);
+  border-color: rgba(255, 255, 255, 0.72);
+}
+
+.navbar.is-scrolled .search-box input {
+  color: #FFFFFF;
+}
+
+.navbar.is-scrolled .search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.navbar.is-scrolled .search-go {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar.is-scrolled .search-go:hover {
+  color: #FFFFFF;
+}
+
+.navbar.is-scrolled .mob-menu-trigger {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.navbar.is-scrolled .mob-menu-trigger[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #FFFFFF;
+  color: #FFFFFF;
 }
 
 .nav-home-pill {
@@ -4769,59 +4867,10 @@ aside [id] {
     height: 24px;
   }
 
-  /* Mobile Scrolled Header: Hero Emerald Color-Grab Water-Drop Wave Animation */
-  .navbar {
-    overflow: hidden;
-    transition: border-color 0.35s var(--ease), box-shadow 0.38s var(--ease), border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .navbar::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 120%;
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    background: linear-gradient(125deg, #042414 0%, #073B1F 52%, #0B5229 100%);
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 0;
-    transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-  }
-
-  .navbar>.wrap.nav-inner {
-    position: relative;
-    z-index: 1;
-  }
-
+  /* Mobile Scrolled Header: tighter bottom corner radius (inherits global .nav-wave-bg water-drop wave) */
   .navbar.is-scrolled {
-    border-bottom-color: rgba(255, 255, 255, 0.16);
     border-radius: 0 0 14px 14px;
     box-shadow: 0 10px 26px rgba(6, 27, 16, 0.24);
-  }
-
-  .navbar.is-scrolled::before {
-    transform: translate(-50%, -50%) scale(1.2);
-    opacity: 1;
-  }
-
-  .navbar.is-scrolled .nav-home-pill {
-    color: #FFFFFF;
-  }
-
-  .navbar.is-scrolled .mob-menu-trigger {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.36);
-    color: #FFFFFF;
-    box-shadow: none;
-  }
-
-  .navbar.is-scrolled .mob-menu-trigger[aria-expanded="true"] {
-    background: rgba(255, 255, 255, 0.24);
-    border-color: #FFFFFF;
-    color: #FFFFFF;
   }
 
   /* Mobile Notice Board & Archive Rows: Date left + Tag right on row 1, full-width Title underneath, compact rounded buttons below */
