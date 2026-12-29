@@ -244,6 +244,15 @@
                 title="Filter notices by keyword, memo number, officer, or district">
             </div>
 
+            <button type="button" class="mob-filter-btn" id="mob-filter-open" aria-haspopup="dialog"
+              aria-expanded="false" aria-controls="mob-filter-drawer" title="Open all notice filters">
+              <svg class="ic-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 5h18l-7 8v5l-4 2v-7L3 5z" />
+              </svg>
+              <span data-i18n="mob_filter_btn">Filter</span>
+              <span class="rail-dd-badge mono" id="mob-filter-badge" hidden></span>
+            </button>
+
             <div class="sort-wrap">
               <span class="filter-inline-lbl" id="sort-filter-lbl" data-i18n="sort_lbl">Sort:</span>
               <div class="c-select is-light" id="sort-select-wrap">
@@ -604,6 +613,61 @@
         <a href="index.html#directory" class="help-chip" title="Contact Right to Information (RTI) Designated Officer"><span class="dial-pill is-civic">RTI</span><span class="help-chip-lbl" data-i18n="rti_short">Info Officer</span></a>
       </div>
     </nav>
+  </div>
+
+  <!-- MOBILE FILTER SIDE DRAWER (All filtering options cleanly inside side drawer on mobile) -->
+  <div class="drawer-root fdrawer-root" id="mob-filter-drawer" role="dialog" aria-modal="true" aria-labelledby="fdrawer-title" hidden>
+    <div class="scrim" id="fdrawer-scrim"></div>
+    <div class="drawer-box fdrawer-box">
+      <div class="drawer-head">
+        <div>
+          <strong id="fdrawer-title" data-i18n="fdrawer_title">Filter Notices</strong>
+          <p class="drawer-sub" id="fdrawer-sub" data-i18n="fdrawer_sub">Category, branch, sort &amp; date range</p>
+        </div>
+        <button type="button" class="icon-close" id="fdrawer-close" aria-label="Close filters" title="Close filter drawer">×</button>
+      </div>
+
+      <div class="fdrawer-body">
+        <div class="fdrawer-group">
+          <span class="fdrawer-lbl" id="fd-sort-lbl" data-i18n="sort_lbl">Sort:</span>
+          <div class="c-select is-light fdrawer-select" id="fd-sort-wrap">
+            <button type="button" class="c-select-btn mob-c-btn" id="fd-sort-btn"
+              aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fd-sort-lbl fd-sort-val"
+              title="Sort official notices">
+              <span id="fd-sort-val" data-i18n="sort_newest">Newest First</span>
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </button>
+            <ul class="c-select-menu mob-c-menu" id="fd-sort-menu" role="listbox" aria-labelledby="fd-sort-lbl" hidden></ul>
+          </div>
+        </div>
+
+        <div class="fdrawer-group">
+          <span class="fdrawer-lbl" data-i18n="date_range_lbl">Date Range:</span>
+          <div class="fdrawer-dates">
+            <input type="date" id="fd-date-from" class="date-input" aria-label="From date" title="Start date">
+            <span class="date-sep" aria-hidden="true">–</span>
+            <input type="date" id="fd-date-to" class="date-input" aria-label="To date" title="End date">
+          </div>
+        </div>
+
+        <div class="fdrawer-group">
+          <span class="fdrawer-lbl" data-i18n="rail_cats">Browse by Category</span>
+          <ul class="rail-filter-list fdrawer-list" id="fd-cat-list" role="list"></ul>
+        </div>
+
+        <div class="fdrawer-group">
+          <span class="fdrawer-lbl" data-i18n="rail_wings">Issuing Branches</span>
+          <ul class="rail-filter-list fdrawer-list" id="fd-wing-list" role="list"></ul>
+        </div>
+      </div>
+
+      <div class="fdrawer-foot">
+        <button type="button" class="btn btn-ghost fdrawer-reset" id="fd-reset" data-i18n="reset_filters" title="Clear all filters">Reset filters</button>
+        <button type="button" class="btn btn-primary fdrawer-apply" id="fd-apply" title="Apply filters and view notices">Show 24 Notices</button>
+      </div>
+    </div>
   </div>
 
   <script src="notices.js"></script>

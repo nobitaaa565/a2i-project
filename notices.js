@@ -395,6 +395,7 @@ const N_DICT = {
     date_range_lbl: 'Date Range:', per_page_lbl: 'Show:',
     reset_filters: 'Reset filters', ledger_title: 'Official Document Archive',
     rail_cats: 'Browse by Category', rail_cats_short: 'Category', rail_wings: 'Issuing Branches', rail_wings_short: 'Branches', rail_help: 'Document Verification & Help',
+    mob_filter_btn: 'Filter', fdrawer_title: 'Filter Notices', fdrawer_sub: 'Category, branch, sort & date range',
     rail_help_desc: 'Need a certified copy or help locating an older Government Order? Contact the Ministry Information Desk or dial 333.',
     h_333: 'Govt Info', h_999: 'Emergency', rti_short: 'Info Officer',
     ft_disclaimer: 'All information published on this website is regularly updated by the respective government office. The office makes every effort to ensure that the information is accurate, correct, and reliable.',
@@ -426,6 +427,7 @@ const N_DICT = {
     date_range_lbl: 'তারিখ সীমা:', per_page_lbl: 'প্রতি পাতায়:',
     reset_filters: 'ফিল্টার মুছুন', ledger_title: 'দাপ্তরিক নথিপত্রের তালিকা',
     rail_cats: 'বিভাগ অনুযায়ী দেখুন', rail_cats_short: 'বিভাগ', rail_wings: 'ইস্যুকারী শাখাসমূহ', rail_wings_short: 'শাখাসমূহ', rail_help: 'নথি যাচাই ও সহায়তা',
+    mob_filter_btn: 'ফিল্টার', fdrawer_title: 'নোটিশ ফিল্টার', fdrawer_sub: 'বিভাগ, শাখা, সাজানো ও তারিখ সীমা',
     rail_help_desc: 'কোনো পুরোনো সরকারি আদেশের সত্যায়িত কপি বা সহায়তার জন্য মন্ত্রণালয়ের তথ্য ডেস্কে যোগাযোগ করুন অথবা ৩৩৩ নম্বরে কল করুন।',
     h_333: 'সরকারি তথ্য', h_999: 'জরুরি সেবা', rti_short: 'তথ্য কর্মকর্তা',
     ft_disclaimer: 'এই ওয়েবসাইটে প্রকাশিত সকল তথ্য সংশ্লিষ্ট সরকারি দপ্তর কর্তৃক নিয়মিত হালনাগাদ করা হয়। তথ্যের নির্ভুলতা ও নির্ভরযোগ্যতা নিশ্চিত করতে দপ্তর সর্বাত্মক চেষ্টা করে।',
@@ -844,50 +846,67 @@ function renderArchive() {
     });
   }
 
-  // Render Left Sidebar Multi-Select Browse Lists
-  const railCats = document.getElementById('rail-cat-list');
-  if (railCats) {
-    railCats.innerHTML = Object.entries(CATS).map(([k, lbl]) => {
+  // Render Left Sidebar & Mobile Filter Drawer Multi-Select Browse Lists
+  const buildCatList = (targetEl) => {
+    if (!targetEl) return;
+    targetEl.innerHTML = Object.entries(CATS).map(([k, lbl]) => {
       const cnt = k === 'all' ? ARCHIVE_RECORDS.length : ARCHIVE_RECORDS.filter(r => r.cat === k).length;
       const isActive = k === 'all' ? selectedCats.size === 0 : selectedCats.has(k);
       const tip = `${lbl[lang]} (${fmtNum(cnt)})`.replace(/"/g, '&quot;');
       return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-cat="${k}" title="${tip}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
     }).join('');
-    railCats.querySelectorAll('[data-rail-cat]').forEach(b => b.addEventListener('click', () => {
+    targetEl.querySelectorAll('[data-rail-cat]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.railCat;
-      if (k === 'all') {
-        selectedCats.clear();
-      } else {
-        if (selectedCats.has(k)) selectedCats.delete(k);
-        else selectedCats.add(k);
-      }
+      if (k === 'all') selectedCats.clear();
+      else if (selectedCats.has(k)) selectedCats.delete(k);
+      else selectedCats.add(k);
       currentPage = 1;
       renderArchive();
     }));
-  }
+  };
+  buildCatList(document.getElementById('rail-cat-list'));
+  buildCatList(document.getElementById('fd-cat-list'));
 
-  const railWings = document.getElementById('rail-wing-list');
-  if (railWings) {
-    railWings.innerHTML = Object.entries(WINGS).map(([k, lbl]) => {
+  const buildWingList = (targetEl) => {
+    if (!targetEl) return;
+    targetEl.innerHTML = Object.entries(WINGS).map(([k, lbl]) => {
       const cnt = k === 'all' ? ARCHIVE_RECORDS.length : ARCHIVE_RECORDS.filter(r => r.wing === k).length;
       const isActive = k === 'all' ? selectedWings.size === 0 : selectedWings.has(k);
       const tip = `${lbl[lang]} (${fmtNum(cnt)})`.replace(/"/g, '&quot;');
       return `<li><button type="button" class="rail-filter-btn ${isActive ? 'is-active' : ''}" aria-pressed="${isActive}" data-rail-wing="${k}" title="${tip}"><span class="rail-opt-left"><span class="rail-check" aria-hidden="true">${isActive ? '✓' : ''}</span><span>${lbl[lang]}</span></span><span class="rail-count mono">${fmtNum(cnt)}</span></button></li>`;
     }).join('');
-    railWings.querySelectorAll('[data-rail-wing]').forEach(b => b.addEventListener('click', () => {
+    targetEl.querySelectorAll('[data-rail-wing]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.railWing;
-      if (k === 'all') {
-        selectedWings.clear();
-      } else {
-        if (selectedWings.has(k)) selectedWings.delete(k);
-        else selectedWings.add(k);
-      }
+      if (k === 'all') selectedWings.clear();
+      else if (selectedWings.has(k)) selectedWings.delete(k);
+      else selectedWings.add(k);
       currentPage = 1;
       renderArchive();
     }));
-  }
+  };
+  buildWingList(document.getElementById('rail-wing-list'));
+  buildWingList(document.getElementById('fd-wing-list'));
 
-  // Update mobile dropdown selected-count badges
+  // Sync mobile Filter button active count badge & drawer Apply button live count
+  const activeFilterCount = selectedCats.size + selectedWings.size + (dateFrom ? 1 : 0) + (dateTo ? 1 : 0) + (sortBy !== 'newest' ? 1 : 0);
+  const mfBadge = document.getElementById('mob-filter-badge');
+  const mfBtn = document.getElementById('mob-filter-open');
+  if (mfBadge) {
+    mfBadge.hidden = activeFilterCount === 0;
+    mfBadge.textContent = activeFilterCount > 0 ? fmtNum(activeFilterCount) : '';
+  }
+  if (mfBtn) mfBtn.classList.toggle('has-filters', activeFilterCount > 0);
+  const fdApply = document.getElementById('fd-apply');
+  if (fdApply) {
+    fdApply.textContent = lang === 'bn'
+      ? `${fmtNum(list.length)}টি নোটিশ দেখুন`
+      : `Show ${list.length} Notice${list.length === 1 ? '' : 's'}`;
+  }
+  const fdFrom = document.getElementById('fd-date-from');
+  const fdTo = document.getElementById('fd-date-to');
+  if (fdFrom && fdFrom.value !== dateFrom) fdFrom.value = dateFrom;
+  if (fdTo && fdTo.value !== dateTo) fdTo.value = dateTo;
+
   const catBadge = document.getElementById('rail-cat-badge');
   if (catBadge) {
     catBadge.hidden = selectedCats.size === 0;
@@ -1016,6 +1035,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const sortBtn = document.getElementById('sort-filter');
   const sortVal = document.getElementById('sort-val');
   const sortMenu = document.getElementById('sort-menu');
+  const fdSortWrap = document.getElementById('fd-sort-wrap');
+  const fdSortBtn = document.getElementById('fd-sort-btn');
+  const fdSortVal = document.getElementById('fd-sort-val');
+  const fdSortMenu = document.getElementById('fd-sort-menu');
   const ppWrap = document.getElementById('per-page-wrap');
   const ppBtn = document.getElementById('per-page-select');
   const ppVal = document.getElementById('per-page-val');
@@ -1029,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const PAGE_SIZES = [10, 20, 50];
 
   const closeArchiveDropdowns = () => {
-    [[sortWrap, sortBtn, sortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
+    [[sortWrap, sortBtn, sortMenu], [fdSortWrap, fdSortBtn, fdSortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
       if (!w) return;
       w.classList.remove('is-open');
       b?.setAttribute('aria-expanded', 'false');
@@ -1039,21 +1062,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.renderArchiveDropdowns = function renderArchiveDropdowns() {
     const d = N_DICT[lang];
-    if (sortVal && sortMenu) {
-      const cur = SORT_OPTS.find(o => o.value === sortBy) || SORT_OPTS[0];
-      sortVal.textContent = d[cur.key];
-      sortMenu.innerHTML = SORT_OPTS.map(o => {
+    const cur = SORT_OPTS.find(o => o.value === sortBy) || SORT_OPTS[0];
+    if (sortVal) sortVal.textContent = d[cur.key];
+    if (fdSortVal) fdSortVal.textContent = d[cur.key];
+    [sortMenu, fdSortMenu].forEach(menu => {
+      if (!menu) return;
+      menu.innerHTML = SORT_OPTS.map(o => {
         const active = o.value === sortBy;
         return `<li class="c-opt ${active ? 'is-selected' : ''}" role="option" aria-selected="${active}" data-sort-opt="${o.value}" title="${d[o.key]}"><span>${d[o.key]}</span><span class="c-opt-check" aria-hidden="true">${active ? '✓' : ''}</span></li>`;
       }).join('');
-      sortMenu.querySelectorAll('[data-sort-opt]').forEach(li => li.addEventListener('click', () => {
+      menu.querySelectorAll('[data-sort-opt]').forEach(li => li.addEventListener('click', () => {
         sortBy = li.dataset.sortOpt;
         currentPage = 1;
         renderArchiveDropdowns();
         closeArchiveDropdowns();
         renderArchive();
       }));
-    }
+    });
     if (ppVal && ppMenu) {
       ppVal.textContent = fmtNum(pageSize);
       ppMenu.innerHTML = PAGE_SIZES.map(n => {
@@ -1072,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  [[sortWrap, sortBtn, sortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
+  [[sortWrap, sortBtn, sortMenu], [fdSortWrap, fdSortBtn, fdSortMenu], [ppWrap, ppBtn, ppMenu]].forEach(([w, b, m]) => {
     if (!w || !b || !m) return;
     b.addEventListener('click', e => {
       e.stopPropagation();
@@ -1089,6 +1114,47 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', closeArchiveDropdowns);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArchiveDropdowns(); });
   window.renderArchiveDropdowns();
+
+  // Mobile Filter Side Drawer (all filtering options cleanly inside side drawer on mobile)
+  const fDrawer = document.getElementById('mob-filter-drawer');
+  const fOpenBtn = document.getElementById('mob-filter-open');
+  let fCloseTimer = 0;
+  const openFilterDrawer = () => {
+    if (!fDrawer) return;
+    clearTimeout(fCloseTimer);
+    fDrawer.hidden = false;
+    fOpenBtn?.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => requestAnimationFrame(() => fDrawer.classList.add('is-open')));
+    document.getElementById('fdrawer-close')?.focus();
+  };
+  const closeFilterDrawer = () => {
+    if (!fDrawer || fDrawer.hidden) return;
+    closeArchiveDropdowns();
+    fDrawer.classList.remove('is-open');
+    fOpenBtn?.setAttribute('aria-expanded', 'false');
+    clearTimeout(fCloseTimer);
+    fCloseTimer = setTimeout(() => { fDrawer.hidden = true; }, 340);
+    fOpenBtn?.focus();
+  };
+  fOpenBtn?.addEventListener('click', openFilterDrawer);
+  document.getElementById('fdrawer-close')?.addEventListener('click', closeFilterDrawer);
+  document.getElementById('fdrawer-scrim')?.addEventListener('click', closeFilterDrawer);
+  document.getElementById('fd-apply')?.addEventListener('click', closeFilterDrawer);
+  document.getElementById('fd-reset')?.addEventListener('click', () => { resetAllFilters(); });
+  document.getElementById('fd-date-from')?.addEventListener('change', e => {
+    dateFrom = e.target.value;
+    document.getElementById('date-from').value = dateFrom;
+    currentPage = 1;
+    renderArchive();
+  });
+  document.getElementById('fd-date-to')?.addEventListener('change', e => {
+    dateTo = e.target.value;
+    document.getElementById('date-to').value = dateTo;
+    currentPage = 1;
+    renderArchive();
+  });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && fDrawer && !fDrawer.hidden) closeFilterDrawer(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 720) closeFilterDrawer(); }, { passive: true });
   document.getElementById('filter-reset').addEventListener('click', resetAllFilters);
   document.getElementById('lang-btn').addEventListener('click', () => setLanguage(lang === 'en' ? 'bn' : 'en'));
 
