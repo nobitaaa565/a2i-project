@@ -5579,7 +5579,12 @@ aside [id] {
     align-items: center;
     justify-content: space-between;
     font-size: 0.76rem;
+    font-weight: 400;
     gap: 8px;
+  }
+
+  #result-count {
+    font-weight: 400;
   }
 
   .filter-reset-btn {
@@ -5630,6 +5635,8 @@ aside [id] {
 
   .page-info {
     font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-2);
   }
 
   .page-btns {
