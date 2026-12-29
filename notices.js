@@ -403,7 +403,7 @@ const N_DICT = {
     ft_updated: 'Site was last updated on: Thursday, December 24, 2026',
     ft_plan: 'Planning and Implementation: Cabinet Division, a2i, BCC, DOICT, BASIS',
     ft_support: 'Technical Support',
-    a11y_h: 'Accessibility', a11y_sub: 'Display, vision & lite controls', a11y_size: 'Text Size',
+    a11y_h: 'Accessibility', a11y_sub: 'Display, vision & reading controls', a11y_size: 'Text Size', a11y_vision_lbl: 'Vision & Reading Aids',
     theme_label: 'Appearance', theme_light: 'Light', theme_dark: 'Dark', theme_light_mode: 'Light Mode', theme_dark_mode: 'Dark Mode',
     sw_mono: 'Monochrome', sw_inv: 'Invert Colors', sw_hc: 'High Contrast', sw_cur: 'Big Cursor', sw_lnk: 'Highlight Links', sw_hdg: 'Headings', sw_gd: 'Reading Guide', sw_lt: 'Lite Mode',
     a11y_speak: 'Read Aloud', a11y_reset: 'Reset', a11y_nvda: 'NVDA Reader ↗',
@@ -436,7 +436,7 @@ const N_DICT = {
     ft_updated: 'সাইটটি শেষ হালনাগাদ করা হয়েছে: বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬',
     ft_plan: 'পরিকল্পনা ও বাস্তবায়নে: মন্ত্রিপরিষদ বিভাগ, এটুআই, বিসিসি, ডিওআইসিটি ও বেসিস',
     ft_support: 'কারিগরি সহায়তায়',
-    a11y_h: 'অ্যাক্সেসিবিলিটি', a11y_sub: 'দৃষ্টি ও কম গতির ইন্টারনেট নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার',
+    a11y_h: 'অ্যাক্সেসিবিলিটি', a11y_sub: 'দৃষ্টি ও পঠন সহায়ক নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার', a11y_vision_lbl: 'দৃষ্টি ও পঠন সহায়তা',
     theme_label: 'থিম মোড', theme_light: 'লাইট', theme_dark: 'ডার্ক', theme_light_mode: 'লাইট মোড', theme_dark_mode: 'ডার্ক মোড',
     sw_mono: 'মনোক্রোম', sw_inv: 'রঙ উল্টান', sw_hc: 'উচ্চ কনট্রাস্ট', sw_cur: 'বড় কার্সার', sw_lnk: 'লিংক হাইলাইট', sw_hdg: 'শিরোনাম হাইলাইট', sw_gd: 'রিডিং গাইড', sw_lt: 'লাইট মোড',
     a11y_speak: 'পাতাটি শুনুন', a11y_reset: 'রিসেট', a11y_nvda: 'NVDA রিডার ↗',
@@ -1478,11 +1478,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (aPop.hidden) return;
     const vw = getVW(), vh = getVH();
     const isMob = vw <= 680;
-    const popW = isMob ? vw - 24 : Math.min(322, vw - 24);
-    const popH = aPop.offsetHeight || 310;
-    const left = isMob ? 12 : (fabSide === 'left' ? Math.min(vw - popW - 12, EDGE_GAP + getFabSize() + 10) : Math.max(12, vw - EDGE_GAP - getFabSize() - 10 - popW));
-    const top = isMob ? Math.max(60, vh - popH - getFabSize() - 28) : Math.max(76, Math.min(vh - popH - 14, fabTop - Math.round(popH / 2) + 26));
+    const popW = isMob ? vw - 24 : Math.min(376, vw - 24);
+    const popH = aPop.offsetHeight || 420;
+    const left = isMob ? 12 : (fabSide === 'left' ? Math.min(vw - popW - 14, EDGE_GAP + getFabSize() + 12) : Math.max(14, vw - EDGE_GAP - getFabSize() - 12 - popW));
+    const top = isMob ? Math.max(60, vh - popH - getFabSize() - 24) : Math.max(76, Math.min(vh - popH - 18, fabTop - Math.round(popH / 2) + 26));
     aPop.style.left = `${left}px`; aPop.style.top = `${top}px`;
+    aPop.style.right = 'auto'; aPop.style.bottom = 'auto';
     aPop.style.transformOrigin = isMob ? 'bottom center' : (fabSide === 'left' ? 'left center' : 'right center');
   }
   function snapFab(side, top, animate = true) {

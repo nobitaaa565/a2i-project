@@ -255,10 +255,10 @@ const DICT = {
     ft_updated: 'Site was last updated on: Thursday, December 24, 2026',
     ft_plan: 'Planning and Implementation: Cabinet Division, a2i, BCC, DOICT, BASIS',
     ft_support: 'Technical Support',
-    a11y_h: 'Accessibility Tools', a11y_sub: 'Display, vision, and low-bandwidth controls', a11y_size: 'Text Size', a11y_dec: 'Font Decrease (A−)', a11y_inc: 'Font Increase (A+)',
+    a11y_h: 'Accessibility Tools', a11y_sub: 'Display, vision & reading controls', a11y_size: 'Text Size', a11y_vision_lbl: 'Vision & Reading Aids', a11y_dec: 'Font Decrease (A−)', a11y_inc: 'Font Increase (A+)',
     theme_label: 'Appearance', theme_light: 'Light', theme_dark: 'Dark', theme_light_mode: 'Light Mode', theme_dark_mode: 'Dark Mode',
-    sw_mono: 'Monochrome', sw_inv: 'Invert Colors', sw_hc: 'High Contrast', sw_cur: 'Big Cursor', sw_lnk: 'Highlight Links', sw_hdg: 'Highlight Headings', sw_gd: 'Reading Guide', sw_lt: 'Reduce Animations (Lite Mode)',
-    a11y_speak: 'Read Aloud', a11y_reset: 'Reset All', a11y_nvda: 'Download Free Screen Reader (NVDA) ↗',
+    sw_mono: 'Monochrome', sw_inv: 'Invert Colors', sw_hc: 'High Contrast', sw_cur: 'Big Cursor', sw_lnk: 'Highlight Links', sw_hdg: 'Headings', sw_gd: 'Reading Guide', sw_lt: 'Lite Mode',
+    a11y_speak: 'Read Aloud', a11y_reset: 'Reset', a11y_nvda: 'NVDA Reader ↗',
   },
   bn: {
     gov_bar: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার', gov_bar_short: 'বাংলাদেশ সরকার', a11y_btn: 'অ্যাক্সেসিবিলিটি',
@@ -305,10 +305,10 @@ const DICT = {
     ft_updated: 'সাইটটি শেষ হালনাগাদ করা হয়েছে: বৃহস্পতিবার, ২৪ ডিসেম্বর ২০২৬',
     ft_plan: 'পরিকল্পনা ও বাস্তবায়নে: মন্ত্রিপরিষদ বিভাগ, এটুআই, বিসিসি, ডিওআইসিটি ও বেসিস',
     ft_support: 'কারিগরি সহায়তায়',
-    a11y_h: 'অ্যাক্সেসিবিলিটি টুলস', a11y_sub: 'দৃষ্টি ও কম গতির ইন্টারনেট নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার', a11y_dec: 'অক্ষর ছোট (A−)', a11y_inc: 'অক্ষর বড় (A+)',
+    a11y_h: 'অ্যাক্সেসিবিলিটি টুলস', a11y_sub: 'দৃষ্টি ও পঠন সহায়ক নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার', a11y_vision_lbl: 'দৃষ্টি ও পঠন সহায়তা', a11y_dec: 'অক্ষর ছোট (A−)', a11y_inc: 'অক্ষর বড় (A+)',
     theme_label: 'থিম মোড', theme_light: 'লাইট', theme_dark: 'ডার্ক', theme_light_mode: 'লাইট মোড', theme_dark_mode: 'ডার্ক মোড',
-    sw_mono: 'মনোক্রোম (সাদাকালো)', sw_inv: 'রঙ উল্টান', sw_hc: 'উচ্চ কনট্রাস্ট', sw_cur: 'বড় কার্সার', sw_lnk: 'লিংক হাইলাইট', sw_hdg: 'শিরোনাম হাইলাইট', sw_gd: 'রিডিং গাইড', sw_lt: 'অ্যানিমেশন কমান (লাইট মোড)',
-    a11y_speak: 'পাতাটি শুনুন', a11y_reset: 'রিসেট করুন', a11y_nvda: 'বিনামূল্যে স্ক্রিন রিডার ডাউনলোড (NVDA) ↗',
+    sw_mono: 'মনোক্রোম', sw_inv: 'রঙ উল্টান', sw_hc: 'উচ্চ কনট্রাস্ট', sw_cur: 'বড় কার্সার', sw_lnk: 'লিংক হাইলাইট', sw_hdg: 'শিরোনাম', sw_gd: 'রিডিং গাইড', sw_lt: 'লাইট মোড',
+    a11y_speak: 'পাতাটি শুনুন', a11y_reset: 'রিসেট', a11y_nvda: 'NVDA রিডার ↗',
   },
 };
 
@@ -1166,18 +1166,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aPop || aPop.hidden || !aFab) return;
     const vw = getVW(), vh = getVH();
     const isMob = vw <= 680;
-    const popW = isMob ? vw - 24 : Math.min(322, vw - 24);
-    const popH = aPop.offsetHeight || 310;
+    const popW = isMob ? vw - 24 : Math.min(376, vw - 24);
+    const popH = aPop.offsetHeight || 420;
     const left = isMob
       ? 12
       : fabSide === 'left'
-        ? Math.min(vw - popW - 12, EDGE_GAP + getFabSize() + 10)
-        : Math.max(12, vw - EDGE_GAP - getFabSize() - 10 - popW);
+        ? Math.min(vw - popW - 14, EDGE_GAP + getFabSize() + 12)
+        : Math.max(14, vw - EDGE_GAP - getFabSize() - 12 - popW);
     const top = isMob
-      ? Math.max(60, vh - popH - getFabSize() - 28)
-      : Math.max(76, Math.min(vh - popH - 14, fabTop - Math.round(popH / 2) + 26));
+      ? Math.max(60, vh - popH - getFabSize() - 24)
+      : Math.max(76, Math.min(vh - popH - 18, fabTop - Math.round(popH / 2) + 26));
     aPop.style.left = `${left}px`;
     aPop.style.top = `${top}px`;
+    aPop.style.right = 'auto';
+    aPop.style.bottom = 'auto';
     aPop.style.transformOrigin = isMob ? 'bottom center' : (fabSide === 'left' ? 'left center' : 'right center');
   }
 
