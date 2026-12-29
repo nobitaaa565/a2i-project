@@ -7,7 +7,7 @@
    ========================================================================== */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* Surface Hierarchy */
   --bg-paper: #F7F5EE;
   --bg-stone: #EFECE2;
@@ -842,6 +842,7 @@ aside [id] {
     opacity: 0;
     transform: translateY(-5px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -3554,6 +3555,7 @@ aside [id] {
     opacity: 0;
     transform: translateY(6px) scale(0.96);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -6399,12 +6401,12 @@ html[data-theme="dark"]:not(.high-contrast) .support-badge {
 }
 
 /* Twilight Adaptation for #bd-footer-svg Jatiya Smriti Soudho Skyline */
-html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents > g:first-child {
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents>g:first-child {
   fill: #162B20;
   opacity: 0.72;
 }
 
-html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents > g:last-child {
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents>g:last-child {
   stroke: #6E9482;
   opacity: 0.75;
 }
@@ -6430,7 +6432,7 @@ html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg [data-house] rect {
   opacity: 0.84;
 }
 
-html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-foreground > rect:first-child {
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-foreground>rect:first-child {
   fill: #0A2116;
 }
 

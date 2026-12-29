@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <script>
     try {
       var _s = localStorage.getItem('color-scheme');
       var _m = document.querySelector('meta[name="color-scheme"]');
-      if (_s === 'dark' || _s === 'light') {
-        if (_m) _m.content = _s;
-        document.documentElement.dataset.theme = _s;
-      } else {
-        document.documentElement.dataset.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-      }
+      var _t = (_s === 'dark') ? 'dark' : 'light';
+      if (_m) _m.content = _t;
+      document.documentElement.dataset.theme = _t;
+      var _l = localStorage.getItem('mopme_lang_v1');
+      if (_l === 'en' || _l === 'bn') document.documentElement.lang = _l;
     } catch (e) {}
   </script>
   <title>Ministry of Primary and Mass Education — Government of Bangladesh</title>

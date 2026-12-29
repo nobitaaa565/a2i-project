@@ -450,7 +450,7 @@ const N_DICT = {
   },
 };
 
-let lang = 'en';
+let lang = 'bn';
 try {
   const savedLang = localStorage.getItem('mopme_lang_v1');
   if (savedLang === 'bn' || savedLang === 'en') lang = savedLang;
@@ -979,9 +979,11 @@ function syncNoticesTooltipsAndAlts() {
   }
 }
 
-function setLanguage(next) {
+function setLanguage(next, persist = true) {
   lang = next;
-  try { localStorage.setItem('mopme_lang_v1', next); } catch {}
+  if (persist) {
+    try { localStorage.setItem('mopme_lang_v1', next); } catch {}
+  }
   document.documentElement.lang = next;
   const d = N_DICT[next];
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1002,25 +1004,23 @@ function setLanguage(next) {
 function initThemeController() {
   const SCHEME_KEY = 'color-scheme';
   const meta = document.querySelector('meta[name="color-scheme"]');
-  const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const getSystem = () => (darkMQ && darkMQ.matches ? 'dark' : 'light');
   const getStored = () => {
     try {
       const v = localStorage.getItem(SCHEME_KEY);
       return v === 'dark' || v === 'light' ? v : null;
     } catch { return null; }
   };
-  const getEffective = () => getStored() || getSystem();
+  const getEffective = () => getStored() || 'light';
 
-  function applyTheme(effective, stored) {
-    if (meta) meta.content = stored || 'light dark';
+  function applyTheme(effective) {
+    if (meta) meta.content = effective;
     document.documentElement.dataset.theme = effective;
     syncThemeUI();
   }
 
   function syncThemeUI() {
     const isDark = document.documentElement.dataset.theme === 'dark';
-    const d = N_DICT[lang] || N_DICT.en;
+    const d = N_DICT[lang] || N_DICT.bn;
     const toggleTip = isDark
       ? (lang === 'bn' ? 'লাইট মোডে পরিবর্তন করুন' : 'Switch to Light Mode')
       : (lang === 'bn' ? 'ডার্ক মোডে পরিবর্তন করুন' : 'Switch to Dark Mode');
@@ -1048,33 +1048,19 @@ function initThemeController() {
 
   function toggleTheme() {
     const target = getEffective() === 'dark' ? 'light' : 'dark';
-    const sys = getSystem();
-    try {
-      if (target === sys) localStorage.removeItem(SCHEME_KEY);
-      else localStorage.setItem(SCHEME_KEY, target);
-    } catch {}
-    applyTheme(target, target === sys ? null : target);
+    try { localStorage.setItem(SCHEME_KEY, target); } catch {}
+    applyTheme(target);
   }
 
   window.syncThemeUI = syncThemeUI;
-  applyTheme(getEffective(), getStored());
+  applyTheme(getEffective());
 
   ['mob-theme-switch', 'a11y-theme-switch', 'theme-toggle-btn'].forEach(id => {
     document.getElementById(id)?.addEventListener('click', toggleTheme);
   });
 
-  if (darkMQ && darkMQ.addEventListener) {
-    darkMQ.addEventListener('change', () => {
-      const stored = getStored();
-      if (!stored) applyTheme(getSystem(), null);
-    });
-  }
-
   window.addEventListener('storage', e => {
-    if (e.key === SCHEME_KEY) {
-      const stored = getStored();
-      applyTheme(stored || getSystem(), stored);
-    }
+    if (e.key === SCHEME_KEY) applyTheme(getEffective());
   });
 }
 
@@ -1543,5 +1529,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Initial language & render
-  setLanguage(lang);
+  setLanguage(lang, false);
 });
