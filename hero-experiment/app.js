@@ -48,6 +48,9 @@
       kpi2_lbl: 'শিক্ষক ও কর্মকর্তা',
       kpi3_num: '৬৪ জেলা',
       kpi3_lbl: 'সারাদেশে কার্যক্রম',
+      live_badge: 'সর্বশেষ আপডেট',
+      tt_live_pause: 'সর্বশেষ আপডেট থামান',
+      tt_live_play: 'সর্বশেষ আপডেট চালু করুন',
       quick_title: 'দ্রুত ডিজিটাল সেবা',
       quick_sub: 'আপনার ভূমিকা বেছে নিয়ে প্রয়োজনীয় সরকারি প্রাথমিক শিক্ষাসেবায় সরাসরি প্রবেশ করুন।',
       p_teachers: 'শিক্ষকবৃন্দ',
@@ -95,6 +98,7 @@
       num_102: '১০২',
       h_102: 'ফায়ার সার্ভিস',
       help_expand: 'অন্যান্য ২০টি জাতীয় হেল্পলাইন দেখুন (মোট ২৩টি)',
+      help_expand_mob: 'সব দেখুন (২৩)',
       portal_kicker: 'বাংলাদেশ জাতীয় তথ্য বাতায়ন',
       portal_go: 'যান',
       opt_mopme: 'প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়',
@@ -133,6 +137,88 @@
       print_btn: 'প্রিন্ট করুন',
       open_portal_btn: 'সংশ্লিষ্ট পোর্টাল খুলুন ↗',
       all_notices_title: 'সকল নোটিশ, পরিপত্র ও অফিস আদেশ',
+      alt_crest: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের জাতীয় প্রতীক',
+      alt_support: 'এটুআই, মন্ত্রিপরিষদ বিভাগ, তথ্য ও যোগাযোগ প্রযুক্তি বিভাগ এবং ইউএনডিপি কারিগরি সহায়তা',
+      tt_home: 'হোমপেজের শীর্ষে ফিরে যান',
+      tt_nav_about: 'মন্ত্রণালয় পরিচিতি মেনু খুলুন',
+      tt_nav_officers: 'কর্মকর্তাবৃন্দ মেনু খুলুন',
+      tt_nav_services: 'ডিজিটাল সেবাসমূহ মেনু খুলুন',
+      tt_nav_depts: 'অধীনস্থ দপ্তর মেনু খুলুন',
+      tt_nav_projects: 'উদ্ভাবন, বাজেট ও প্রকল্পসমূহ দেখুন',
+      tt_nav_notices: 'সর্বশেষ নোটিশ বোর্ডে যান',
+      tt_dd_dpe: 'প্রাথমিক শিক্ষা অধিদপ্তর (DPE) ওয়েবসাইট নতুন ট্যাবে খুলুন',
+      tt_dd_bnfe: 'উপানুষ্ঠানিক শিক্ষা ব্যুরো (BNFE) ওয়েবসাইট নতুন ট্যাবে খুলুন',
+      tt_dd_nape: 'জাতীয় প্রাথমিক শিক্ষা একাডেমি (NAPE) ওয়েবসাইট নতুন ট্যাবে খুলুন',
+      tt_dd_skt: 'শিশু কল্যাণ ট্রাস্ট (SKT) ওয়েবসাইট নতুন ট্যাবে খুলুন',
+      tt_a11y_open: 'অ্যাক্সেসিবিলিটি টুলস খুলুন',
+      tt_a11y_close: 'অ্যাক্সেসিবিলিটি প্যানেল বন্ধ করুন',
+      tt_lang_toggle: 'ইংরেজি ভাষায় পরিবর্তন করুন',
+      tt_mob_menu: 'মোবাইল নেভিগেশন মেনু খুলুন',
+      tt_mob_close: 'নেভিগেশন মেনু বন্ধ করুন',
+      tt_cta_primary: 'দ্রুত ডিজিটাল সেবা দেখুন',
+      tt_cta_secondary: 'সর্বশেষ প্রজ্ঞাপন ও নোটিশ বোর্ড দেখুন',
+      tt_kpi1: 'দেশব্যাপী ৬৫,৫৬৬+ সরকারি প্রাথমিক বিদ্যালয়',
+      tt_kpi2: '৩,৮৪,০০০+ কর্মরত শিক্ষক ও কর্মকর্তা',
+      tt_kpi3: 'বাংলাদেশের ৬৪ জেলায় প্রাথমিক শিক্ষা কার্যক্রম',
+      tt_tab_recent: 'আপনার সম্প্রতি দেখা সেবাসমূহ দেখুন',
+      tt_tab_teachers: 'শিক্ষকবৃন্দের জন্য ডিজিটাল সেবাসমূহ দেখুন',
+      tt_tab_students: 'অভিভাবক ও শিক্ষার্থীদের সেবাসমূহ দেখুন',
+      tt_tab_officers: 'কর্মকর্তা ও নাগরিকদের সেবাসমূহ দেখুন',
+      tt_clear_recent: 'সম্প্রতি দেখা সেবার তালিকা মুছে ফেলুন',
+      tt_ntab_notices: 'সাধারণ নোটিশ দেখুন',
+      tt_ntab_circulars: 'সরকারি পরিপত্রসমূহ দেখুন',
+      tt_ntab_orders: 'অফিস আদেশসমূহ দেখুন',
+      tt_ntab_news: 'মন্ত্রণালয়ের সর্বশেষ খবর দেখুন',
+      tt_not_filter: 'শিরোনাম বা বিভাগ লিখে নোটিশ ফিল্টার করুন',
+      tt_not_all: 'সকল নোটিশ, পরিপত্র ও অফিস আদেশের পূর্ণাঙ্গ তালিকা দেখুন',
+      tt_lead_all: 'মন্ত্রণালয়ের সকল কর্মকর্তার তালিকা দেখুন',
+      tt_lead_prev: 'পূর্ববর্তী নেতৃত্ব দেখুন',
+      tt_lead_next: 'পরবর্তী নেতৃত্ব দেখুন',
+      tt_lead_pause: 'নেতৃত্ব স্লাইডশো থামান',
+      tt_lead_play: 'নেতৃত্ব স্লাইডশো চালু করুন',
+      tt_f_all: 'সকল ১৩টি বিভাগ দেখুন',
+      tt_f_orders: 'আদেশ, আইন ও ই-সেবা বিভাগসমূহ দেখুন',
+      tt_f_account: 'সিটিজেন চার্টার, শুদ্ধাচার, জিআরএস ও তথ্য অধিকার বিভাগসমূহ দেখুন',
+      tt_f_innov: 'উদ্ভাবন, বাজেট, এসডিজি ও অন্যান্য বিভাগসমূহ দেখুন',
+      tt_dir_expand: 'মন্ত্রণালয়ের সকল ১৩টি বিভাগ বিস্তারিত দেখুন',
+      tt_dir_collapse: 'বিভাগের সংক্ষিপ্ত তালিকা দেখুন',
+      tt_gal_prev: 'পূর্ববর্তী ছবি দেখুন',
+      tt_gal_next: 'পরবর্তী ছবি দেখুন',
+      tt_gal_pause: 'স্লাইডশো থামান',
+      tt_gal_play: 'স্লাইডশো চালু করুন',
+      tt_call_333: 'কল করুন ৩৩৩ — সরকারি তথ্য ও সেবা',
+      tt_call_999: 'কল করুন ৯৯৯ — জাতীয় জরুরি সেবা',
+      tt_call_102: 'কল করুন ১০২ — ফায়ার সার্ভিস ও সিভিল ডিফেন্স',
+      tt_help_expand: 'অন্যান্য ২০টি জাতীয় হেল্পলাইন দেখতে ক্লিক করুন',
+      tt_portal_type: 'দপ্তরের ধরন নির্বাচন করুন',
+      tt_portal_office: 'সংশ্লিষ্ট সরকারি ওয়েবসাইট নির্বাচন করুন',
+      tt_portal_go: 'নির্বাচিত সরকারি পোর্টাল নতুন ট্যাবে খুলুন',
+      tt_ft_terms: 'ওয়েবসাইট ব্যবহারের শর্তাবলি পড়ুন',
+      tt_ft_contact: 'যোগাযোগ ও জরুরি হেল্পলাইন দেখুন',
+      tt_ft_glance: 'একনজরে মন্ত্রণালয়ের সেবাসমূহ দেখুন',
+      tt_ft_privacy: 'গোপনীয়তা নীতিমালা পড়ুন',
+      tt_close_dialog: 'বিস্তারিত উইন্ডো বন্ধ করুন',
+      tt_print: 'এই নোটিশটি প্রিন্ট করুন',
+      tt_font_dec: 'অক্ষরের আকার ছোট করুন',
+      tt_font_reset: 'অক্ষরের স্বাভাবিক আকার ফিরিয়ে আনুন',
+      tt_font_inc: 'অক্ষরের আকার বড় করুন',
+      tt_sw_mono: 'পাতাটি সাদাকালো মোডে দেখুন',
+      tt_sw_inv: 'পাতার রঙ উল্টে দেখুন',
+      tt_sw_hc: 'পাতার কনট্রাস্ট বাড়ান',
+      tt_sw_cur: 'মাউস কার্সারের আকার বড় করুন',
+      tt_sw_lnk: 'পাতার সকল লিংক ও বাটন চিহ্নিত করুন',
+      tt_sw_hdg: 'পাতার সকল শিরোনাম হাইলাইট করুন',
+      tt_sw_gd: 'পড়ার সুবিধার্থে অনুভূমিক গাইড রেখা চালু করুন',
+      tt_sw_lt: 'সকল অ্যানিমেশন বন্ধ করে হালকা মোড চালু করুন',
+      tt_a11y_speak: 'পাতার মূল পরিচিতি উচ্চস্বরে শুনুন',
+      tt_a11y_stop: 'উচ্চস্বরে পাঠ বন্ধ করুন',
+      tt_a11y_reset: 'সকল অ্যাক্সেসিবিলিটি সেটিংস স্বাভাবিক অবস্থায় ফিরিয়ে আনুন',
+      tt_a11y_nvda: 'NVDA বিনামূল্যের স্ক্রিন রিডার সফটওয়্যার ডাউনলোড পেজ নতুন ট্যাবে খুলুন',
+      theme_lbl: 'থিম মোড',
+      theme_light: 'লাইট',
+      theme_dark: 'ডার্ক',
+      tt_theme_light: 'লাইট মোড চালু করুন',
+      tt_theme_dark: 'ডার্ক মোড চালু করুন',
     },
     en: {
       title: 'Ministry of Primary and Mass Education — Government of Bangladesh',
@@ -179,6 +265,9 @@
       kpi2_lbl: 'Teachers & Officers',
       kpi3_num: '64 Districts',
       kpi3_lbl: 'Coverage Nationwide',
+      live_badge: 'Live Updates',
+      tt_live_pause: 'Pause live updates',
+      tt_live_play: 'Play live updates',
       quick_title: 'Quick Access Services',
       quick_sub: 'Choose your role to jump directly into essential public primary education services.',
       p_teachers: 'Teachers',
@@ -226,6 +315,7 @@
       num_102: '102',
       h_102: 'Fire Service',
       help_expand: 'View 20 additional national helplines (23 total)',
+      help_expand_mob: 'Show all (23)',
       portal_kicker: 'Bangladesh National Portal',
       portal_go: 'Show',
       opt_mopme: 'Primary & Mass Education',
@@ -264,6 +354,88 @@
       print_btn: 'Print',
       open_portal_btn: 'Open Official Service ↗',
       all_notices_title: 'All Notices, Circulars & Office Orders',
+      alt_crest: 'National Emblem of the Government of Bangladesh',
+      alt_support: 'Technical support by a2i, Cabinet Division, ICT Division, and UNDP',
+      tt_home: 'Return to the top of the homepage',
+      tt_nav_about: 'Open About Ministry menu',
+      tt_nav_officers: 'Open Officers & Leadership menu',
+      tt_nav_services: 'Open Digital Services menu',
+      tt_nav_depts: 'Open Subordinate Departments menu',
+      tt_nav_projects: 'View Innovation, Budget & Projects directory',
+      tt_nav_notices: 'Jump to the latest Notice Board',
+      tt_dd_dpe: 'Open Directorate of Primary Education (DPE) website in a new tab',
+      tt_dd_bnfe: 'Open Bureau of Non-Formal Education (BNFE) website in a new tab',
+      tt_dd_nape: 'Open National Academy for Primary Education (NAPE) website in a new tab',
+      tt_dd_skt: 'Open Shishu Kollyan Trust (SKT) website in a new tab',
+      tt_a11y_open: 'Open Accessibility Tools panel',
+      tt_a11y_close: 'Close Accessibility Tools panel',
+      tt_lang_toggle: 'Switch language to Bengali (বাংলা)',
+      tt_mob_menu: 'Toggle mobile navigation menu',
+      tt_mob_close: 'Close navigation menu',
+      tt_cta_primary: 'Explore Quick Access Digital Services',
+      tt_cta_secondary: 'View latest official notices and circulars',
+      tt_kpi1: '65,566+ Government Primary Schools nationwide',
+      tt_kpi2: '384,000+ Primary Teachers and Education Officers',
+      tt_kpi3: 'Primary education coverage across all 64 districts of Bangladesh',
+      tt_tab_recent: 'View services you recently visited',
+      tt_tab_teachers: 'View digital services for Teachers',
+      tt_tab_students: 'View digital services for Parents & Students',
+      tt_tab_officers: 'View digital services for Officers & Citizens',
+      tt_clear_recent: 'Clear your recently visited services list',
+      tt_ntab_notices: 'View general notices',
+      tt_ntab_circulars: 'View official circulars',
+      tt_ntab_orders: 'View office orders',
+      tt_ntab_news: 'View latest ministry news',
+      tt_not_filter: 'Type a keyword to filter this notice list',
+      tt_not_all: 'Browse the complete list of notices, circulars, and office orders',
+      tt_lead_all: 'View the full Ministry officers directory',
+      tt_lead_prev: 'Show previous leader',
+      tt_lead_next: 'Show next leader',
+      tt_lead_pause: 'Pause leadership slideshow',
+      tt_lead_play: 'Play leadership slideshow',
+      tt_f_all: 'Show all 13 portal directory categories',
+      tt_f_orders: 'Filter by Orders, Laws & e-Services',
+      tt_f_account: 'Filter by Citizen Charter, GPMS, NIS, GRS & RTI',
+      tt_f_innov: 'Filter by Innovation, Budget, SDG & Other categories',
+      tt_dir_expand: 'Expand to view all 13 ministry categories',
+      tt_dir_collapse: 'Collapse to show top 6 ministry categories',
+      tt_gal_prev: 'Show previous gallery photo',
+      tt_gal_next: 'Show next gallery photo',
+      tt_gal_pause: 'Pause photo slideshow',
+      tt_gal_play: 'Play photo slideshow',
+      tt_call_333: 'Call 333 — National Government Information & Services',
+      tt_call_999: 'Call 999 — National Emergency Service',
+      tt_call_102: 'Call 102 — Fire Service & Civil Defence',
+      tt_help_expand: 'Click to view 20 additional national helplines',
+      tt_portal_type: 'Select Bangladesh government office category',
+      tt_portal_office: 'Select a government office portal',
+      tt_portal_go: 'Open the selected government portal in a new tab',
+      tt_ft_terms: 'Read website Terms of Use',
+      tt_ft_contact: 'Jump to Emergency Contacts & Helplines',
+      tt_ft_glance: 'View Ministry Services & Disclosures at a Glance',
+      tt_ft_privacy: 'Read website Privacy Policy',
+      tt_close_dialog: 'Close detail dialog',
+      tt_print: 'Print this notice',
+      tt_font_dec: 'Decrease page text size',
+      tt_font_reset: 'Reset page text size to default',
+      tt_font_inc: 'Increase page text size',
+      tt_sw_mono: 'Display page in monochrome grayscale',
+      tt_sw_inv: 'Invert page colors',
+      tt_sw_hc: 'Enable high contrast display',
+      tt_sw_cur: 'Enable large high-visibility cursor',
+      tt_sw_lnk: 'Highlight all clickable links and buttons',
+      tt_sw_hdg: 'Highlight all section headings',
+      tt_sw_gd: 'Show a horizontal reading guide bar',
+      tt_sw_lt: 'Reduce all animations (Lite Mode)',
+      tt_a11y_speak: 'Read page overview aloud',
+      tt_a11y_stop: 'Stop reading aloud',
+      tt_a11y_reset: 'Reset all accessibility settings to default',
+      tt_a11y_nvda: 'Open NVDA free screen reader download page in a new tab',
+      theme_lbl: 'Theme Mode',
+      theme_light: 'Light',
+      theme_dark: 'Dark',
+      tt_theme_light: 'Switch to Light Mode',
+      tt_theme_dark: 'Switch to Dark Mode',
     },
   };
 
@@ -533,6 +705,16 @@
       bio: {
         bn: 'মন্ত্রণালয়ের প্রশাসনিক কার্যক্রম, পিইডিপি-৪ বাস্তবায়ন এবং মাঠ পর্যায়ের প্রাথমিক শিক্ষা ব্যবস্থাপনা তদারকি করছেন।',
         en: 'Oversees ministry administration, PEDP-4 implementation, and field-level primary education governance nationwide.',
+      },
+    },
+    {
+      img: 'assets/director-general.jpg',
+      name: { bn: 'মোঃ আনোয়ারুল ইসলাম', en: 'Md Anowarul Islam' },
+      role: { bn: 'মহাপরিচালক', en: 'Director General' },
+      org: { bn: 'প্রাথমিক শিক্ষা অধিদপ্তর', en: 'Directorate of Primary Education' },
+      bio: {
+        bn: 'প্রাথমিক শিক্ষা অধিদপ্তরের মহাপরিচালক হিসেবে সারাদেশে সরকারি প্রাথমিক বিদ্যালয় পরিচালনা, শিক্ষক ব্যবস্থাপনা ও প্রাথমিক শিক্ষার গুণগত মানোন্নয়নে নেতৃত্ব দিচ্ছেন।',
+        en: 'Leads the Directorate of Primary Education in managing government primary schools, teacher administration, and quality primary education delivery nationwide.',
       },
     },
   ];
@@ -830,6 +1012,11 @@
   let dirExpanded = false;
   let slideIdx = 0;
   let galPaused = false;
+  let livePaused = false;
+  let leadSlideIdx = 0;
+  let leadPaused = false;
+  let leadInView = false;
+  let leadTimer = null;
   let galTimer = null;
   let galInView = false;
   let fontScale = 100;
@@ -1004,7 +1191,7 @@
       grid.innerHTML = items
         .map(
           (item, i) => `
-      <button type="button" class="service-tile" style="--stagger:${i}" data-service-id="${item.id}">
+      <button type="button" class="service-tile" style="--stagger:${i}" data-service-id="${item.id}" title="${item.title[lang]} — ${item.desc[lang]}" aria-label="${item.title[lang]} — ${item.desc[lang]}">
         <div class="service-tile-top">
           <div class="service-emblem" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">${item.svg}</svg>
@@ -1046,15 +1233,7 @@
           if (target) target.scrollIntoView({ behavior: 'smooth' });
           showToast(svc.title[lang]);
         } else {
-          openDetailDialog({
-            eyebrow: DICT[lang].quick_title,
-            title: svc.title[lang],
-            bodyHtml: `<p>${svc.desc[lang]}</p><p class="mono" style="font-size:0.86rem;color:var(--ink-muted)">${svc.url}</p>`,
-            footHtml: `
-              <form method="dialog"><button type="submit" class="exp-btn exp-btn-secondary">${DICT[lang].close_btn}</button></form>
-              <a href="${svc.url}" target="_blank" rel="noopener noreferrer" class="exp-btn exp-btn-primary">${DICT[lang].open_portal_btn}</a>
-            `,
-          });
+          window.open(svc.url, '_blank', 'noopener,noreferrer');
         }
       });
     });
@@ -1068,12 +1247,12 @@
     const q = noticeQuery.trim().toLowerCase();
     const filtered = q
       ? raw.filter(
-          (n) =>
-            n.title.bn.toLowerCase().includes(q) ||
-            n.title.en.toLowerCase().includes(q) ||
-            n.cat.bn.toLowerCase().includes(q) ||
-            n.cat.en.toLowerCase().includes(q)
-        )
+        (n) =>
+          n.title.bn.toLowerCase().includes(q) ||
+          n.title.en.toLowerCase().includes(q) ||
+          n.cat.bn.toLowerCase().includes(q) ||
+          n.cat.en.toLowerCase().includes(q)
+      )
       : raw;
 
     if (!filtered.length) {
@@ -1085,7 +1264,7 @@
       .map(
         (item) => `
       <li class="notice-row">
-        <button type="button" class="notice-row-btn" data-notice-id="${item.id}">
+        <button type="button" class="notice-row-btn" data-notice-id="${item.id}" title="${item.cat[lang]} (${item.date[lang]}) — ${item.title[lang]}">
           <span class="notice-date">${item.date[lang]}</span>
           <span class="notice-main">
             <span class="notice-badges">
@@ -1121,8 +1300,8 @@
         <p>${item.summary[lang]}</p>
       `,
       footHtml: `
-        <button type="button" class="exp-btn exp-btn-secondary" id="printNoticeBtn">${DICT[lang].print_btn}</button>
-        <form method="dialog"><button type="submit" class="exp-btn exp-btn-primary">${DICT[lang].close_btn}</button></form>
+        <button type="button" class="exp-btn exp-btn-secondary" id="printNoticeBtn" title="${DICT[lang].tt_print}">${DICT[lang].print_btn}</button>
+        <form method="dialog"><button type="submit" class="exp-btn exp-btn-primary" title="${DICT[lang].tt_close_dialog}">${DICT[lang].close_btn}</button></form>
       `,
     });
     document.getElementById('printNoticeBtn')?.addEventListener('click', () => window.print());
@@ -1133,44 +1312,184 @@
     if (!grid) return;
 
     grid.innerHTML = LEADERSHIP.map(
-      (person, idx) => `
+      (person, idx) => {
+        const orgLabel = person.org ? person.org[lang] : DICT[lang].brand_title;
+        return `
       <article class="leader-card">
         <div class="leader-portrait-ring">
-          <img src="${person.img}" alt="${person.name[lang]}" width="122" height="122" loading="lazy">
+          <img src="${person.img}" alt="${person.name[lang]}, ${person.role[lang]}, ${orgLabel}" title="${person.name[lang]} — ${person.role[lang]}" width="118" height="118" loading="lazy">
         </div>
         <span class="leader-role-pill">${person.role[lang]}</span>
         <h3 class="leader-name">${person.name[lang]}</h3>
-        <p class="leader-ministry">${DICT[lang].brand_title}</p>
+        <p class="leader-ministry">${orgLabel}</p>
         <p class="leader-bio-snippet">${person.bio[lang]}</p>
-        <button type="button" class="exp-btn exp-btn-secondary leader-detail-btn" data-leader-idx="${idx}">${DICT[lang].details_btn}</button>
+        <button type="button" class="exp-btn exp-btn-secondary leader-detail-btn" data-leader-idx="${idx}" title="${person.name[lang]} (${person.role[lang]}) — ${DICT[lang].details_btn}" aria-label="${person.name[lang]} — ${DICT[lang].details_btn}">${DICT[lang].details_btn}</button>
       </article>
-    `
+    `;
+      }
     ).join('');
 
     grid.querySelectorAll('.leader-detail-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const p = LEADERSHIP[Number(btn.dataset.leaderIdx)];
         if (!p) return;
+        const orgLabel = p.org ? p.org[lang] : DICT[lang].brand_title;
         openDetailDialog({
           eyebrow: p.role[lang],
           title: p.name[lang],
           bodyHtml: `
             <div class="dialog-bio-hero">
-              <img src="${p.img}" alt="${p.name[lang]}" width="84" height="84">
+              <img src="${p.img}" alt="${p.name[lang]}, ${p.role[lang]}, ${orgLabel}" title="${p.name[lang]} — ${p.role[lang]}" width="84" height="84">
               <div>
                 <strong>${p.role[lang]}</strong>
-                <div style="font-size:0.9rem;color:var(--ink-muted)">${DICT[lang].brand_title}</div>
+                <div style="font-size:0.9rem;color:var(--ink-muted)">${orgLabel}</div>
               </div>
             </div>
             <p>${p.bio[lang]}</p>
           `,
-          footHtml: `<form method="dialog"><button type="submit" class="exp-btn exp-btn-primary">${DICT[lang].close_btn}</button></form>`,
+          footHtml: `<form method="dialog"><button type="submit" class="exp-btn exp-btn-primary" title="${DICT[lang].tt_close_dialog}">${DICT[lang].close_btn}</button></form>`,
         });
       });
     });
 
     bindDynamicReveals(grid, '.leader-card', { stepMs: 90, variant: 'scale' });
+    renderLeadMobDots();
+    syncLeadPlayPauseLabels();
   }
+
+  /* ========================================================================
+     MOBILE-ONLY MINISTRY LEADERSHIP SLIDESHOW (Auto + Swipe Left/Right)
+     ======================================================================== */
+  const leadMobMq = window.matchMedia('(max-width: 680px)');
+  const leadGridEl = document.getElementById('leadershipGrid');
+  const leadDotsEl = document.getElementById('leadMobDots');
+  const leadPlayPauseBtn = document.getElementById('leadPlayPauseBtn');
+
+  function renderLeadMobDots() {
+    if (!leadDotsEl) return;
+    leadDotsEl.innerHTML = LEADERSHIP.map(
+      (p, i) => `
+      <button type="button" role="tab" class="lead-mob-dot ${i === leadSlideIdx ? 'is-active' : ''}" data-lead-dot="${i}" aria-selected="${i === leadSlideIdx ? 'true' : 'false'}" aria-label="${p.name[lang]} — ${p.role[lang]}" title="${p.name[lang]} — ${p.role[lang]}"></button>
+    `
+    ).join('');
+
+    leadDotsEl.querySelectorAll('.lead-mob-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToLeadSlide(Number(dot.dataset.leadDot), { smooth: true });
+        restartLeadTimer();
+      });
+    });
+  }
+
+  function syncLeadDots() {
+    if (!leadDotsEl) return;
+    leadDotsEl.querySelectorAll('.lead-mob-dot').forEach((dot, i) => {
+      const active = i === leadSlideIdx;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function syncLeadPlayPauseLabels() {
+    if (!leadPlayPauseBtn) return;
+    const lbl = leadPaused ? DICT[lang].tt_lead_play : DICT[lang].tt_lead_pause;
+    leadPlayPauseBtn.setAttribute('aria-label', lbl);
+    leadPlayPauseBtn.setAttribute('title', lbl);
+  }
+
+  function goToLeadSlide(idx, { smooth = true } = {}) {
+    if (!leadGridEl || !LEADERSHIP.length) return;
+    leadSlideIdx = (idx + LEADERSHIP.length) % LEADERSHIP.length;
+    const cards = leadGridEl.querySelectorAll('.leader-card');
+    const targetCard = cards[leadSlideIdx];
+    if (targetCard && leadMobMq.matches) {
+      const left = targetCard.offsetLeft - leadGridEl.offsetLeft;
+      leadGridEl.scrollTo({ left, behavior: smooth ? 'smooth' : 'instant' });
+    }
+    syncLeadDots();
+  }
+
+  function restartLeadTimer() {
+    clearInterval(leadTimer);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-litemode');
+    if (!leadMobMq.matches || leadPaused || !leadInView || reduced) return;
+    leadTimer = setInterval(() => {
+      goToLeadSlide(leadSlideIdx + 1, { smooth: true });
+    }, 4500);
+  }
+
+  if (leadGridEl) {
+    let leadScrollRaf = 0;
+    leadGridEl.addEventListener(
+      'scroll',
+      () => {
+        if (!leadMobMq.matches) return;
+        cancelAnimationFrame(leadScrollRaf);
+        leadScrollRaf = requestAnimationFrame(() => {
+          const cards = [...leadGridEl.querySelectorAll('.leader-card')];
+          if (!cards.length) return;
+          const center = leadGridEl.scrollLeft + leadGridEl.clientWidth / 2;
+          let bestIdx = leadSlideIdx;
+          let bestDist = Infinity;
+          cards.forEach((c, i) => {
+            const cCenter = c.offsetLeft - leadGridEl.offsetLeft + c.offsetWidth / 2;
+            const d = Math.abs(cCenter - center);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = i;
+            }
+          });
+          if (bestIdx !== leadSlideIdx) {
+            leadSlideIdx = bestIdx;
+            syncLeadDots();
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    leadGridEl.addEventListener('pointerdown', () => clearInterval(leadTimer), { passive: true });
+    leadGridEl.addEventListener('pointerup', () => restartLeadTimer(), { passive: true });
+    leadGridEl.addEventListener('touchend', () => restartLeadTimer(), { passive: true });
+  }
+
+  document.getElementById('leadPrevBtn')?.addEventListener('click', () => {
+    goToLeadSlide(leadSlideIdx - 1, { smooth: true });
+    restartLeadTimer();
+  });
+
+  document.getElementById('leadNextBtn')?.addEventListener('click', () => {
+    goToLeadSlide(leadSlideIdx + 1, { smooth: true });
+    restartLeadTimer();
+  });
+
+  leadPlayPauseBtn?.addEventListener('click', () => {
+    leadPaused = !leadPaused;
+    leadPlayPauseBtn.querySelector('.icon-pause').hidden = leadPaused;
+    leadPlayPauseBtn.querySelector('.icon-play').hidden = !leadPaused;
+    syncLeadPlayPauseLabels();
+    restartLeadTimer();
+  });
+
+  const leadSectionEl = document.getElementById('leadership');
+  if (leadSectionEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => {
+        leadInView = entries[0].isIntersecting;
+        restartLeadTimer();
+      },
+      { threshold: 0.2 }
+    ).observe(leadSectionEl);
+  }
+
+  leadMobMq.addEventListener?.('change', () => {
+    if (!leadMobMq.matches) {
+      clearInterval(leadTimer);
+      if (leadGridEl) leadGridEl.scrollLeft = 0;
+    } else {
+      restartLeadTimer();
+    }
+  });
 
   function renderDirectory() {
     const grid = document.getElementById('directoryGrid');
@@ -1197,7 +1516,7 @@
             .map(
               (lnk) => `
             <li>
-              <button type="button" class="dir-sublink" data-cat="${cat.title[lang]}" data-sub="${lnk[lang]}">
+              <button type="button" class="dir-sublink" data-cat="${cat.title[lang]}" data-sub="${lnk[lang]}" title="${cat.title[lang]} — ${lnk[lang]}">
                 <span>${lnk[lang]}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
               </button>
@@ -1213,33 +1532,23 @@
 
     grid.querySelectorAll('.dir-sublink').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openDetailDialog({
-          eyebrow: btn.dataset.cat,
-          title: btn.dataset.sub,
-          bodyHtml: `<p>${
-            lang === 'bn'
-              ? `প্রাথমিক ও গণশিক্ষা মন্ত্রণালয়ের "${btn.dataset.cat}" বিভাগের আওতাধীন "${btn.dataset.sub}" সম্পর্কিত হালনাগাদ সরকারি নথিপত্র ও তথ্যসমূহ জাতীয় তথ্য বাতায়নে সংরক্ষিত রয়েছে।`
-              : `Official ministry documents and public records for "${btn.dataset.sub}" under "${btn.dataset.cat}" are published through the Bangladesh National Portal.`
-          }</p>`,
-          footHtml: `
-            <form method="dialog"><button type="submit" class="exp-btn exp-btn-secondary">${DICT[lang].close_btn}</button></form>
-            <a href="https://mopme.gov.bd/" target="_blank" rel="noopener noreferrer" class="exp-btn exp-btn-primary">${DICT[lang].open_portal_btn}</a>
-          `,
-        });
+        window.open('https://mopme.gov.bd/', '_blank', 'noopener,noreferrer');
       });
     });
 
     if (expandWrap && expandBtn) {
       expandWrap.hidden = dirFilter !== 'all';
       expandBtn.textContent = dirExpanded ? DICT[lang].dir_show_less : DICT[lang].dir_show_all;
+      expandBtn.title = dirExpanded ? DICT[lang].tt_dir_collapse : DICT[lang].tt_dir_expand;
       expandBtn.setAttribute('aria-expanded', String(dirExpanded));
     }
 
     bindDynamicReveals(grid, '.dir-entry', { stepMs: 55, variant: 'up' });
   }
 
-  function renderGallery() {
+  function renderGallery({ animate = false, dir = 1 } = {}) {
     const slide = GALLERY_SLIDES[slideIdx];
+    const viewport = document.getElementById('galViewport');
     const img = document.getElementById('galImg');
     const tag = document.getElementById('galTag');
     const date = document.getElementById('galDate');
@@ -1249,43 +1558,189 @@
     const thumbs = document.getElementById('galThumbs');
     if (!slide || !img) return;
 
+    if (animate && viewport) {
+      viewport.style.setProperty('--gal-dir', String(dir));
+      viewport.classList.remove('is-sliding');
+      void viewport.offsetWidth;
+      viewport.classList.add('is-sliding');
+    }
+
     img.src = slide.src;
-    img.alt = slide.title[lang];
+    img.alt = `${slide.title[lang]} (${slide.date[lang]})`;
+    img.title = `${slide.title[lang]} — ${slide.tag[lang]} (${slide.date[lang]})`;
     tag.textContent = slide.tag[lang];
     date.textContent = slide.date[lang];
     title.textContent = slide.title[lang];
     desc.textContent = slide.desc[lang];
     counter.textContent = `${fmtNum(slideIdx + 1)} / ${fmtNum(GALLERY_SLIDES.length)}`;
+    syncGalPlayPauseLabels();
 
     if (thumbs) {
       thumbs.innerHTML = GALLERY_SLIDES.map(
-        (s, i) => `
-        <button type="button" class="gal-thumb ${i === slideIdx ? 'is-active' : ''}" data-slide="${i}" aria-label="${s.title[lang]}" aria-current="${i === slideIdx ? 'true' : 'false'}">
-          <img src="${s.src}" alt="" width="240" height="140" loading="lazy">
+        (s, i) => {
+          const thumbAlt = lang === 'bn' ? `ছবি ${fmtNum(i + 1)}: ${s.title.bn}` : `Photo ${i + 1}: ${s.title.en}`;
+          return `
+        <button type="button" class="gal-thumb ${i === slideIdx ? 'is-active' : ''}" data-slide="${i}" aria-label="${thumbAlt}" title="${thumbAlt}" aria-current="${i === slideIdx ? 'true' : 'false'}">
+          <img src="${s.src}" alt="${thumbAlt}" title="${thumbAlt}" width="240" height="140" loading="lazy">
         </button>
-      `
+      `;
+        }
       ).join('');
 
       thumbs.querySelectorAll('.gal-thumb').forEach((btn) => {
         btn.addEventListener('click', () => {
-          slideIdx = Number(btn.dataset.slide);
-          renderGallery();
+          const next = Number(btn.dataset.slide);
+          const d = next >= slideIdx ? 1 : -1;
+          slideIdx = next;
+          renderGallery({ animate: true, dir: d });
           restartGalTimer();
         });
       });
 
       bindDynamicReveals(thumbs, '.gal-thumb', { stepMs: 50, variant: 'scale' });
     }
+
+    renderGalMobDeck();
   }
 
-  function restartGalTimer() {
-    clearInterval(galTimer);
+  let galMobRenderedLang = null;
+  const GAL_DURATION_MS = 5500;
+  let galRemainingMs = GAL_DURATION_MS;
+  let galTickStart = 0;
+  let galTouching = false;
+
+  function triggerFillAnimation(el) {
+    if (!el) return;
+    el.classList.remove('is-running');
+    void el.offsetWidth;
+    el.classList.add('is-running');
+  }
+
+  function syncGalMobActive({ restartProgress = false } = {}) {
+    const track = document.getElementById('galMobTrack');
+    const segs = document.getElementById('galMobSegs');
+    const mobCounter = document.getElementById('galMobCounter');
+    if (track) {
+      track.querySelectorAll('.gal-mob-card').forEach((card, i) => {
+        card.classList.toggle('is-active', i === slideIdx);
+      });
+    }
+    if (segs) {
+      segs.querySelectorAll('.gal-mob-seg').forEach((btn, i) => {
+        const isActive = i === slideIdx;
+        btn.classList.toggle('is-active', isActive);
+        btn.classList.toggle('is-done', i < slideIdx);
+        btn.setAttribute('aria-selected', String(isActive));
+        const fill = btn.querySelector('.gal-mob-seg-fill');
+        if (fill) {
+          if (isActive && restartProgress) {
+            triggerFillAnimation(fill);
+          } else if (!isActive) {
+            fill.classList.remove('is-running');
+          }
+        }
+      });
+    }
+    if (mobCounter) {
+      mobCounter.textContent = `${fmtNum(slideIdx + 1)} / ${fmtNum(GALLERY_SLIDES.length)}`;
+    }
+  }
+
+  function scrollGalMobTo(idx, smooth = true) {
+    const track = document.getElementById('galMobTrack');
+    const card = track?.children[idx];
+    if (!track || !card) return;
+    const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: smooth ? 'smooth' : 'auto',
+    });
+  }
+
+  function renderGalMobDeck() {
+    const track = document.getElementById('galMobTrack');
+    const segs = document.getElementById('galMobSegs');
+    if (!track || !segs) return;
+
+    if (galMobRenderedLang !== lang || !track.children.length) {
+      galMobRenderedLang = lang;
+      track.innerHTML = GALLERY_SLIDES.map((s, i) => {
+        const altTxt = `${s.title[lang]} (${s.date[lang]})`;
+        return `
+        <article class="gal-mob-card ${i === slideIdx ? 'is-active' : ''}" data-mob-slide="${i}">
+          <div class="gal-mob-media">
+            <img src="${s.src}" alt="${altTxt}" title="${altTxt}" width="640" height="360" loading="lazy">
+            <span class="gal-mob-tag">${s.tag[lang]}</span>
+          </div>
+          <div class="gal-mob-body">
+            <h3 class="gal-mob-title">${s.title[lang]}</h3>
+            <span class="gal-mob-date">${s.date[lang]}</span>
+          </div>
+        </article>`;
+      }).join('');
+
+      segs.innerHTML = GALLERY_SLIDES.map((s, i) => {
+        const lbl = lang === 'bn' ? `ছবি ${fmtNum(i + 1)}: ${s.title.bn}` : `Photo ${i + 1}: ${s.title.en}`;
+        return `<button type="button" class="gal-mob-seg ${i === slideIdx ? 'is-active' : ''}" role="tab" aria-selected="${i === slideIdx}" aria-label="${lbl}" title="${lbl}" data-seg="${i}"><span class="gal-mob-seg-track"><span class="gal-mob-seg-fill"></span></span></button>`;
+      }).join('');
+
+      segs.querySelectorAll('.gal-mob-seg').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          slideIdx = Number(btn.dataset.seg);
+          scrollGalMobTo(slideIdx, true);
+          syncGalMobActive({ restartProgress: true });
+          restartGalTimer(true);
+        });
+      });
+
+      scrollGalMobTo(slideIdx, false);
+      syncGalMobActive({ restartProgress: true });
+    } else {
+      syncGalMobActive();
+    }
+  }
+
+  function pauseGalTimer() {
+    if (galTimer) {
+      clearTimeout(galTimer);
+      galTimer = null;
+      if (galTickStart) {
+        galRemainingMs = Math.max(250, galRemainingMs - (Date.now() - galTickStart));
+      }
+    }
+    document.getElementById('gallery')?.classList.add('is-gal-paused');
+  }
+
+  function restartGalTimer(resetProgress = true) {
+    clearTimeout(galTimer);
+    galTimer = null;
+    const galEl = document.getElementById('gallery');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-litemode');
-    if (galPaused || !galInView || reduced) return;
-    galTimer = setInterval(() => {
+
+    if (resetProgress) {
+      galRemainingMs = GAL_DURATION_MS;
+      triggerFillAnimation(document.getElementById('galProgressFill'));
+      syncGalMobActive({ restartProgress: true });
+    }
+
+    if (galPaused || !galInView || galTouching || reduced) {
+      galEl?.classList.add('is-gal-paused');
+      return;
+    }
+
+    galEl?.classList.remove('is-gal-paused');
+    galTickStart = Date.now();
+    galTimer = setTimeout(() => {
+      galTimer = null;
       slideIdx = (slideIdx + 1) % GALLERY_SLIDES.length;
-      renderGallery();
-    }, 5500);
+      if (window.matchMedia('(max-width: 680px)').matches) {
+        scrollGalMobTo(slideIdx, true);
+        syncGalMobActive({ restartProgress: true });
+      } else {
+        renderGallery({ animate: true, dir: 1 });
+      }
+      restartGalTimer(true);
+    }, galRemainingMs);
   }
 
   function renderAgencies() {
@@ -1295,7 +1750,7 @@
     strip.innerHTML = AGENCIES.map(
       (ag) => `
       <li class="agency-row">
-        <a href="${ag.url}" target="_blank" rel="noopener noreferrer" class="agency-row-link">
+        <a href="${ag.url}" target="_blank" rel="noopener noreferrer" class="agency-row-link" title="${ag.name[lang]} — ${DICT[lang].ag_visit} (${ag.url})" aria-label="${ag.name[lang]} — ${DICT[lang].ag_visit}">
           <span class="agency-abbr mono">${ag.abbr}</span>
           <span class="agency-name">${ag.name[lang]}</span>
           <span class="agency-ext">${DICT[lang].ag_visit} ↗</span>
@@ -1311,37 +1766,96 @@
     const grid = document.getElementById('moreHelplinesGrid');
     if (!grid) return;
 
-    grid.innerHTML = MORE_HELPLINES.map(
-      (h) => `
-      <a href="tel:${h.num}" class="helpline-mini">
+    grid.innerHTML = MORE_HELPLINES.map((h) => {
+      const displayNum = lang === 'bn' ? h.bnNum : h.num;
+      const callTip = lang === 'bn' ? `কল করুন ${displayNum} — ${h.bn}` : `Call ${displayNum} — ${h.en}`;
+      return `
+      <a href="tel:${h.num}" class="helpline-mini" title="${callTip}" aria-label="${callTip}">
         <span>${h[lang]}</span>
-        <strong class="mono">${lang === 'bn' ? h.bnNum : h.num}</strong>
+        <strong class="mono">${displayNum}</strong>
       </a>
-    `
-    ).join('');
+    `;
+    }).join('');
   }
 
   let portalType = 'ministry';
   let portalOfficeIdx = 0;
 
-  function renderPortalSwitcher() {
-    const typeSel = document.getElementById('portalTypeSelect');
-    const officeSel = document.getElementById('portalOfficeSelect');
-    if (!typeSel || !officeSel) return;
+  const FP_CHECK_SVG =
+    '<svg class="fp-dd-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
-    typeSel.innerHTML = Object.entries(PORTAL_OFFICES)
-      .map(([key, group]) => `<option value="${key}" ${key === portalType ? 'selected' : ''}>${group.label[lang]}</option>`)
+  function closeFooterPortalDropdowns(exceptId) {
+    ['portalTypeDd', 'portalOfficeDd'].forEach((id) => {
+      if (id === exceptId) return;
+      const dd = document.getElementById(id);
+      if (!dd) return;
+      dd.classList.remove('is-open');
+      dd.querySelector('.fp-dd-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function renderPortalSwitcher() {
+    const typeLabel = document.getElementById('portalTypeLabel');
+    const typeMenu = document.getElementById('portalTypeMenu');
+    const officeLabel = document.getElementById('portalOfficeLabel');
+    const officeMenu = document.getElementById('portalOfficeMenu');
+    if (!typeMenu || !officeMenu) return;
+
+    const activeGroup = PORTAL_OFFICES[portalType] || PORTAL_OFFICES.ministry;
+    if (typeLabel && activeGroup) typeLabel.textContent = activeGroup.label[lang];
+
+    typeMenu.innerHTML = Object.entries(PORTAL_OFFICES)
+      .map(([key, group]) => {
+        const selected = key === portalType;
+        return `<button type="button" class="fp-dd-opt" role="option" data-portal-type="${key}" aria-selected="${selected}"><span>${group.label[lang]}</span>${FP_CHECK_SVG}</button>`;
+      })
       .join('');
 
-    const items = PORTAL_OFFICES[portalType]?.items || [];
+    const items = activeGroup?.items || [];
     if (portalOfficeIdx >= items.length) portalOfficeIdx = 0;
+    if (officeLabel && items[portalOfficeIdx]) officeLabel.textContent = items[portalOfficeIdx].label[lang];
 
-    officeSel.innerHTML = items
-      .map((item, idx) => `<option value="${item.url}" ${idx === portalOfficeIdx ? 'selected' : ''}>${item.label[lang]}</option>`)
+    officeMenu.innerHTML = items
+      .map((item, idx) => {
+        const selected = idx === portalOfficeIdx;
+        return `<button type="button" class="fp-dd-opt" role="option" data-portal-idx="${idx}" aria-selected="${selected}"><span>${item.label[lang]}</span>${FP_CHECK_SVG}</button>`;
+      })
       .join('');
   }
 
+  function renderLiveUpdates() {
+    const track = document.getElementById('liveTrack');
+    if (!track) return;
+
+    const items = [...BULLETINS.notices, ...BULLETINS.news];
+    const buildGroup = (isClone) =>
+      `<div class="live-group"${isClone ? ' aria-hidden="true"' : ''}>` +
+      items
+        .map((item) => {
+          const tip = `${item.cat[lang]} (${item.date[lang]}) — ${item.title[lang]}`.replace(/"/g, '&quot;');
+          return `
+            <button type="button" class="live-item-btn" data-live-id="${item.id}" title="${tip}"${isClone ? ' tabindex="-1"' : ''}>
+              <span class="live-item-date">${item.date[lang]}</span>
+              <span>${item.title[lang]}</span>
+            </button>
+            <span class="live-sep" aria-hidden="true">•</span>
+          `;
+        })
+        .join('') +
+      '</div>';
+
+    track.innerHTML = buildGroup(false) + buildGroup(true);
+    track.querySelectorAll('.live-item-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const match = items.find((n) => n.id === btn.dataset.liveId);
+        if (match) openNoticeReader(match);
+      });
+    });
+    syncLiveToggleLabels();
+  }
+
   function renderAllDynamic() {
+    renderLiveUpdates();
     renderServices();
     renderNotices();
     renderLeadership();
@@ -1370,8 +1884,21 @@
       const k = el.getAttribute('data-i18n-placeholder');
       if (d[k]) el.setAttribute('placeholder', d[k]);
     });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-title');
+      if (d[k]) el.setAttribute('title', d[k]);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-alt');
+      if (d[k]) el.setAttribute('alt', d[k]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-aria');
+      if (d[k]) el.setAttribute('aria-label', d[k]);
+    });
     if (langToggle) langToggle.textContent = d.toggle_btn;
 
+    syncReadAloudLabels();
     renderAllDynamic();
   }
 
@@ -1436,21 +1963,46 @@
     });
   });
 
-  // Mobile menu drawer
+  // Slide-in mobile side navigation drawer
   const mobBtn = document.getElementById('mobMenuBtn');
   const mobDrawer = document.getElementById('mobDrawer');
+  const mobBackdrop = document.getElementById('mobBackdrop');
+  const mobCloseBtn = document.getElementById('mobDrawerClose');
+  function setMobDrawer(open) {
+    if (!mobBtn || !mobDrawer) return;
+    mobDrawer.classList.toggle('is-open', open);
+    mobBackdrop?.classList.toggle('is-open', open);
+    document.body.classList.toggle('mob-drawer-open', open);
+    mobDrawer.setAttribute('aria-hidden', String(!open));
+    mobDrawer.inert = !open;
+    mobBtn.setAttribute('aria-expanded', String(open));
+  }
   if (mobBtn && mobDrawer) {
-    mobBtn.addEventListener('click', () => {
-      const open = mobDrawer.hidden;
-      mobDrawer.hidden = !open;
-      mobBtn.setAttribute('aria-expanded', String(open));
+    setMobDrawer(false);
+    mobBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMobDrawer(!mobDrawer.classList.contains('is-open'));
     });
+    mobCloseBtn?.addEventListener('click', () => {
+      setMobDrawer(false);
+      mobBtn.focus();
+    });
+    mobBackdrop?.addEventListener('click', () => setMobDrawer(false));
+    mobDrawer.addEventListener('click', (e) => e.stopPropagation());
     mobDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobDrawer.hidden = true;
-        mobBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => setMobDrawer(false));
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobDrawer.classList.contains('is-open')) {
+        setMobDrawer(false);
+        mobBtn.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 960 && mobDrawer.classList.contains('is-open')) {
+        setMobDrawer(false);
+      }
+    }, { passive: true });
   }
 
   // Global portal search across notices, services, directory, textbooks, helplines
@@ -1516,24 +2068,24 @@
 
     const bodyHtml = matches.length
       ? `<ul class="dialog-result-list">${matches
-          .slice(0, 12)
-          .map(
-            (m, i) => `
+        .slice(0, 12)
+        .map(
+          (m, i) => `
           <li>
-            <button type="button" class="dialog-result-btn" data-res-idx="${i}">
+            <button type="button" class="dialog-result-btn" data-res-idx="${i}" title="${m.tag} — ${m.label}">
               <span>${m.label}</span>
               <span class="dialog-result-tag">${m.tag}</span>
             </button>
           </li>`
-          )
-          .join('')}</ul>`
+        )
+        .join('')}</ul>`
       : `<p>${DICT[lang].search_no_match}</p>`;
 
     openDetailDialog({
       eyebrow: `"${queryRaw.trim()}"`,
       title: DICT[lang].search_results_title,
       bodyHtml,
-      footHtml: `<form method="dialog"><button type="submit" class="exp-btn exp-btn-primary">${DICT[lang].close_btn}</button></form>`,
+      footHtml: `<form method="dialog"><button type="submit" class="exp-btn exp-btn-primary" title="${DICT[lang].tt_close_dialog}">${DICT[lang].close_btn}</button></form>`,
     });
 
     detailBody.querySelectorAll('.dialog-result-btn').forEach((btn) => {
@@ -1547,10 +2099,7 @@
     document.getElementById(id)?.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = e.currentTarget.querySelector('input[type="search"]');
-      if (mobDrawer && !mobDrawer.hidden) {
-        mobDrawer.hidden = true;
-        mobBtn?.setAttribute('aria-expanded', 'false');
-      }
+      setMobDrawer(false);
       runPortalSearch(input?.value || '');
     });
   });
@@ -1620,26 +2169,7 @@
   });
 
   document.getElementById('allNoticesBtn')?.addEventListener('click', () => {
-    const all = Object.values(BULLETINS).flat();
-    openDetailDialog({
-      eyebrow: DICT[lang].not_updated,
-      title: DICT[lang].all_notices_title,
-      bodyHtml: `<ul class="dialog-result-list">${all
-        .map(
-          (n, i) => `
-        <li>
-          <button type="button" class="dialog-result-btn" data-all-n="${i}">
-            <span><strong>${n.date[lang]}</strong> — ${n.title[lang]}</span>
-            <span class="dialog-result-tag">${n.cat[lang]}</span>
-          </button>
-        </li>`
-        )
-        .join('')}</ul>`,
-      footHtml: `<form method="dialog"><button type="submit" class="exp-btn exp-btn-primary">${DICT[lang].close_btn}</button></form>`,
-    });
-    detailBody.querySelectorAll('[data-all-n]').forEach((b) => {
-      b.addEventListener('click', () => openNoticeReader(all[Number(b.dataset.allN)]));
-    });
+    window.location.href = `notices.html?lang=${lang}`;
   });
 
   // Directory filters & expand
@@ -1662,46 +2192,219 @@
     pulseListRefresh(document.getElementById('directoryGrid'));
   });
 
-  // Gallery navigation + IntersectionObserver offscreen auto-pause
+  // Live Updates Pause/Play toggle
+  const liveCapsule = document.getElementById('liveCapsule');
+  const liveToggleBtn = document.getElementById('liveToggleBtn');
+  function syncLiveToggleLabels() {
+    if (!liveToggleBtn) return;
+    const lbl = livePaused ? DICT[lang].tt_live_play : DICT[lang].tt_live_pause;
+    liveToggleBtn.setAttribute('aria-label', lbl);
+    liveToggleBtn.setAttribute('title', lbl);
+  }
+  liveToggleBtn?.addEventListener('click', () => {
+    livePaused = !livePaused;
+    liveCapsule?.classList.toggle('is-paused', livePaused);
+    liveToggleBtn.querySelector('.icon-pause').hidden = livePaused;
+    liveToggleBtn.querySelector('.icon-play').hidden = !livePaused;
+    syncLiveToggleLabels();
+  });
+
+  // Gallery navigation + directional slide animations + mobile touch swipe + offscreen auto-pause
   document.getElementById('galPrev')?.addEventListener('click', () => {
     slideIdx = (slideIdx - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length;
-    renderGallery();
+    renderGallery({ animate: true, dir: -1 });
     restartGalTimer();
   });
   document.getElementById('galNext')?.addEventListener('click', () => {
     slideIdx = (slideIdx + 1) % GALLERY_SLIDES.length;
-    renderGallery();
+    renderGallery({ animate: true, dir: 1 });
     restartGalTimer();
   });
+
+  const galViewport = document.getElementById('galViewport');
+  if (galViewport) {
+    let swipeStartX = 0;
+    galViewport.addEventListener('touchstart', (e) => {
+      swipeStartX = e.changedTouches[0]?.clientX || 0;
+    }, { passive: true });
+    galViewport.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX || 0) - swipeStartX;
+      if (Math.abs(dx) < 42) return;
+      if (dx < 0) {
+        slideIdx = (slideIdx + 1) % GALLERY_SLIDES.length;
+        renderGallery({ animate: true, dir: 1 });
+      } else {
+        slideIdx = (slideIdx - 1 + GALLERY_SLIDES.length) % GALLERY_SLIDES.length;
+        renderGallery({ animate: true, dir: -1 });
+      }
+      restartGalTimer();
+    }, { passive: true });
+  }
   const playPauseBtn = document.getElementById('galPlayPause');
-  playPauseBtn?.addEventListener('click', () => {
+  const mobPauseBtn = document.getElementById('galMobPause');
+  function syncGalPlayPauseLabels() {
+    const lbl = galPaused ? DICT[lang].tt_gal_play : DICT[lang].tt_gal_pause;
+    [playPauseBtn, mobPauseBtn].forEach((b) => {
+      if (!b) return;
+      b.setAttribute('aria-label', lbl);
+      b.setAttribute('title', lbl);
+      const icPause = b.querySelector('.icon-pause');
+      const icPlay = b.querySelector('.icon-play');
+      if (icPause) icPause.hidden = galPaused;
+      if (icPlay) icPlay.hidden = !galPaused;
+    });
+  }
+  function toggleGalPause() {
     galPaused = !galPaused;
-    playPauseBtn.setAttribute('aria-pressed', String(galPaused));
-    playPauseBtn.querySelector('.icon-pause').hidden = galPaused;
-    playPauseBtn.querySelector('.icon-play').hidden = !galPaused;
-    restartGalTimer();
-  });
+    syncGalPlayPauseLabels();
+    if (galPaused) {
+      pauseGalTimer();
+    } else {
+      restartGalTimer(false);
+    }
+  }
+  playPauseBtn?.addEventListener('click', toggleGalPause);
+  mobPauseBtn?.addEventListener('click', toggleGalPause);
+
+  // Sync mobile peek carousel scroll swipe with active state & counter
+  const galMobTrack = document.getElementById('galMobTrack');
+  if (galMobTrack) {
+    let galScrollDebounce = null;
+    galMobTrack.addEventListener('scroll', () => {
+      clearTimeout(galScrollDebounce);
+      galScrollDebounce = setTimeout(() => {
+        const cards = [...galMobTrack.querySelectorAll('.gal-mob-card')];
+        if (!cards.length) return;
+        const trackCenter = galMobTrack.scrollLeft + galMobTrack.clientWidth / 2;
+        let closest = 0;
+        let bestDist = Infinity;
+        cards.forEach((c, i) => {
+          const cardCenter = c.offsetLeft + c.offsetWidth / 2;
+          const dist = Math.abs(cardCenter - trackCenter);
+          if (dist < bestDist) {
+            bestDist = dist;
+            closest = i;
+          }
+        });
+        if (closest !== slideIdx) {
+          slideIdx = closest;
+          syncGalMobActive({ restartProgress: true });
+          const counter = document.getElementById('galCounter');
+          if (counter) counter.textContent = `${fmtNum(slideIdx + 1)} / ${fmtNum(GALLERY_SLIDES.length)}`;
+          restartGalTimer(true);
+        }
+      }, 60);
+    }, { passive: true });
+    galMobTrack.addEventListener('touchstart', () => {
+      galTouching = true;
+      pauseGalTimer();
+    }, { passive: true });
+    galMobTrack.addEventListener('touchend', () => {
+      galTouching = false;
+      restartGalTimer(false);
+    }, { passive: true });
+  }
 
   const galStageShell = document.getElementById('galStageShell');
   if (galStageShell && 'IntersectionObserver' in window) {
     new IntersectionObserver(
       (entries) => {
-        galInView = entries[0].isIntersecting;
-        restartGalTimer();
+        const nowInView = entries[0].isIntersecting;
+        if (nowInView === galInView) return;
+        galInView = nowInView;
+        if (galInView) {
+          restartGalTimer(true);
+        } else {
+          pauseGalTimer();
+        }
       },
       { threshold: 0.25 }
     ).observe(galStageShell);
   }
 
-  // Footer Bangladesh National Portal cascading switcher & info modals
-  document.getElementById('portalTypeSelect')?.addEventListener('change', (e) => {
-    portalType = e.target.value;
-    portalOfficeIdx = 0;
-    renderPortalSwitcher();
+  // Footer Bangladesh National Portal cascading custom dropdowns & info modals
+  [
+    { ddId: 'portalTypeDd', btnId: 'portalTypeBtn', menuId: 'portalTypeMenu' },
+    { ddId: 'portalOfficeDd', btnId: 'portalOfficeBtn', menuId: 'portalOfficeMenu' },
+  ].forEach(({ ddId, btnId, menuId }) => {
+    const dd = document.getElementById(ddId);
+    const btn = document.getElementById(btnId);
+    const menu = document.getElementById(menuId);
+    if (!dd || !btn || !menu) return;
+
+    const toggle = (open) => {
+      closeFooterPortalDropdowns(open ? ddId : null);
+      dd.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const active = menu.querySelector('[aria-selected="true"]') || menu.querySelector('.fp-dd-opt');
+        active?.scrollIntoView({ block: 'nearest' });
+      }
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggle(!dd.classList.contains('is-open'));
+    });
+
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        toggle(true);
+        const active = menu.querySelector('[aria-selected="true"]') || menu.querySelector('.fp-dd-opt');
+        active?.focus();
+      }
+    });
+
+    menu.addEventListener('click', (e) => {
+      const opt = e.target.closest('.fp-dd-opt');
+      if (!opt) return;
+      if (opt.dataset.portalType) {
+        portalType = opt.dataset.portalType;
+        portalOfficeIdx = 0;
+        renderPortalSwitcher();
+      } else if (opt.dataset.portalIdx !== undefined) {
+        portalOfficeIdx = Number(opt.dataset.portalIdx) || 0;
+        renderPortalSwitcher();
+      }
+      toggle(false);
+      btn.focus();
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const opts = [...menu.querySelectorAll('.fp-dd-opt')];
+      if (!opts.length) return;
+      const cur = opts.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        opts[(cur + 1) % opts.length]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        opts[(cur - 1 + opts.length) % opts.length]?.focus();
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        opts[0]?.focus();
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        opts[opts.length - 1]?.focus();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        toggle(false);
+        btn.focus();
+      }
+    });
   });
 
-  document.getElementById('portalOfficeSelect')?.addEventListener('change', (e) => {
-    portalOfficeIdx = e.target.selectedIndex;
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.fp-dd')) closeFooterPortalDropdowns();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.querySelector('.fp-dd.is-open')) {
+      const openBtn = document.querySelector('.fp-dd.is-open .fp-dd-trigger');
+      closeFooterPortalDropdowns();
+      openBtn?.focus();
+    }
   });
 
   document.getElementById('portalJumpForm')?.addEventListener('submit', (e) => {
@@ -1762,12 +2465,26 @@
     }
   }
 
-  a11yOpenBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (isA11yOpen()) closeA11y();
-    else openA11y();
+  if (supportsPopover) {
+    a11yDialog?.addEventListener('toggle', (e) => {
+      a11yOpenBtn?.setAttribute('aria-expanded', String(e.newState === 'open'));
+    });
+  } else {
+    a11yOpenBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isA11yOpen()) closeA11y();
+      else openA11y();
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (isA11yOpen() && !a11yDialog?.contains(e.target) && !a11yOpenBtn?.contains(e.target)) {
+        closeA11y();
+      }
+    });
+  }
+  a11yCloseBtn?.addEventListener('click', () => {
+    closeA11y();
+    a11yOpenBtn?.focus();
   });
-  a11yCloseBtn?.addEventListener('click', closeA11y);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isA11yOpen()) closeA11y();
   });
@@ -1796,7 +2513,10 @@
       } else {
         document.documentElement.classList.toggle(`a11y-${mode}`, cb.checked);
       }
-      if (mode === 'litemode') restartGalTimer();
+      if (mode === 'litemode') {
+        restartGalTimer();
+        restartLeadTimer();
+      }
       updateA11yCount();
     });
   });
@@ -1808,6 +2528,11 @@
   });
 
   const readAloudBtn = document.getElementById('readAloudBtn');
+  function syncReadAloudLabels() {
+    if (!readAloudBtn) return;
+    readAloudBtn.textContent = speaking ? DICT[lang].a11y_stop : DICT[lang].a11y_speak;
+    readAloudBtn.title = speaking ? DICT[lang].tt_a11y_stop : DICT[lang].tt_a11y_speak;
+  }
   readAloudBtn?.addEventListener('click', () => {
     if (!('speechSynthesis' in window)) {
       showToast('Speech synthesis is unavailable in this browser.');
@@ -1816,7 +2541,7 @@
     if (speaking) {
       window.speechSynthesis.cancel();
       speaking = false;
-      readAloudBtn.textContent = DICT[lang].a11y_speak;
+      syncReadAloudLabels();
       return;
     }
     const text = `${DICT[lang].brand_title}. ${DICT[lang].lead}`;
@@ -1824,10 +2549,10 @@
     utt.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
     utt.onend = () => {
       speaking = false;
-      readAloudBtn.textContent = DICT[lang].a11y_speak;
+      syncReadAloudLabels();
     };
     speaking = true;
-    readAloudBtn.textContent = DICT[lang].a11y_stop;
+    syncReadAloudLabels();
     window.speechSynthesis.speak(utt);
   });
 
@@ -1841,9 +2566,35 @@
     if (readingGuide) readingGuide.hidden = true;
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     speaking = false;
-    if (readAloudBtn) readAloudBtn.textContent = DICT[lang].a11y_speak;
+    syncReadAloudLabels();
+    applyTheme('light');
     updateA11yCount();
   });
+
+  // Light / Dark Mode Switch (synced across Mobile Side Drawer, Accessibility Drawer & pages)
+  const THEME_KEY = 'mopme_exp_theme_v1';
+  function applyTheme(mode) {
+    const isDark = mode === 'dark';
+    if (isDark) {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    } catch (_) {}
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeSet === (isDark ? 'dark' : 'light')));
+    });
+  }
+  document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+  });
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch (_) {}
+  applyTheme(savedTheme);
 
   // Initialize static scroll-reveal observers
   setupStaticReveals();
