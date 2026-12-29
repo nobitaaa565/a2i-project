@@ -1480,10 +1480,16 @@ document.addEventListener('DOMContentLoaded', () => {
     try { localStorage.setItem(FAB_KEY, JSON.stringify({ side: fabSide, top: fabTop })); } catch {}
     if (!aPop.hidden) positionPop();
   }
-  const openA11y = () => { aPop.hidden = false; aOpen.setAttribute('aria-expanded', 'true'); aFab.setAttribute('aria-expanded', 'true'); positionPop(); aClose.focus(); };
+  let a11yOpenedAt = 0;
+  const openA11y = () => { aPop.hidden = false; a11yOpenedAt = Date.now(); aOpen.setAttribute('aria-expanded', 'true'); aFab.setAttribute('aria-expanded', 'true'); positionPop(); aClose.focus(); };
   const closeA11y = () => { aPop.hidden = true; aOpen.setAttribute('aria-expanded', 'false'); aFab.setAttribute('aria-expanded', 'false'); };
   const toggleA11y = () => (aPop.hidden ? openA11y() : closeA11y());
-  document.getElementById('mob-open-a11y')?.addEventListener('click', e => { e.stopPropagation(); closeMob(); openA11y(); });
+  const mobOpenA11y = document.getElementById('mob-open-a11y');
+  const isInsideA11y = target => {
+    if (!(target instanceof Node)) return false;
+    return !!(aPop.contains(target) || aFab?.contains(target) || aOpen?.contains(target) || mobOpenA11y?.contains(target));
+  };
+  mobOpenA11y?.addEventListener('click', e => { e.stopPropagation(); closeMob(); openA11y(); });
 
   snapFab(fabSide, fabTop, false);
   let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
@@ -1506,7 +1512,24 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => snapFab(fabSide, fabTop, false), { passive: true });
   aOpen.addEventListener('click', e => { e.stopPropagation(); toggleA11y(); });
   aClose.addEventListener('click', closeA11y);
-  document.addEventListener('click', e => { if (!aPop.hidden && !aPop.contains(e.target) && !aFab.contains(e.target) && !aOpen.contains(e.target)) closeA11y(); });
+  let a11yTouchDown = null;
+  document.addEventListener('pointerdown', e => {
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (isInsideA11y(e.target)) { a11yTouchDown = null; return; }
+    if (e.pointerType === 'touch') a11yTouchDown = { x: e.clientX, y: e.clientY };
+    else closeA11y();
+  }, true);
+  document.addEventListener('pointerup', e => {
+    if (!a11yTouchDown) return;
+    const start = a11yTouchDown;
+    a11yTouchDown = null;
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (!isInsideA11y(e.target) && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 14) closeA11y();
+  }, true);
+  document.addEventListener('click', e => {
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (!isInsideA11y(e.target)) closeA11y();
+  }, true);
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!aPop.hidden) closeA11y(); if (!mDrawer.hidden) closeMob(); } });
 
   document.getElementById('q-inc').addEventListener('click', () => setScale(scale + 0.08));

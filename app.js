@@ -1173,8 +1173,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aPop.hidden) positionPop();
   }
 
+  let a11yOpenedAt = 0;
   const openA11y = () => {
     aPop.hidden = false;
+    a11yOpenedAt = Date.now();
     aOpen?.setAttribute('aria-expanded', 'true');
     aFab?.setAttribute('aria-expanded', 'true');
     positionPop();
@@ -1186,6 +1188,16 @@ document.addEventListener('DOMContentLoaded', () => {
     aFab?.setAttribute('aria-expanded', 'false');
   };
   const toggleA11y = () => (aPop.hidden ? openA11y() : closeA11y());
+  const mobOpenA11y = document.getElementById('mob-open-a11y');
+  const isInsideA11y = target => {
+    if (!(target instanceof Node)) return false;
+    return !!(
+      aPop.contains(target) ||
+      aFab?.contains(target) ||
+      aOpen?.contains(target) ||
+      mobOpenA11y?.contains(target)
+    );
+  };
 
   if (aFab) {
     snapFab(fabSide, fabTop, false);
@@ -1242,11 +1254,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   aOpen?.addEventListener('click', e => { e.stopPropagation(); toggleA11y(); });
   aClose?.addEventListener('click', closeA11y);
-  document.addEventListener('click', e => {
-    if (!aPop.hidden && !aPop.contains(e.target) && !aFab?.contains(e.target) && !aOpen?.contains(e.target)) {
+
+  let a11yTouchDown = null;
+  document.addEventListener('pointerdown', e => {
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (isInsideA11y(e.target)) { a11yTouchDown = null; return; }
+    if (e.pointerType === 'touch') {
+      a11yTouchDown = { x: e.clientX, y: e.clientY };
+    } else {
       closeA11y();
     }
-  });
+  }, true);
+
+  document.addEventListener('pointerup', e => {
+    if (!a11yTouchDown) return;
+    const start = a11yTouchDown;
+    a11yTouchDown = null;
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (!isInsideA11y(e.target) && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 14) {
+      closeA11y();
+    }
+  }, true);
+
+  document.addEventListener('click', e => {
+    if (aPop.hidden || Date.now() - a11yOpenedAt < 80) return;
+    if (!isInsideA11y(e.target)) closeA11y();
+  }, true);
 
   document.getElementById('q-inc').addEventListener('click', () => setScale(scale + 0.08));
   document.getElementById('q-dec').addEventListener('click', () => setScale(scale - 0.08));
