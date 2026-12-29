@@ -256,6 +256,7 @@ const DICT = {
     ft_plan: 'Planning and Implementation: Cabinet Division, a2i, BCC, DOICT, BASIS',
     ft_support: 'Technical Support',
     a11y_h: 'Accessibility Tools', a11y_sub: 'Display, vision, and low-bandwidth controls', a11y_size: 'Text Size', a11y_dec: 'Font Decrease (A−)', a11y_inc: 'Font Increase (A+)',
+    theme_label: 'Appearance', theme_light: 'Light', theme_dark: 'Dark', theme_light_mode: 'Light Mode', theme_dark_mode: 'Dark Mode',
     sw_mono: 'Monochrome', sw_inv: 'Invert Colors', sw_hc: 'High Contrast', sw_cur: 'Big Cursor', sw_lnk: 'Highlight Links', sw_hdg: 'Highlight Headings', sw_gd: 'Reading Guide', sw_lt: 'Reduce Animations (Lite Mode)',
     a11y_speak: 'Read Aloud', a11y_reset: 'Reset All', a11y_nvda: 'Download Free Screen Reader (NVDA) ↗',
   },
@@ -305,6 +306,7 @@ const DICT = {
     ft_plan: 'পরিকল্পনা ও বাস্তবায়নে: মন্ত্রিপরিষদ বিভাগ, এটুআই, বিসিসি, ডিওআইসিটি ও বেসিস',
     ft_support: 'কারিগরি সহায়তায়',
     a11y_h: 'অ্যাক্সেসিবিলিটি টুলস', a11y_sub: 'দৃষ্টি ও কম গতির ইন্টারনেট নিয়ন্ত্রণ', a11y_size: 'অক্ষরের আকার', a11y_dec: 'অক্ষর ছোট (A−)', a11y_inc: 'অক্ষর বড় (A+)',
+    theme_label: 'থিম মোড', theme_light: 'লাইট', theme_dark: 'ডার্ক', theme_light_mode: 'লাইট মোড', theme_dark_mode: 'ডার্ক মোড',
     sw_mono: 'মনোক্রোম (সাদাকালো)', sw_inv: 'রঙ উল্টান', sw_hc: 'উচ্চ কনট্রাস্ট', sw_cur: 'বড় কার্সার', sw_lnk: 'লিংক হাইলাইট', sw_hdg: 'শিরোনাম হাইলাইট', sw_gd: 'রিডিং গাইড', sw_lt: 'অ্যানিমেশন কমান (লাইট মোড)',
     a11y_speak: 'পাতাটি শুনুন', a11y_reset: 'রিসেট করুন', a11y_nvda: 'বিনামূল্যে স্ক্রিন রিডার ডাউনলোড (NVDA) ↗',
   },
@@ -607,10 +609,91 @@ function setLanguage(next) {
   if (window.renderMoreHelplines) window.renderMoreHelplines();
   if (window.syncGalleryLang) window.syncGalleryLang();
   if (window.syncLeadSliderLang) window.syncLeadSliderLang();
+  if (window.syncThemeUI) window.syncThemeUI();
   requestAnimationFrame(() => syncAllTabGlides(false));
 }
 
+function initThemeController() {
+  const SCHEME_KEY = 'color-scheme';
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const getSystem = () => (darkMQ && darkMQ.matches ? 'dark' : 'light');
+  const getStored = () => {
+    try {
+      const v = localStorage.getItem(SCHEME_KEY);
+      return v === 'dark' || v === 'light' ? v : null;
+    } catch { return null; }
+  };
+  const getEffective = () => getStored() || getSystem();
+
+  function applyTheme(effective, stored) {
+    if (meta) meta.content = stored || 'light dark';
+    document.documentElement.dataset.theme = effective;
+    syncThemeUI();
+  }
+
+  function syncThemeUI() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const d = DICT[lang] || DICT.en;
+    const toggleTip = isDark
+      ? (lang === 'bn' ? 'লাইট মোডে পরিবর্তন করুন' : 'Switch to Light Mode')
+      : (lang === 'bn' ? 'ডার্ক মোডে পরিবর্তন করুন' : 'Switch to Dark Mode');
+
+    const mobSw = document.getElementById('mob-theme-switch');
+    const a11ySw = document.getElementById('a11y-theme-switch');
+    const topBtn = document.getElementById('theme-toggle-btn');
+    const topLbl = document.getElementById('theme-btn-lbl');
+    const mobState = document.getElementById('mob-theme-state');
+
+    [mobSw, a11ySw].forEach(sw => {
+      if (!sw) return;
+      sw.setAttribute('aria-checked', String(isDark));
+      sw.setAttribute('aria-label', toggleTip);
+      sw.title = toggleTip;
+    });
+    if (topBtn) {
+      topBtn.setAttribute('aria-pressed', String(isDark));
+      topBtn.setAttribute('aria-label', toggleTip);
+      topBtn.title = toggleTip;
+    }
+    if (topLbl) topLbl.textContent = isDark ? d.theme_light : d.theme_dark;
+    if (mobState) mobState.textContent = isDark ? d.theme_dark_mode : d.theme_light_mode;
+  }
+
+  function toggleTheme() {
+    const target = getEffective() === 'dark' ? 'light' : 'dark';
+    const sys = getSystem();
+    try {
+      if (target === sys) localStorage.removeItem(SCHEME_KEY);
+      else localStorage.setItem(SCHEME_KEY, target);
+    } catch {}
+    applyTheme(target, target === sys ? null : target);
+  }
+
+  window.syncThemeUI = syncThemeUI;
+  applyTheme(getEffective(), getStored());
+
+  ['mob-theme-switch', 'a11y-theme-switch', 'theme-toggle-btn'].forEach(id => {
+    document.getElementById(id)?.addEventListener('click', toggleTheme);
+  });
+
+  if (darkMQ && darkMQ.addEventListener) {
+    darkMQ.addEventListener('change', () => {
+      const stored = getStored();
+      if (!stored) applyTheme(getSystem(), null);
+    });
+  }
+
+  window.addEventListener('storage', e => {
+    if (e.key === SCHEME_KEY) {
+      const stored = getStored();
+      applyTheme(stored || getSystem(), stored);
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeController();
   try {
     const savedLang = localStorage.getItem('mopme_lang_v1');
     if (savedLang === 'bn' || savedLang === 'en') lang = savedLang;

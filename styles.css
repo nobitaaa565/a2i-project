@@ -7,6 +7,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
   /* Surface Hierarchy */
   --bg-paper: #F7F5EE;
   --bg-stone: #EFECE2;
@@ -70,6 +71,14 @@
   --tex-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
   --tex-jamdani-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%230A2918' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z' stroke-opacity='0.6'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%230A2918' fill-opacity='0.45' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%230A2918' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='64' cy='0' r='1.6' fill='%230A2918' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='0' cy='64' r='1.6' fill='%230A2918' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='64' cy='64' r='1.6' fill='%230A2918' fill-opacity='0.4' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
   --tex-jamdani-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23F7F5EE' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z' stroke-opacity='0.6'/%3E%3Ccircle cx='32' cy='32' r='2.2' fill='%23F7F5EE' fill-opacity='0.45' stroke='none'/%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23F7F5EE' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='64' cy='0' r='1.6' fill='%23F7F5EE' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='0' cy='64' r='1.6' fill='%23F7F5EE' fill-opacity='0.4' stroke='none'/%3E%3Ccircle cx='64' cy='64' r='1.6' fill='%23F7F5EE' fill-opacity='0.4' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 /* ==========================================================================
@@ -3803,6 +3812,10 @@ aside [id] {
   transition-delay: 0.29s;
 }
 
+.drawer-root.is-open .drawer-box> :nth-child(10) {
+  transition-delay: 0.32s;
+}
+
 .drawer-head {
   display: flex;
   align-items: flex-start;
@@ -5579,12 +5592,7 @@ aside [id] {
     align-items: center;
     justify-content: space-between;
     font-size: 0.76rem;
-    font-weight: 400;
     gap: 8px;
-  }
-
-  #result-count {
-    font-weight: 400;
   }
 
   .filter-reset-btn {
@@ -5635,8 +5643,6 @@ aside [id] {
 
   .page-info {
     font-size: 0.78rem;
-    font-weight: 400;
-    color: var(--ink-2);
   }
 
   .page-btns {
@@ -5680,4 +5686,468 @@ aside [id] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ==========================================================================
+   LIGHT / DARK THEME SWITCH CONTROLS (Side Drawer, Top Ribbon & A11y Popover)
+   ========================================================================== */
+.tool-theme .ic-sun,
+.mob-theme-ic .ic-sun {
+  display: none;
+}
+
+.tool-theme .ic-moon,
+.mob-theme-ic .ic-moon {
+  display: inline-block;
+}
+
+html[data-theme="dark"] .tool-theme .ic-sun,
+html[data-theme="dark"] .mob-theme-ic .ic-sun {
+  display: inline-block;
+}
+
+html[data-theme="dark"] .tool-theme .ic-moon,
+html[data-theme="dark"] .mob-theme-ic .ic-moon {
+  display: none;
+}
+
+.pop-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mob-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+}
+
+.mob-theme-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mob-theme-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mob-theme-ic svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mob-theme-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.mob-theme-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-1);
+  line-height: 1.2;
+}
+
+.mob-theme-state {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.mob-a11y-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 999px;
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: #C8D3CB;
+  border: 1px solid rgba(10, 41, 24, 0.16);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  transition: background-color 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+.theme-switch-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(6, 27, 16, 0.22);
+  transform: translateX(0);
+  transition: transform 0.26s var(--ease), background-color 0.24s var(--ease);
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-track {
+  background: var(--brand);
+  border-color: rgba(110, 231, 168, 0.45);
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-thumb {
+  transform: translateX(20px);
+  background: #F4FBF7;
+}
+
+/* ==========================================================================
+   FOREST-CIVIC DARK MODE (WCAG 2.1 AA+ Archival Forest-Emerald Night Theme)
+   ========================================================================== */
+html[data-theme="dark"]:not(.high-contrast) {
+  color-scheme: dark;
+
+  /* Dark Surface Hierarchy */
+  --bg-paper: #0A140F;
+  --bg-stone: #0F1D16;
+  --bg-subtle: #16291F;
+  --bg-white: #13231B;
+  --bg-forest: #082315;
+  --bg-forest-deep: #04130B;
+
+  /* Dark Hairlines */
+  --line: rgba(212, 232, 219, 0.13);
+  --line-strong: rgba(212, 232, 219, 0.24);
+  --line-on-dark: rgba(247, 245, 238, 0.16);
+  --line-on-dark-strong: rgba(247, 245, 238, 0.30);
+
+  /* High-Legibility Dark Ink */
+  --ink-1: #EDF5F0;
+  --ink-2: #B8CEC0;
+  --ink-muted: #8AA596;
+  --ink-on-dark: #F7F5EE;
+  --ink-on-dark-2: #C8D6CD;
+
+  /* Civic Brand Accents Tuned for Dark Surfaces */
+  --brand: #137A42;
+  --brand-hover: #189652;
+  --brand-deep: #6EE7A8;
+  --brand-dark: #072013;
+  --brand-night: #04130B;
+  --brand-tint: rgba(52, 211, 153, 0.14);
+  --brand-tint-2: rgba(52, 211, 153, 0.24);
+  --crimson: #F87171;
+  --crimson-bg: rgba(248, 113, 113, 0.16);
+  --amber: #FBBF24;
+}
+
+/* Sticky Navbar (Unscrolled Dark Glass & Crisp Scrolled Wave) */
+html[data-theme="dark"]:not(.high-contrast) .navbar {
+  background: rgba(10, 20, 15, 0.92);
+  border-bottom-color: var(--line);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .navbar.is-scrolled {
+  background: transparent;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .lang-switch {
+  background: #EDF5F0;
+  color: #061B10;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .lang-switch:hover {
+  background: #FFFFFF;
+}
+
+/* Hero Light CTA button keeps dark emerald text on crisp light surface */
+html[data-theme="dark"]:not(.high-contrast) .civic-hero .btn-light {
+  background: #EFF7F2;
+  color: #062C18;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .civic-hero .btn-light:hover {
+  background: #FFFFFF;
+  color: #042012;
+}
+
+/* Remove Light White Sheen Over Dark Alternating Bands */
+html[data-theme="dark"]:not(.high-contrast) .pathways-band,
+html[data-theme="dark"]:not(.high-contrast) .band-stone {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .pathways-band::before,
+html[data-theme="dark"]:not(.high-contrast) .band-stone::before,
+html[data-theme="dark"]:not(.high-contrast) .band-paper::before {
+  opacity: 0.02;
+}
+
+/* Elevated Surfaces, Menus, Inputs & Controls */
+html[data-theme="dark"]:not(.high-contrast) .dd-menu,
+html[data-theme="dark"]:not(.high-contrast) .sug-list,
+html[data-theme="dark"]:not(.high-contrast) .c-select-menu,
+html[data-theme="dark"]:not(.high-contrast) .a11y-pop,
+html[data-theme="dark"]:not(.high-contrast) .bio-modal,
+html[data-theme="dark"]:not(.high-contrast) .modal-card {
+  background: #13241B;
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .search-box,
+html[data-theme="dark"]:not(.high-contrast) .c-select.is-light .c-select-btn,
+html[data-theme="dark"]:not(.high-contrast) .archive-search-input,
+html[data-theme="dark"]:not(.high-contrast) .date-input,
+html[data-theme="dark"]:not(.high-contrast) .filter-reset-btn,
+html[data-theme="dark"]:not(.high-contrast) .mob-filter-btn,
+html[data-theme="dark"]:not(.high-contrast) .pg-btn,
+html[data-theme="dark"]:not(.high-contrast) .page-btn,
+html[data-theme="dark"]:not(.high-contrast) .act-btn,
+html[data-theme="dark"]:not(.high-contrast) .b-acts .act-btn,
+html[data-theme="dark"]:not(.high-contrast) .help-chip,
+html[data-theme="dark"]:not(.high-contrast) .help-more-list li,
+html[data-theme="dark"]:not(.high-contrast) .icon-close,
+html[data-theme="dark"]:not(.high-contrast) .pop-close {
+  background: #13241B;
+  border-color: var(--line-strong);
+  color: var(--ink-1);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .navbar.is-scrolled .search-box {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .navbar.is-scrolled .mob-menu-trigger {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .mob-menu-trigger:hover {
+  background: #193024;
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .c-select.is-light .c-select-btn:hover,
+html[data-theme="dark"]:not(.high-contrast) .c-select.is-light.is-open .c-select-btn {
+  background: #182D22;
+  border-color: var(--brand-deep);
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .c-opt:hover,
+html[data-theme="dark"]:not(.high-contrast) .c-opt[aria-selected="true"],
+html[data-theme="dark"]:not(.high-contrast) .dd-menu a:hover,
+html[data-theme="dark"]:not(.high-contrast) .sug-list a:hover {
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+}
+
+/* Segmented Tabs & Quick Access Cards */
+html[data-theme="dark"]:not(.high-contrast) .persona-pills,
+html[data-theme="dark"]:not(.high-contrast) .seg-tabs {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .persona-btn:hover,
+html[data-theme="dark"]:not(.high-contrast) .seg-tab:hover {
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .p-card {
+  background: #0D1913;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .p-card:hover {
+  background: #15281E;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .p-icon,
+html[data-theme="dark"]:not(.high-contrast) .dir-icon-badge {
+  filter: brightness(0.9) saturate(0.95);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Notices, Archive Rows, Leadership & Helplines */
+html[data-theme="dark"]:not(.high-contrast) .b-row:hover,
+html[data-theme="dark"]:not(.high-contrast) .arch-row:hover,
+html[data-theme="dark"]:not(.high-contrast) .archive-row:hover,
+html[data-theme="dark"]:not(.high-contrast) .ag-tile:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .act-btn:hover,
+html[data-theme="dark"]:not(.high-contrast) .b-acts .act-btn:hover,
+html[data-theme="dark"]:not(.high-contrast) .help-chip:hover,
+html[data-theme="dark"]:not(.high-contrast) .mob-filter-btn:hover {
+  background: #193024;
+  border-color: var(--brand-deep);
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .act-btn.is-pdf,
+html[data-theme="dark"]:not(.high-contrast) .b-acts .act-btn.is-pdf,
+html[data-theme="dark"]:not(.high-contrast) .pg-btn.is-active,
+html[data-theme="dark"]:not(.high-contrast) .pg-btn[aria-current="page"],
+html[data-theme="dark"]:not(.high-contrast) .page-btn.is-active,
+html[data-theme="dark"]:not(.high-contrast) .page-btn[aria-current="page"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .act-btn.is-pdf:hover,
+html[data-theme="dark"]:not(.high-contrast) .b-acts .act-btn.is-pdf:hover {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .mob-filter-btn.has-filters {
+  background: var(--brand-tint);
+  border-color: var(--brand-deep);
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .b-cat {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .b-cat.is-new {
+  background: rgba(52, 211, 153, 0.2);
+  color: #86EFAC;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .lead-slide,
+html[data-theme="dark"]:not(.high-contrast) .lead-viewport {
+  background: linear-gradient(180deg, #14261D 0%, #0F1D16 100%);
+  border-color: var(--line-strong);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .lead-role,
+html[data-theme="dark"]:not(.high-contrast) .details-link {
+  color: var(--brand-deep);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .details-link:hover {
+  color: #A7F3D0;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .drawer-box {
+  background: #0C1812;
+  border-left-color: var(--line-strong);
+  box-shadow: -18px 0 44px rgba(0, 0, 0, 0.52);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .drawer-head .icon-close {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .mob-a11y-btn {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .pop-tile:has(input:checked) {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"]:not(.high-contrast) .a11y-fab {
+  border-color: rgba(110, 231, 168, 0.45);
+  background: #0E3B23;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+
+html[data-theme="dark"]:not(.high-contrast) .reading-ruler {
+  background: rgba(251, 191, 36, 0.16);
+}
+
+/* Keep partner logos legible in dark mode footer */
+html[data-theme="dark"]:not(.high-contrast) .support-badge {
+  background: #EEF4F0;
+}
+
+/* Twilight Adaptation for #bd-footer-svg Jatiya Smriti Soudho Skyline */
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents > g:first-child {
+  fill: #162B20;
+  opacity: 0.72;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-sky-accents > g:last-child {
+  stroke: #6E9482;
+  opacity: 0.75;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-hill-back rect {
+  fill: #0E1D15;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-hill-mid rect {
+  fill: #13281D;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-hill-front rect {
+  fill: #193527;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #red-sun-disc {
+  fill: #E03542;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg [data-house] rect {
+  fill: #FDE68A;
+  opacity: 0.84;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #layer-foreground > rect:first-child {
+  fill: #0A2116;
+}
+
+html[data-theme="dark"]:not(.high-contrast) #bd-footer-svg #footer-merge-wave {
+  fill: var(--bg-forest-deep);
 }

@@ -4,6 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var _s = localStorage.getItem('color-scheme');
+      var _m = document.querySelector('meta[name="color-scheme"]');
+      if (_s === 'dark' || _s === 'light') {
+        if (_m) _m.content = _s;
+        document.documentElement.dataset.theme = _s;
+      } else {
+        document.documentElement.dataset.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+    } catch (e) {}
+  </script>
   <title>Ministry of Primary and Mass Education — Government of Bangladesh</title>
   <meta name="description"
     content="Ministry of Primary and Mass Education (MOPME), Government of the People's Republic of Bangladesh — official notices, digital e-services, teacher transfers, and public disclosures.">
@@ -60,6 +73,17 @@
           <button type="button" class="tool-chip" id="q-inc" aria-label="Increase text size"
             title="Increase text size">A+</button>
         </div>
+        <button type="button" class="tool-chip tool-theme hide-sm" id="theme-toggle-btn" aria-pressed="false"
+          aria-label="Toggle dark mode" title="Switch between Light Mode and Dark Mode">
+          <svg class="ic-xs ic-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+          </svg>
+          <svg class="ic-xs ic-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <span class="theme-btn-lbl" id="theme-btn-lbl" data-i18n="theme_dark">Dark</span>
+        </button>
         <button type="button" class="tool-chip tool-a11y" id="a11y-open" aria-haspopup="dialog" aria-expanded="false"
           aria-controls="a11y-pop" title="Open accessibility display and vision controls">
           <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true">
@@ -799,6 +823,16 @@
         </div>
       </div>
 
+      <div class="pop-theme-row">
+        <span data-i18n="theme_dark_mode">Dark Mode</span>
+        <button type="button" class="theme-switch" id="a11y-theme-switch" role="switch" aria-checked="false"
+          aria-label="Toggle dark mode" title="Toggle between Light Mode and Dark Mode">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </button>
+      </div>
+
       <div class="pop-grid" role="group" aria-label="Accessibility options">
         <label class="pop-tile" for="sw-mono" title="Toggle grayscale monochrome display"><input type="checkbox"
             id="sw-mono" class="sw" data-opt="monochrome" title="Toggle grayscale monochrome display"><span
@@ -984,8 +1018,32 @@
         </div>
       </div>
 
-      <div class="mob-a11y-row" style="margin-top:auto;">
-        <span style="font-size:0.8rem;font-weight:700;color:var(--brand-deep);" data-i18n="a11y_h">Accessibility
+      <div class="mob-theme-row" style="margin-top:auto;">
+        <div class="mob-theme-meta">
+          <span class="mob-theme-ic" aria-hidden="true">
+            <svg class="ic-sm ic-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+            </svg>
+            <svg class="ic-sm ic-moon" viewBox="0 0 24 24">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+          </span>
+          <div class="mob-theme-copy">
+            <span class="mob-theme-title" data-i18n="theme_label">Appearance</span>
+            <span class="mob-theme-state" id="mob-theme-state" data-i18n="theme_light_mode">Light Mode</span>
+          </div>
+        </div>
+        <button type="button" class="theme-switch" id="mob-theme-switch" role="switch" aria-checked="false"
+          aria-label="Toggle dark mode" title="Switch between Light Mode and Dark Mode">
+          <span class="theme-switch-track" aria-hidden="true">
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="mob-a11y-row">
+        <span class="mob-a11y-label" data-i18n="a11y_h">Accessibility
           Tools</span>
         <button type="button" class="mob-a11y-btn" id="mob-open-a11y" data-i18n="a11y_btn"
           title="Open accessibility display and vision controls">Open Controls</button>
